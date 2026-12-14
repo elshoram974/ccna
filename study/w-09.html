@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 37: طرق الـ Authentication</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="w-09">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 37: طرق الـ Authentication</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="open" id="open"><h2>Open</h2><p>الـ AP يقبل أي طلب. ممكن يبقى فوقه <b>web page</b> تطلب بيانات (مطار، فندق)، وكل الترافيك مقفول لحد ما تدخلها.</p></section>
+<section data-sec="wep" id="wep"><h2>WEP</h2><p><bdi><code>Wired Equivalent Privacy</code></bdi>: بيشفر بـ <bdi><code>RC4</code></bdi>. <b>مكسور ومتقاعد من 2004</b>.</p><ul><li><bdi><code>Open</code></bdi>: من غير إثبات، والمفتاح للتشفير بس.</li><li><bdi><code>Shared key</code></bdi>: الـ AP يبعت <bdi><code>challenge</code></bdi>، والجهاز يشفره بالمفتاح ويرجعه.</li><li>المفتاح 64 أو 128 bit (10 أو 26 رقم hex)، منهم 24 bit اسمهم <bdi><code>IV</code></bdi> بيتبعتوا مكشوفين.</li></ul></section>
+<section data-sec="x" id="x"><h2>802.1X / EAP</h2><p><bdi><code>EAP</code></bdi> إطار عام لطرق authentication، و <bdi><code>802.1X</code></bdi> بيقفل المنفذ لحد ما تنجح.</p><figure><svg viewBox="0 0 360 168" width="360" role="img"><rect x="30" y="0" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="27" text-anchor="middle" direction="ltr">Supplicant (client)</text><path d="M180 46v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="62" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="89" text-anchor="middle" direction="ltr">Authenticator (AP / WLC)</text><path d="M180 108v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="124" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="151" text-anchor="middle" direction="ltr">Authentication Server (RADIUS)</text></svg><figcaption>التلات أدوار</figcaption></figure><p>الجهاز يعمل <bdi><code>open auth</code></bdi> و <bdi><code>associate</code></bdi>، والـ authenticator يمنع كل حاجة إلا رسايل الـ authentication لحد ما الـ RADIUS يوافق.</p></section>
+<section data-sec="eap" id="eap"><h2>أنواع EAP</h2><table><tr><th>النوع</th><th>بيعتمد على</th><th>شهادات</th><th>ملاحظة</th></tr><tr><td><bdi><code>LEAP</code></bdi> (Cisco)</td><td>يوزر وباسورد، مفاتيح WEP متغيرة</td><td>لأ</td><td>ضعيف، متستخدموش</td></tr><tr><td><bdi><code>EAP-FAST</code></bdi> (Cisco)</td><td><bdi><code>PAC</code></bdi> ثم <bdi><code>TLS tunnel</code></bdi></td><td>لأ</td><td>محتاج ISE أو ACS</td></tr><tr><td><bdi><code>PEAP</code></bdi></td><td>شهادة على السيرفر، وباسورد (<bdi><code>MS-CHAPv2</code></bdi> أو <bdi><code>GTC</code></bdi>) جوه النفق</td><td>على <b>السيرفر</b> بس</td><td>الأكثر انتشارًا</td></tr><tr><td><bdi><code>EAP-TLS</code></bdi></td><td>شهادات من الطرفين</td><td>السيرفر <b>والأجهزة</b></td><td>الأقوى والأصعب (محتاج <bdi><code>PKI</code></bdi>)</td></tr></table><ul><li><bdi><code>EAP-FAST</code></bdi> مراحل: <bdi><code>0</code></bdi> توزيع الـ PAC، <bdi><code>1</code></bdi> بناء النفق، <bdi><code>2</code></bdi> authentication المستخدم جواه.</li><li>في <bdi><code>PEAP</code></bdi> اظبط الأجهزة تثق في شهادات معينة بس، ومتسيبش القرار للمستخدم.</li></ul></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>الأقوى؟</b></p><button type="button">EAP-TLS</button><button type="button">PEAP</button><button type="button">LEAP</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>الـ authenticator في wireless؟</b></p><button type="button">AP أو WLC</button><button type="button">اللابتوب</button><button type="button">RADIUS</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>PAC تبع؟</b></p><button type="button">EAP-FAST</button><button type="button">PEAP</button><button type="button">WEP</button><p class="why" hidden>✅ </p></div></div>
+<nav class="pages"><a href="w-08.html">السابقة</a><a href="w-10.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["802.1X أدوار؟","supplicant, authenticator, authentication server"],["السيرفر غالبًا؟","RADIUS"],["EAP-TLS محتاج؟","شهادة على السيرفر والأجهزة"],["PEAP محتاج شهادة فين؟","السيرفر بس"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

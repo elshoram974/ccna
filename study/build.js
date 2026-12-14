@@ -80,8 +80,8 @@ const pages = [
   },
 ];
 
-pages.push(...require('./content-a.js')(helpers), ...require('./content-b.js')(helpers), ...require('./content-c.js')(helpers), ...require('./content-d.js')(helpers), ...require('./content-e.js')(helpers));
-const units = { '01-1': 'الوحدة 2: Network Fundamentals', 'u3-01': 'الوحدة 3: Network Access (LAN)', 'v-01': 'الوحدة 3: VLANs و Trunks', 's-01a': 'الوحدة 3: Spanning-Tree' };
+pages.push(...require('./content-a.js')(helpers), ...require('./content-b.js')(helpers), ...require('./content-c.js')(helpers), ...require('./content-d.js')(helpers), ...require('./content-e.js')(helpers), ...require('./content-f.js')(helpers));
+const units = { '01-1': 'الوحدة 2: Network Fundamentals', 'u3-01': 'الوحدة 3: Network Access (LAN)', 'v-01': 'الوحدة 3: VLANs و Trunks', 's-01a': 'الوحدة 3: Spanning-Tree', 'w-01a': 'الوحدة 3: Wireless' };
 const pending = require('./toc.json').map(([title, list]) => `<details class="box"><summary>${title} (${list.length}) — لسه</summary><ul dir="ltr">${list.map(n => `<li>${n.replace(/&/g, '&amp;')}</li>`).join('')}</ul></details>`).join('\n');
 const exams = require('./content-exams.js');
 

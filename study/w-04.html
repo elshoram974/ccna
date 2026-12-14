@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 32: معماريات Cisco اللاسلكية</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="w-04">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 32: معماريات Cisco اللاسلكية</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="auto" id="auto"><h2>Autonomous (Local MAC)</h2><p>كل الذكاء جوه الـ AP. بيتوصل بـ <bdi><code>trunk</code></bdi> فيه مثلًا <bdi><code>VLAN 10</code></bdi> للإدارة و <bdi><code>20</code></bdi> و <bdi><code>30</code></bdi> للـ SSIDs، وتدخل عليه بـ <bdi><code>SSH</code></bdi> تظبط القناة والقوة والـ SSIDs.</p><ul><li>كل AP يتظبط <b>لوحده</b>.</li><li>الـ VLANs لازم تتمد في الشبكة كلها (<bdi><code>stretched VLANs</code></bdi>) عشان الـ roaming.</li><li>مفيش نقطة مركزية لـ <bdi><code>QoS</code></bdi> أو <bdi><code>IDS</code></bdi>.</li><li>تمام لشبكة صغيرة، مبتكبرش كويس. (<bdi><code>Cisco Prime</code></bdi> يسهّل الإدارة شوية.)</li></ul></section>
+<section data-sec="split" id="split"><h2>Split-MAC</h2><p>نقسم الشغل: اللي <b>لازم فورًا</b> يفضل في الـ AP، والإدارة تروح للـ <bdi><code>WLC</code></bdi>.</p><table><tr><th><bdi><code>Lightweight AP</code></bdi> (real-time)</th><th><bdi><code>WLC</code></bdi> (management)</th></tr><tr><td>إرسال فريمات 802.11</td><td><bdi><code>authentication</code></bdi></td></tr><tr><td><bdi><code>MAC management</code></bdi></td><td><bdi><code>association</code></bdi> و <bdi><code>roaming</code></bdi></td></tr><tr><td>التشفير</td><td>الأمان و <bdi><code>QoS</code></bdi></td></tr></table><ul><li>الـ AP مبيشتغلش من غير WLC (الاستثناء <bdi><code>FlexConnect</code></bdi>).</li><li>الاتنين بيتأكدوا من بعض بشهادات <bdi><code>X.509</code></bdi>، فمحدش يضيف AP غريب.</li></ul></section>
+<section data-sec="capwap" id="capwap"><h2>CAPWAP</h2><p>نفق بين الـ AP والـ WLC (معيار <bdi><code>RFC 5415</code></bdi>، أصله <bdi><code>LWAPP</code></bdi> من Cisco).</p><table><tr><th>النفق</th><th>شايل إيه</th><th>UDP port</th><th>مشفر؟</th></tr><tr><td><bdi><code>Control</code></bdi></td><td>إعداد وإدارة الـ AP</td><td><bdi><code>5246</code></bdi></td><td>أيوه</td></tr><tr><td><bdi><code>Data</code></bdi></td><td>ترافيك الـ clients</td><td><bdi><code>5247</code></bdi></td><td>لأ افتراضيًا</td></tr></table><ul><li>الـ AP على <bdi><code>access port</code></bdi> في أي VLAN، المهم يوصل للـ WLC بالـ IP.</li><li>الـ WLC على <bdi><code>trunk</code></bdi> فيه كل VLANs الـ SSIDs.</li></ul></section>
+<section data-sec="wlcf" id="wlcf"><h2>اللي الـ WLC بيقدر يعمله</h2><ul><li><bdi><code>RF monitoring</code></bdi> واكتشاف <bdi><code>rogue APs</code></bdi>.</li><li><bdi><code>WIPS</code></bdi>: يمنع الدخول غير المصرح.</li><li>يختار القناة وقوة الإرسال لكل AP تلقائي.</li><li>يوزع الـ clients على الـ APs، و roaming سريع.</li><li><bdi><code>Self-healing</code></bdi>: لو AP مات، يزود قوة اللي حواليه.</li></ul></section>
+<section data-sec="cloud" id="cloud"><h2>Cloud-based AP (Meraki)</h2><p>الإدارة في الكلاود (<bdi><code>Cisco Meraki</code></bdi>): الـ AP يتوصل بالإنترنت ويظبط نفسه، وتتابع من <bdi><code>dashboard</code></bdi>.</p><table><tr><th></th><th>رايح فين</th></tr><tr><td><bdi><code>Control plane</code></bdi> (إدارة)</td><td>الكلاود</td></tr><tr><td><bdi><code>Data plane</code></bdi> (ترافيك المستخدمين)</td><td>يفضل في الشبكة المحلية، فمحتاج <bdi><code>trunk</code></bdi> للـ AP</td></tr></table></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>التشفير في split-MAC بيتعمل في؟</b></p><button type="button">الـ AP</button><button type="button">الـ WLC</button><button type="button">السويتش</button><p class="why" hidden>✅ real-time.</p></div><div class="quiz"><p><b>بورت سويتش للـ lightweight AP؟</b></p><button type="button">access</button><button type="button">trunk</button><button type="button">routed</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>في Meraki داتا المستخدمين؟</b></p><button type="button">تفضل محلية</button><button type="button">تروح الكلاود</button><button type="button">تعدي على WLC</button><p class="why" hidden>✅ </p></div></div>
+<nav class="pages"><a href="w-03b.html">السابقة</a><a href="w-05.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["Split-MAC؟","real-time في AP، والإدارة في WLC"],["CAPWAP ports؟","5246 control و 5247 data"],["مين مشفر افتراضيًا؟","control tunnel"],["Meraki؟","cloud-based: الإدارة بس في الكلاود"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

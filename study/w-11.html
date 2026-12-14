@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 39: WPA و WPA2 و WPA3</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="w-11">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 39: WPA و WPA2 و WPA3</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="modes" id="modes"><h2>Personal و Enterprise</h2><p><bdi><code>WPA</code></bdi> شهادة من <bdi><code>Wi-Fi Alliance</code></bdi>. ليها وضعين:</p><table><tr><th><bdi><code>Personal</code></bdi></th><th><bdi><code>Enterprise</code></bdi></th></tr><tr><td><bdi><code>PSK</code></bdi></td><td><bdi><code>802.1X</code></bdi> + <bdi><code>RADIUS</code></bdi></td></tr><tr><td>المفتاح مبيتبعتش، بيتعمل منه مفاتيح بـ <bdi><code>4-way handshake</code></bdi></td><td>أي <bdi><code>EAP</code></bdi> method</td></tr></table></section>
+<section data-sec="ver" id="ver"><h2>الإصدارات</h2><table><tr><th></th><th><bdi><code>WPA</code></bdi> (2003)</th><th><bdi><code>WPA2</code></bdi> (2004)</th><th><bdi><code>WPA3</code></bdi> (2018)</th></tr><tr><td>التشفير</td><td><bdi><code>TKIP</code></bdi> (RC4)</td><td><bdi><code>AES-CCMP</code></bdi></td><td><bdi><code>AES</code></bdi> (CCMP / GCMP)</td></tr><tr><td><bdi><code>PMF</code></bdi></td><td>لأ</td><td>اختياري</td><td><b>إجباري</b></td></tr></table><ul><li><bdi><code>WPA</code></bdi> اتعمل كإسعاف سريع لـ <bdi><code>WEP</code></bdi> من غير تغيير الـ hardware.</li><li><bdi><code>WPA2</code></bdi> مبني على <bdi><code>802.11i</code></bdi>. ممكن <bdi><code>TKIP</code></bdi> كـ fallback للقديم.</li><li><bdi><code>WPS</code></bdi> (زرار أو PIN) فيه ثغرة من 2011 تكشف المفتاح: <b>اقفله</b>.</li><li><bdi><code>PMF</code></bdi> (<bdi><code>Protected Management Frames</code></bdi>) بيحمي رسايل الإدارة من التزوير.</li></ul></section>
+<section data-sec="wpa3" id="wpa3"><h2>الجديد في WPA3</h2><table><tr><th>الميزة</th><th>بتعمل إيه</th></tr><tr><td><bdi><code>SAE</code></bdi></td><td>بدل الـ handshake القديمة، يقاوم الـ <bdi><code>offline dictionary attack</code></bdi></td></tr><tr><td><bdi><code>Forward secrecy</code></bdi></td><td>لو الباسورد اتعرف بعدين، الترافيك القديم مبيتفكش</td></tr><tr><td><bdi><code>OWE</code></bdi> (Enhanced Open)</td><td>تشفير للشبكات المفتوحة، من غير authentication</td></tr><tr><td><bdi><code>DPP</code></bdi> (Easy Connect)</td><td>بديل <bdi><code>WPS</code></bdi>: توصيل أجهزة IoT بـ <bdi><code>QR</code></bdi> أو <bdi><code>NFC</code></bdi></td></tr></table><p class="tip">للامتحان: <bdi><code>WPA3</code></bdi> = <bdi><code>GCMP</code></bdi>. في الواقع <bdi><code>WPA3-Personal</code></bdi> لسه بيستخدم <bdi><code>AES-128 CCMP</code></bdi> أساسي، و<bdi><code>192-bit</code></bdi> وضع في <bdi><code>Enterprise</code></bdi>.</p></section>
+<section data-sec="choose" id="choose"><h2>تختار إيه</h2><p>أعلى إصدار تدعمه كل أجهزتك. ومع <bdi><code>PSK</code></bdi> خلي الباسورد طويل ومش كلمة في القاموس.</p></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>يقاوم offline attack؟</b></p><button type="button">SAE</button><button type="button">PSK مع WPA2</button><button type="button">WPS</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>Enterprise mode بيستخدم؟</b></p><button type="button">802.1X</button><button type="button">PSK</button><button type="button">MAC filter</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>WPS المفروض؟</b></p><button type="button">يتقفل</button><button type="button">يتفتح</button><button type="button">يتفتح للضيوف</button><p class="why" hidden>✅ </p></div></div>
+<nav class="pages"><a href="w-10.html">السابقة</a><a href="w-12.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["WPA2 التشفير؟","AES-CCMP"],["WPA3 بدل 4-way handshake للتحقق؟","SAE"],["PMF في WPA3؟","إجباري"],["OWE؟","تشفير للشبكة المفتوحة"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

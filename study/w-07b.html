@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 35 — حصة 2: الـ Wizard والتأكد</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="w-07b">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 35 — حصة 2: الـ Wizard والتأكد</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="boot" id="boot"><h2>أول تشغيل</h2><p>المثال <bdi><code>WLC 2504</code></bdi> و APs <bdi><code>2702</code></bdi>. لو عايز reset: وأنت بتشغّل اضغط <bdi><code>ESC</code></bdi> واختار <bdi><code>Clear configuration</code></bdi>. بعدها يبدأ الـ wizard. اللي بين <bdi><code>[ ]</code></bdi> هو الافتراضي، واضغط Enter تاخده.</p></section>
+<section data-sec="wiz" id="wiz"><h2>إجابات الـ wizard</h2><table><tr><th>السؤال</th><th>الإجابة</th></tr><tr><td><bdi><code>Terminate autoinstall?</code></bdi></td><td><bdi><code>yes</code></bdi> (Enter)</td></tr><tr><td><bdi><code>System Name</code></bdi></td><td><bdi><code>WLC1</code></bdi></td></tr><tr><td><bdi><code>Administrative User / Password</code></bdi></td><td><bdi><code>admin</code></bdi> وباسورد قوي</td></tr><tr><td><bdi><code>Link Aggregation</code></bdi></td><td><bdi><code>NO</code></bdi></td></tr><tr><td><bdi><code>Management IP / Netmask / Router</code></bdi></td><td><bdi><code>192.168.10.100</code></bdi> / <bdi><code>255.255.255.0</code></bdi> / <bdi><code>192.168.10.254</code></bdi></td></tr><tr><td><bdi><code>Management VLAN / Port</code></bdi></td><td><bdi><code>10</code></bdi> / <bdi><code>1</code></bdi></td></tr><tr><td><bdi><code>DHCP Server</code></bdi></td><td><bdi><code>192.168.10.254</code></bdi></td></tr><tr><td><bdi><code>Virtual Gateway IP</code></bdi></td><td><bdi><code>192.0.2.1</code></bdi></td></tr><tr><td><bdi><code>Multicast IP</code></bdi></td><td><bdi><code>239.1.1.1</code></bdi></td></tr><tr><td><bdi><code>Mobility/RF Group Name</code></bdi></td><td><bdi><code>mobility</code></bdi></td></tr><tr><td><bdi><code>Network Name (SSID)</code></bdi></td><td><bdi><code>lab</code></bdi></td></tr><tr><td><bdi><code>Configure a RADIUS Server now?</code></bdi></td><td><bdi><code>no</code></bdi></td></tr><tr><td><bdi><code>Country Code</code></bdi></td><td>كود بلدك</td></tr><tr><td><bdi><code>802.11a / b / g</code></bdi> و <bdi><code>Auto-RF</code></bdi></td><td>سيبهم <bdi><code>YES</code></bdi></td></tr><tr><td>الوقت</td><td><bdi><code>NTP</code></bdi> أو يدوي</td></tr><tr><td><bdi><code>Configuration correct?</code></bdi></td><td><bdi><code>yes</code></bdi> ثم يعمل reboot</td></tr></table><ul><li><bdi><code>Virtual IP</code></bdi>: للتعامل بين الـ WLC والـ clients بس (mobility، DHCP relay، guest web login). <bdi><code>192.0.2.0/24</code></bdi> مخصصة للتجارب فآمنة. زمان كانوا بيستخدموا <bdi><code>1.1.1.1</code></bdi>، ودلوقتي ده DNS بتاع Cloudflare.</li><li>نفس <bdi><code>Mobility group</code></bdi> = الـ WLCs تعمل roaming وتسند بعض. نفس <bdi><code>RF group</code></bdi> = تحسب القنوات سوا.</li></ul></section>
+<section data-sec="ver" id="ver"><h2>التأكد</h2><pre dir="ltr">SW1# show ip dhcp binding
+192.168.10.22   01d4.6d50.fa18.64   Automatic
+192.168.10.23   0188.1dfc.af4e.58   Automatic</pre><ol><li>شوف إن الـ APs خدت IP (الأمر اللي فوق).</li><li>افتح المتصفح على <bdi><code>https://192.168.10.100</code></bdi>.</li><li>ادخل باليوزر والباسورد.</li><li>في الـ dashboard تأكد إن الـ APs عملت join.</li><li>للإعداد اضغط <bdi><code>Advanced</code></bdi> فوق على اليمين.</li></ol></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>ليه متستخدمش 1.1.1.1 كـ virtual IP؟</b></p><button type="button">ده DNS عام</button><button type="button">private</button><button type="button">multicast</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>Auto-RF بيعمل؟</b></p><button type="button">يختار القناة والقوة</button><button type="button">يشفر</button><button type="button">يوزع IP</button><p class="why" hidden>✅ </p></div></div>
+<nav class="pages"><a href="w-07a.html">السابقة</a><a href="w-08.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["IP الـ virtual interface؟","192.0.2.1"],["تعرف إن APs خدت IP؟","show ip dhcp binding"],["شاشة الإعدادات الكاملة؟","Advanced"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

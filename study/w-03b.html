@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 31 — حصة 2: ESS و Mesh و أوضاع تانية</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="w-03b">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 31 — حصة 2: ESS و Mesh و أوضاع تانية</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="ess" id="ess"><h2>ESS</h2><p>محتاجينها لسببين: <b>التغطية</b> (AP واحد ميكفيش دور كامل)، و<b>السرعة</b> (القناة واحدة و half-duplex، وكل ما المستخدمين زادوا السرعة قلت. والجهاز البعيد بيبعت ببطء فياخد وقت هوا أكتر).</p><ul><li>نفس الـ <bdi><code>SSID</code></bdi>، وكل AP ليه <bdi><code>BSSID</code></bdi> مختلف.</li><li>لازم <b>overlap</b> بين الـ APs عشان <bdi><code>roaming</code></bdi>.</li><li>APs المتجاورة على <b>قنوات مختلفة</b> عشان متتداخلش.</li></ul></section>
+<section data-sec="mesh" id="mesh"><h2>Mesh (MBSS)</h2><p>لما توصيل كابل لكل AP صعب (مدينة مثلًا).</p><figure><svg viewBox="0 0 360 292" width="360" role="img"><rect x="30" y="0" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="27" text-anchor="middle" direction="ltr">Wired network</text><path d="M180 46v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="62" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="89" text-anchor="middle" direction="ltr">RAP (Root AP)</text><path d="M180 108v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="124" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="151" text-anchor="middle" direction="ltr">MAP (wireless backhaul)</text><path d="M180 170v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="186" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="213" text-anchor="middle" direction="ltr">MAP</text><path d="M180 232v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="248" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="275" text-anchor="middle" direction="ltr">Clients</text></svg><figcaption>واحد على الأقل بالكابل</figcaption></figure><ul><li>غالبًا راديو للـ <bdi><code>backhaul</code></bdi> بين الـ APs، وراديو للـ clients.</li><li>محتاج بروتوكول يختار أحسن طريق من غير loop: معيار <bdi><code>802.11s</code></bdi>، و Cisco عندها <bdi><code>AWPP</code></bdi>.</li></ul></section>
+<section data-sec="modes" id="modes"><h2>أوضاع تانية</h2><table><tr><th>الوضع</th><th>شغلته</th><th>ملاحظة</th></tr><tr><td><bdi><code>Repeater</code></bdi></td><td>يعيد إرسال الإشارة لمدى أبعد</td><td>overlap حوالي 50%، ولو راديو واحد السرعة <b>تقل للنص</b></td></tr><tr><td><bdi><code>Workgroup Bridge</code></bdi></td><td>يوصل جهاز سلكي (طابعة قديمة) بالـ Wi-Fi</td><td><bdi><code>uWGB</code></bdi> لجهاز واحد، <bdi><code>WGB</code></bdi> (Cisco) لكذا جهاز</td></tr><tr><td><bdi><code>Outdoor Bridge</code></bdi></td><td>يربط مبنيين من غير كابل</td><td><bdi><code>point-to-point</code></bdi> أو <bdi><code>point-to-multipoint</code></bdi></td></tr></table><p class="tip">في <bdi><code>point-to-point</code></bdi> بنستخدم antennas موجهة (<bdi><code>directional</code></bdi>). الموقع اللي في النص في <bdi><code>multipoint</code></bdi> بياخد <bdi><code>omnidirectional</code></bdi>.</p></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>APs في ESS المتجاورة تبقى على؟</b></p><button type="button">قنوات مختلفة</button><button type="button">نفس القناة</button><button type="button">نفس الـ BSSID</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>تربط مبنيين من غير كابل؟</b></p><button type="button">Outdoor Bridge</button><button type="button">Repeater</button><button type="button">IBSS</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>معيار الـ mesh؟</b></p><button type="button">802.11s</button><button type="button">802.11i</button><button type="button">802.1X</button><p class="why" hidden>✅ </p></div></div>
+<nav class="pages"><a href="w-03a.html">السابقة</a><a href="w-04.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["ليه ESS؟","التغطية والسرعة"],["RAP؟","AP في الـ mesh متوصل بالكابل"],["Repeater براديو واحد؟","السرعة تقل للنص تقريبًا"],["WGB؟","يوصل أجهزة سلكية بشبكة wireless"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

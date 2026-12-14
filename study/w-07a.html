@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 35 — حصة 1: إعداد السويتش للـ WLC</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="w-07a">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 35 — حصة 1: إعداد السويتش للـ WLC</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="plan" id="plan"><h2>الخطة</h2><table><tr><th>VLAN</th><th>استخدامها</th><th>Subnet</th></tr><tr><td>10</td><td>management (WLC و APs)</td><td><bdi><code>192.168.10.0/24</code></bdi></td></tr><tr><td>20</td><td>SSID1</td><td><bdi><code>192.168.20.0/24</code></bdi></td></tr><tr><td>30</td><td>SSID2 (مثلًا ضيوف)</td><td><bdi><code>192.168.30.0/24</code></bdi></td></tr></table><p><bdi><code>WLC1</code></bdi> = <bdi><code>192.168.10.100</code></bdi>، و <bdi><code>SW1</code></bdi> = <bdi><code>.254</code></bdi> في كل VLAN. السويتش L3 وهو الـ gateway و <bdi><code>DHCP</code></bdi>.</p></section>
+<section data-sec="vlan" id="vlan"><h2>1) الـ VLANs والـ ports</h2><pre dir="ltr">SW1(config)# vlan 10
+SW1(config-vlan)# name MANAGEMENT
+SW1(config)# vlan 20
+SW1(config-vlan)# name SSID1
+SW1(config)# vlan 30
+SW1(config-vlan)# name SSID2
+
+! to the WLC: trunk
+SW1(config)# interface gi0/6
+SW1(config-if)# switchport trunk encapsulation dot1q
+SW1(config-if)# switchport mode trunk
+SW1(config-if)# switchport trunk allowed vlan 10,20,30
+
+! to the APs: access
+SW1(config)# interface range gi0/7 - 8
+SW1(config-if-range)# switchport mode access
+SW1(config-if-range)# switchport access vlan 10
+SW1(config-if-range)# spanning-tree portfast</pre></section>
+<section data-sec="l3" id="l3"><h2>2) الـ routing و DHCP</h2><pre dir="ltr">SW1(config)# ip routing
+SW1(config)# interface vlan 10
+SW1(config-if)# ip address 192.168.10.254 255.255.255.0
+SW1(config)# interface vlan 20
+SW1(config-if)# ip address 192.168.20.254 255.255.255.0
+SW1(config)# interface vlan 30
+SW1(config-if)# ip address 192.168.30.254 255.255.255.0
+
+SW1(config)# ip dhcp pool VLAN10
+SW1(dhcp-config)# network 192.168.10.0 255.255.255.0
+SW1(dhcp-config)# default-router 192.168.10.254
+! repeat for VLAN20 and VLAN30</pre><p>الـ APs في نفس VLAN بتاع الـ WLC، فبتلاقيه <b>لوحدها</b>.</p></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>ليه WLC على trunk؟</b></p><button type="button">محتاج كل VLANs الـ SSIDs</button><button type="button">عشان PoE</button><button type="button">عشان CAPWAP مشفر</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>أمر DHCP يحدد الـ gateway؟</b></p><button type="button">default-router</button><button type="button">ip gateway</button><button type="button">network</button><p class="why" hidden>✅ </p></div></div>
+<nav class="pages"><a href="w-06.html">السابقة</a><a href="w-07b.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["بورت الـ WLC؟","trunk"],["بورت الـ AP (lightweight)؟","access في VLAN الإدارة"],["يشغل routing على L3 switch؟","ip routing"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

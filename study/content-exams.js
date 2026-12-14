@@ -172,3 +172,29 @@ BPDU Guard لما يستقبل BPDU | err-disabled | forwarding | listening`),
   task: '3 سويتشات في مثلث بلينكات Gigabit. الـ MAC: SW1 = 00aa، SW2 = 00bb، SW3 = 00cc. اكتب root و port roles من غير تعديل، وبعدين الأوامر اللي تخلي SW3 هو root لـ VLAN 1 و SW2 البديل، وتشغّل RSTP و PortFast مع BPDU Guard.',
   answer: 'من غير تعديل: SW1 root (ports بتاعته designated)، SW2 و SW3 الـ root port ناحية SW1، لينك SW2–SW3: SW2 designated و SW3 alternate. الأوامر: SW3: spanning-tree vlan 1 root primary > SW2: spanning-tree vlan 1 root secondary > على التلاتة: spanning-tree mode rapid-pvst > spanning-tree portfast default > spanning-tree portfast bpduguard default',
 });
+
+module.exports.push({
+  id: 'exam-8', title: 'امتحان 8: Wireless', after: 'w-12', q: q(`
+Wi-Fi بيستخدم | CSMA/CA | CSMA/CD | Token passing
+قنوات 2.4 غير المتداخلة | 1 و 6 و 11 | 1 و 2 و 3 | 2 و 7 و 12
+أقصى سرعة 802.11b | 11 Mbit | 54 Mbit | 600 Mbit
+معيار Wi-Fi من IEEE | 802.11 | 802.3 | 802.1Q
+BSSID هو | MAC راديو الـ AP | اسم الشبكة | IP الـ AP
+شبكة ad hoc | IBSS | BSS | ESS
+كذا AP بنفس SSID | ESS | IBSS | BSA
+في split-MAC التشفير في | AP | WLC | RADIUS
+CAPWAP control port | UDP 5246 | TCP 443 | UDP 67
+lightweight AP يتوصل بـ | access port | trunk port | console
+وضع AP لفرع بعيد | FlexConnect | Local | Sniffer
+أقصى APs لـ Embedded WLC | 200 | 6000 | 100
+الـ supplicant هو | جهاز المستخدم | RADIUS | الـ WLC
+شهادة على السيرفر والأجهزة | EAP-TLS | PEAP | LEAP
+WPA2 بيشفر بـ | AES-CCMP | RC4 | DES
+TKIP مبني على | RC4 | AES | 3DES
+WPA3 Personal authentication | SAE | open | WEP shared key
+MIC وظيفته | يكشف التعديل | يشفر | يوزع IP
+إخفاء SSID | مش حماية حقيقية | أقوى حماية | بيشفر البيانات
+dynamic interface على WLC | يربط WLAN بـ VLAN | للدخول بـ SSH | يوصل الـ APs`),
+  task: 'شركة عايزة شبكتين: Staff على VLAN 20 و Guest على VLAN 30، وWLC واحد IP 192.168.10.100 على VLAN 10. حدد: نوع port السويتش للـ WLC وللـ AP، وكام SSID وكام dynamic interface، ونوع الأمان المناسب لكل شبكة.',
+  answer: 'port الـ WLC: trunk فيه 10 و 20 و 30. port الـ AP: access في VLAN 10 مع portfast. 2 SSID و 2 dynamic interface (20 و 30). Staff: WPA2 أو WPA3 Enterprise (802.1X + RADIUS). Guest: PSK أو open مع web authentication، على VLAN محدودة.',
+});

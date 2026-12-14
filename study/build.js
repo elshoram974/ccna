@@ -123,8 +123,18 @@ for (const e of exams) {
 
 const row = p => `<div class="box"><a class="lesson" href="${p.id}.html"><span>${p.title}</span><span data-count="${p.id}" data-total="${p.secs.length}"></span></a></div>`;
 const examRow = e => `<div class="box" style="border-color:#e8a317"><a class="lesson" href="${e.id}.html"><span>📝 ${e.title}</span><span data-best="${e.id}"></span></a></div>`;
+// index: one heading per course unit, one collapsible box per topic
+const groups = [];
+pages.forEach(p => {
+  if (units[p.id]) { const [unit, topic] = units[p.id].split(': '); groups.push({ unit, topic, n: 0, html: '' }); }
+  const g = groups[groups.length - 1];
+  g.n++;
+  g.html += row(p) + exams.filter(e => e.after === p.id).map(examRow).join('');
+});
+const tree = groups.map((g, i) => (i && groups[i - 1].unit === g.unit ? '' : `<h2>${g.unit}</h2>`) +
+  `<details class="box unit"><summary><bdi>${g.topic}</bdi> <small>(${g.n} صفحة)</small></summary>${g.html}</details>`).join('\n');
 fs.writeFileSync(out('index.html'), shell('index', 'مذاكرة CCNA', `<h1>مذاكرة CCNA</h1>
-${pages.map(p => (units[p.id] ? `<h2 dir="auto">${units[p.id]}</h2>` : '') + row(p) + exams.filter(e => e.after === p.id).map(examRow).join('')).join('\n')}
+${tree}
 <h2>باقي الكورس</h2>
 <div class="nohl">${pending}</div>
 <div class="box"><p><a href="../index.html">🏠 الصفحة الرئيسية</a></p></div>

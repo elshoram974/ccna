@@ -48,3 +48,7 @@ td,th{overflow-wrap:anywhere}
 
 /* phones: keep numbers and code whole; a wide table scrolls inside itself */
 @media(max-width:480px){table{display:block;overflow-x:auto;font-size:.82rem}td,th{padding:4px 5px;overflow-wrap:normal}td code{white-space:nowrap;padding:1px 3px}}
+
+/* index: collapsible topics */
+.unit>summary{cursor:pointer;font-weight:700;font-size:1.05rem}
+.unit>.box{margin:8px 0 0;padding:10px 12px}

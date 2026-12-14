@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 52: Route Summarization</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="g-12">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 52: Route Summarization</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="what" id="what"><h2>الفكرة</h2><p>بدل ما الراوتر يعلن 4 شبكات، يعلن <b>سطر واحد</b> يغطيهم: جدول أصغر.</p></section>
+<section data-sec="bin" id="bin"><h2>بالـ binary</h2><p>دوّر على الـ bits <b>المشتركة</b> من الشمال.</p><pre dir="ltr">192.168.0.0   11000000.10101000.000000|00.00000000
+192.168.1.0   11000000.10101000.000000|01.00000000
+192.168.2.0   11000000.10101000.000000|10.00000000
+192.168.3.0   11000000.10101000.000000|11.00000000</pre><p>8 + 8 + 6 = 22. الملخص <bdi><code>192.168.0.0/22</code></bdi> (<bdi><code>255.255.252.0</code></bdi>).</p></section>
+<section data-sec="fast" id="fast"><h2>بالعشري</h2><p>عدد الشبكات 4: الـ mask = 256 - 4 = <bdi><code>252</code></bdi> في الـ octet اللي بيتغير. أو: كل ضعف ينقص <bdi><code>/</code></bdi> بواحد.</p><table><tr><th>الملخص</th><th>كام <bdi><code>/16</code></bdi></th></tr><tr><td><bdi><code>172.16.0.0/16</code></bdi></td><td>1</td></tr><tr><td><bdi><code>172.16.0.0/15</code></bdi></td><td>2</td></tr><tr><td><bdi><code>172.16.0.0/14</code></bdi></td><td>4</td></tr><tr><td><bdi><code>172.16.0.0/13</code></bdi></td><td>8 (من 16 لـ 23)</td></tr></table><p class="tip">الحيلة دي صح لو العدد 2 أو 4 أو 8 ...، وأول شبكة <b>مضاعف</b> للعدد. <bdi><code>192.168.1.0</code></bdi> لـ <bdi><code>4.0</code></bdi> متتلخصش في <bdi><code>/22</code></bdi> واحد.</p></section>
+<section data-sec="hw" id="hw"><h2>واجب</h2><p>✏️ <b>جرّب:</b> لخّص <bdi><code>10.1.8.0/24</code></bdi> لـ <bdi><code>10.1.15.0/24</code></bdi>.</p><details><summary>الحل</summary><p>8 شبكات، و 8 مضاعف لـ 8: <bdi><code>10.1.8.0/21</code></bdi>.</p></details></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>ملخص 192.168.0.0 و 1.0 (/24)؟</b></p><button type="button">192.168.0.0/23</button><button type="button">192.168.0.0/22</button><button type="button">192.168.0.0/25</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>ملخص 172.16 لـ 172.23 (/16)؟</b></p><button type="button">172.16.0.0/13</button><button type="button">172.16.0.0/12</button><button type="button">172.16.0.0/14</button><p class="why" hidden>✅ </p></div></div>
+<nav class="pages"><a href="g-11.html">السابقة</a><a href="g-13.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["فايدة summarization؟","routing table أصغر"],["4 شبكات /24 = ؟","/22"],["شرط الحيلة؟","العدد قوة 2 والبداية مضاعف له"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

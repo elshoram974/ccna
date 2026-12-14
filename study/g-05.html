@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 45: الأرقام الثنائية (Binary)</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="g-05">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 45: الأرقام الثنائية (Binary)</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="bits" id="bits"><h2>الخانات</h2><p><bdi><code>binary</code></bdi> فيه 0 (مقفول) و 1 (شغال) بس. الـ byte 8 خانات، وكل خانة ضعف اللي على يمينها:</p><table><tr><th>128</th><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th></tr><tr><td>bit 8</td><td>bit 7</td><td>bit 6</td><td>bit 5</td><td>bit 4</td><td>bit 3</td><td>bit 2</td><td>bit 1</td></tr></table><p>أقصى الشمال <bdi><code>MSB</code></bdi> (128)، وأقصى اليمين <bdi><code>LSB</code></bdi> (1). أكبر رقم في 8 خانات <bdi><code>255</code></bdi>.</p></section>
+<section data-sec="d2b" id="d2b"><h2>من عشري لـ binary</h2><p>امشي من الشمال: الخانة تنفع تدخل؟ حط 1 واطرحها. لأ؟ حط 0.</p><p>مثال <bdi><code>178</code></bdi>: 128 ✓ (فاضل 50)، 64 ✗، 32 ✓ (18)، 16 ✓ (2)، 2 ✓.</p><table><tr><th>128</th><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr></table><p>✏️ <b>جرّب:</b> حوّل <bdi><code>31</code></bdi> و <bdi><code>100</code></bdi>.</p><details><summary>الحل</summary><p><bdi><code>31</code></bdi> = <bdi><code>00011111</code></bdi>. <bdi><code>100</code></bdi> = 64+32+4 = <bdi><code>01100100</code></bdi>.</p></details></section>
+<section data-sec="b2d" id="b2d"><h2>من binary لعشري</h2><p>اجمع قيمة كل خانة فيها 1.</p><table><tr><th>128</th><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr></table><p>128+32+16+8+4+2 = <bdi><code>190</code></bdi>.</p><p>✏️ <b>جرّب:</b> <bdi><code>00010110</code></bdi> و <bdi><code>11000000</code></bdi> يساووا كام؟</p><details><summary>الحل</summary><p><bdi><code>22</code></bdi> و <bdi><code>192</code></bdi>.</p></details></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>11100000 =</b></p><button type="button">224</button><button type="button">192</button><button type="button">240</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>10 =</b></p><button type="button">00001010</button><button type="button">00001100</button><button type="button">00001001</button><p class="why" hidden>✅ </p></div></div>
+<nav class="pages"><a href="g-04.html">السابقة</a><a href="g-06.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["قيم خانات الـ byte؟","128 64 32 16 8 4 2 1"],["أكبر رقم في 8 bits؟","255"],["MSB؟","الخانة اللي قيمتها 128"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

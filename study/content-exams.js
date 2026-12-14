@@ -198,3 +198,27 @@ dynamic interface على WLC | يربط WLAN بـ VLAN | للدخول بـ SSH |
   task: 'شركة عايزة شبكتين: Staff على VLAN 20 و Guest على VLAN 30، وWLC واحد IP 192.168.10.100 على VLAN 10. حدد: نوع port السويتش للـ WLC وللـ AP، وكام SSID وكام dynamic interface، ونوع الأمان المناسب لكل شبكة.',
   answer: 'port الـ WLC: trunk فيه 10 و 20 و 30. port الـ AP: access في VLAN 10 مع portfast. 2 SSID و 2 dynamic interface (20 و 30). Staff: WPA2 أو WPA3 Enterprise (802.1X + RADIUS). Guest: PSK أو open مع web authentication، على VLAN محدودة.',
 });
+
+module.exports.push({
+  id: 'exam-9', title: 'امتحان 9: Routing و WAN و Subnetting', after: 'g-13', q: q(`
+الراوتر بيقرر بـ | destination IP | destination MAC | source MAC
+port الراوتر الافتراضي | shutdown | شغال | access
+clock rate على | DCE | DTE | السويتش
+T1 | 1.544 Mbps | 2.048 Mbps | 64 kbps
+E-LAN | full mesh | point-to-point | hub and spoke
+11001000 = | 200 | 196 | 208
+0x2F = | 47 | 31 | 215
+/27 | 255.255.255.224 | 255.255.255.240 | 255.255.255.192
+أجهزة /28 | 14 | 16 | 30
+شبكة 192.168.5.77/28 | 192.168.5.64 | 192.168.5.72 | 192.168.5.76
+broadcast لـ 10.1.1.0/30 | 10.1.1.3 | 10.1.1.4 | 10.1.1.2
+شبكة 172.16.45.14/20 | 172.16.32.0 | 172.16.40.0 | 172.16.48.0
+100 جهاز أصغر mask | /25 | /26 | /24
+أول خطوة في VLSM | أكبر شبكة | أصغر شبكة | لينكات الراوترات
+ملخص 10.0.0.0/24 لـ 10.0.3.0/24 | 10.0.0.0/22 | 10.0.0.0/23 | 10.0.0.0/21
+wildcard /27 | 0.0.0.31 | 0.0.0.32 | 0.0.0.224
+12 subnet من Class A محتاجين | 4 bits | 3 bits | 12 bits
+أول جهاز في 192.168.1.128/26 | 192.168.1.129 | 192.168.1.128 | 192.168.1.130`),
+  task: 'عندك 192.168.10.0/24. المطلوب بـ VLSM: قسم Sales فيه 60 جهاز، و IT فيه 28، و HR فيه 12، ولينك بين راوترين. اكتب لكل واحدة: network و mask وأول وآخر جهاز و broadcast.',
+  answer: 'Sales: 192.168.10.0/26، من .1 لـ .62، bc .63. IT: 192.168.10.64/27، من .65 لـ .94، bc .95. HR: 192.168.10.96/28، من .97 لـ .110، bc .111. اللينك: 192.168.10.112/30، .113 و .114، bc .115.',
+});

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 44: Metro Ethernet</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="g-04">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 44: Metro Ethernet</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="why" id="why"><h2>الفكرة</h2><p><bdi><code>Ethernet</code></bdi> رخيص ومنتشر، وبالفايبر بقى يقطع مسافات طويلة. بدأ في المدن (<bdi><code>MAN</code></bdi>) فاتسمى <bdi><code>Metro Ethernet</code></bdi>، وعلى المسافات الأبعد <bdi><code>Carrier Ethernet</code></bdi>.</p><table><tr><th>المعيار</th><th>المسافة</th><th>السرعة</th></tr><tr><td><bdi><code>100Base-LX10</code></bdi></td><td>10 km</td><td>100 Mbps</td></tr><tr><td><bdi><code>1000Base-LX10</code></bdi></td><td>10 km</td><td>1 Gbps</td></tr><tr><td><bdi><code>1000Base-ZX</code></bdi></td><td>حوالي 70 km أو أكتر</td><td>1 Gbps</td></tr><tr><td><bdi><code>10GBase-ER</code></bdi></td><td>40 km</td><td>10 Gbps</td></tr><tr><td><bdi><code>100GBase-ER4</code></bdi></td><td>40 km</td><td>100 Gbps</td></tr></table><p>بالنسبة لك كأنك متوصل بسويتش عادي. اللي جوه شبكة الشركة (زي <bdi><code>MPLS</code></bdi>) مش شغلك.</p></section>
+<section data-sec="svc" id="svc"><h2>الخدمات</h2><p>منظمة <bdi><code>MEF</code></bdi> (<bdi><code>Metro Ethernet Forum</code></bdi>) بتعرّف الخدمات:</p><table><tr><th>الخدمة</th><th>الشكل</th><th>اسم تاني</th></tr><tr><td><bdi><code>E-Line</code></bdi></td><td>موقعين <bdi><code>point-to-point</code></bdi> (الرابط اسمه <bdi><code>EVC</code></bdi>)</td><td><bdi><code>VPWS</code></bdi></td></tr><tr><td><bdi><code>E-LAN</code></bdi></td><td>كل المواقع تكلم بعض (<bdi><code>full mesh</code></bdi>) كأنه سويتش كبير</td><td><bdi><code>VPLS</code></bdi></td></tr><tr><td><bdi><code>E-Tree</code></bdi></td><td>مركز (<bdi><code>root</code></bdi>) وفروع (<bdi><code>leaves</code></bdi>)، الفروع تكلم بعض عن طريق المركز</td><td><bdi><code>hub and spoke</code></bdi></td></tr></table><p>عايز كذا <bdi><code>E-Line</code></bdi> على port واحد؟ <bdi><code>802.1Q trunk</code></bdi>، وكل واحد على <bdi><code>VLAN</code></bdi>.</p></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>4 فروع كلهم يكلموا بعض مباشرة؟</b></p><button type="button">E-LAN</button><button type="button">E-Line</button><button type="button">E-Tree</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>الراوترين على E-Line يبقوا؟</b></p><button type="button">في نفس الـ subnet</button><button type="button">في subnets مختلفة</button><button type="button">من غير IP</button><p class="why" hidden>✅ رابط طبقة 2.</p></div></div>
+<nav class="pages"><a href="g-03b.html">السابقة</a><a href="g-05.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["E-Line؟","point-to-point"],["E-LAN؟","full mesh زي سويتش"],["E-Tree؟","root و leaves"],["MEF؟","المنظمة اللي بتعرف الخدمات"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

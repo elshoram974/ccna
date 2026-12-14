@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 46: Hexadecimal</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="g-06">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 46: Hexadecimal</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="what" id="what"><h2>النظام</h2><p><bdi><code>hex</code></bdi> من <bdi><code>0</code></bdi> لـ <bdi><code>F</code></bdi> (16 رمز). بنستخدمه في <bdi><code>MAC</code></bdi> و <bdi><code>IPv6</code></bdi>. بيتكتب قبله <bdi><code>0x</code></bdi>.</p><table><tr><th>عشري</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th></tr><tr><td><bdi><code>hex</code></bdi></td><td><bdi><code>A</code></bdi></td><td><bdi><code>B</code></bdi></td><td><bdi><code>C</code></bdi></td><td><bdi><code>D</code></bdi></td><td><bdi><code>E</code></bdi></td><td><bdi><code>F</code></bdi></td></tr></table></section>
+<section data-sec="nib" id="nib"><h2>الحيلة: nibble</h2><p>قسّم الـ byte نصين (كل 4 bits = <bdi><code>nibble</code></bdi>، خاناتهم <bdi><code>8 4 2 1</code></bdi>)، وكل نص رمز <bdi><code>hex</code></bdi> واحد.</p><table><tr><th>العشري</th><th>Binary</th><th>النصين</th><th>Hex</th></tr><tr><td>255</td><td><bdi><code>11111111</code></bdi></td><td>15 و 15</td><td><bdi><code>0xFF</code></bdi></td></tr><tr><td>118</td><td><bdi><code>01110110</code></bdi></td><td>7 و 6</td><td><bdi><code>0x76</code></bdi></td></tr><tr><td>206</td><td><bdi><code>11001110</code></bdi></td><td>12 و 14</td><td><bdi><code>0xCE</code></bdi></td></tr></table><p>✏️ <b>جرّب:</b> حوّل <bdi><code>0xA9</code></bdi> لعشري، و <bdi><code>60</code></bdi> لـ hex.</p><details><summary>الحل</summary><p><bdi><code>0xA9</code></bdi> = 10×16 + 9 = <bdi><code>169</code></bdi>. <bdi><code>60</code></bdi> = <bdi><code>00111100</code></bdi> = <bdi><code>0x3C</code></bdi>.</p></details></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>0x1A =</b></p><button type="button">26</button><button type="button">17</button><button type="button">110</button><p class="why" hidden>✅ 1×16 + 10.</p></div><div class="quiz"><p><b>1011 =</b></p><button type="button">B</button><button type="button">D</button><button type="button">A</button><p class="why" hidden>✅ 8+2+1 = 11.</p></div></div>
+<nav class="pages"><a href="g-05.html">السابقة</a><a href="g-07.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["nibble؟","4 bits"],["F بالعشري؟","15"],["255 بالـ hex؟","0xFF"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

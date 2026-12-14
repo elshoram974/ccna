@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 47: يعني إيه Subnetting</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="g-07">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 47: يعني إيه Subnetting</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="what" id="what"><h2>الفكرة</h2><p><bdi><code>subnet</code></bdi> = جزء من شبكة أكبر. <bdi><code>172.16.0.0/16</code></bdi> شبكة class B كبيرة، و <bdi><code>172.16.1.0/24</code></bdi> حتة منها.</p><table><tr><th>Class</th><th>عدد العناوين</th></tr><tr><td>A</td><td>16,777,216</td></tr><tr><td>B</td><td>65,536</td></tr><tr><td>C</td><td>256</td></tr></table></section>
+<section data-sec="why" id="why"><h2>ليه</h2><ul><li>لينك بين راوترين محتاج <b>عنوانين</b> بس. <bdi><code>/24</code></bdi> عليه يضيّع 252.</li><li>شبكات class C الخاصة 256 بس (<bdi><code>192.168.0.0</code></bdi> لـ <bdi><code>192.168.255.0</code></bdi>).</li><li>العناوين الـ public قليلة وغالية.</li></ul><p>الشغل حاجتين: <b>تصميم</b> (كام شبكة وكام جهاز)، و <b>حساب</b> (وفي الامتحان من غير آلة).</p></section>
+<section data-sec="design" id="design"><h2>أسئلة التصميم</h2><ol><li>كام <bdi><code>VLAN</code></bdi>؟ كل واحدة ليها subnet.</li><li>كام جهاز في كل واحدة؟</li><li>النمو المتوقع؟ (مثلًا الضعف)</li><li>فيه مواقع جديدة؟ سيب مساحة.</li></ol></section>
+<section data-sec="ex" id="ex"><h2>خطتين</h2><p>المطلوب بعد النمو: <bdi><code>R1</code></bdi> فيه 8 VLANs × 200، <bdi><code>R2</code></bdi> 4 × 60، <bdi><code>R3</code></bdi> 6 × 40، <bdi><code>R4</code></bdi> 4 × 20.</p><table><tr><th></th><th>مقاس موحد (LAN بعناوين private)</th><th>مقاسات مختلفة (عناوين public)</th></tr><tr><td>VLANs</td><td><bdi><code>/24</code></bdi> في كل حتة</td><td>200→<bdi><code>/24</code></bdi>، 60 و 40→<bdi><code>/26</code></bdi>، 20→<bdi><code>/27</code></bdi></td></tr><tr><td>لينكات الراوترات</td><td><bdi><code>/30</code></bdi></td><td><bdi><code>/30</code></bdi></td></tr><tr><td>الميزة</td><td>أسهل: أول جهاز <bdi><code>.1</code></bdi> وآخره <bdi><code>.254</code></bdi></td><td>مفيش إهدار</td></tr></table><p class="tip">اكتب الخطة <b>قبل</b> ما تظبط أي جهاز.</p></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>60 جهاز، أصغر mask؟</b></p><button type="button">/26</button><button type="button">/27</button><button type="button">/24</button><p class="why" hidden>✅ 62 عنوان صالح.</p></div><div class="quiz"><p><b>20 جهاز؟</b></p><button type="button">/27</button><button type="button">/28</button><button type="button">/26</button><p class="why" hidden>✅ 30 صالح.</p></div></div>
+<nav class="pages"><a href="g-06.html">السابقة</a><a href="g-08a.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["subnet؟","جزء من شبكة أكبر"],["أنسب mask للينك بين راوترين؟","/30"],["40 جهاز محتاجين؟","/26"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

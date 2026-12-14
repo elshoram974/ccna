@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 43 — حصة 2: تقنيات الـ WAN</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="g-03b">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 43 — حصة 2: تقنيات الـ WAN</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="leased" id="leased"><h2>Leased Line</h2><p>خط <bdi><code>point-to-point</code></bdi> مؤجر ليك لوحدك (<bdi><code>serial link</code></bdi>). مضمون وغالي. بروتوكولات الطبقة 2 عليه: <bdi><code>HDLC</code></bdi> و <bdi><code>PPP</code></bdi>.</p><table><tr><th>الخط</th><th>السرعة</th><th>فين</th></tr><tr><td><bdi><code>DS0</code></bdi> / <bdi><code>E0</code></bdi></td><td>64 kbps</td><td>أمريكا / أوروبا</td></tr><tr><td><bdi><code>T1</code></bdi></td><td>1.544 Mbps (24 × DS0)</td><td>أمريكا</td></tr><tr><td><bdi><code>E1</code></bdi></td><td>2.048 Mbps</td><td>أوروبا</td></tr><tr><td><bdi><code>T3</code></bdi></td><td>44.736 Mbps (28 × T1)</td><td>أمريكا</td></tr><tr><td><bdi><code>E3</code></bdi></td><td>34.368 Mbps</td><td>أوروبا</td></tr></table><p>التوصيل: خط الشركة ← <bdi><code>CSU/DSU</code></bdi> ← كابل serial ← الراوتر.</p></section>
+<section data-sec="fr" id="fr"><h2>Frame Relay</h2><p>بديل أقدم وأرخص: شبكة <b>مشتركة</b> بتديك دوائر <bdi><code>point-to-point</code></bdi> أو <bdi><code>point-to-multipoint</code></bdi>.</p></section>
+<section data-sec="home" id="home"><h2>DSL و Cable</h2><table><tr><th></th><th><bdi><code>DSL</code></bdi></th><th><bdi><code>Cable</code></bdi></th></tr><tr><td>السلك</td><td>خط التليفون</td><td><bdi><code>coaxial</code></bdi> بتاع الكابل</td></tr><tr><td>الأجهزة</td><td><bdi><code>splitter</code></bdi> + مودم، وعند الشركة <bdi><code>DSLAM</code></bdi></td><td>مودم كابل، معيار <bdi><code>DOCSIS</code></bdi></td></tr><tr><td>عيبه</td><td>السرعة تقل مع البعد عن السنترال</td><td>السعة مشتركة مع الجيران</td></tr></table><p>أغلب <bdi><code>DSL</code></bdi> غير متماثل (<bdi><code>ADSL</code></bdi>): التحميل أسرع من الرفع. فيه كمان <bdi><code>SDSL</code></bdi> و <bdi><code>VDSL</code></bdi>.</p></section>
+<section data-sec="eth" id="eth"><h2>Ethernet WAN</h2><p>فايبر <bdi><code>Ethernet</code></bdi> بين المواقع. نقطة الشركة اسمها <bdi><code>POP</code></bdi>. وممكن فوق <bdi><code>MPLS</code></bdi> (<bdi><code>EoMPLS</code></bdi>).</p></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>الإنترنت على خط التليفون؟</b></p><button type="button">DSL</button><button type="button">Cable</button><button type="button">Leased line</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>خط مخصص ليك لوحدك؟</b></p><button type="button">Leased line</button><button type="button">Frame Relay</button><button type="button">Cable</button><p class="why" hidden>✅ </p></div></div>
+<nav class="pages"><a href="g-03a.html">السابقة</a><a href="g-04.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["T1 سرعته؟","1.544 Mbps"],["E1؟","2.048 Mbps"],["DSLAM؟","جهاز DSL عند الشركة"],["بروتوكولات leased line؟","HDLC و PPP"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

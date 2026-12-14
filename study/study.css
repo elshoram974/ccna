@@ -45,3 +45,6 @@ td,th{overflow-wrap:anywhere}
 .quiz button.picked{outline:3px solid var(--brand)}
 .quiz button:disabled{color:var(--text)}
 .quiz button.right:disabled,.quiz button.wrong:disabled{color:#14213d}
+
+/* phones: keep numbers and code whole; a wide table scrolls inside itself */
+@media(max-width:480px){table{display:block;overflow-x:auto;font-size:.82rem}td,th{padding:4px 5px;overflow-wrap:normal}td code{white-space:nowrap;padding:1px 3px}}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 42: إعداد الراوتر الأساسي</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="g-02">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 42: إعداد الراوتر الأساسي</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="hw" id="hw"><h2>الراوتر من برة</h2><p>راوترات <bdi><code>ISR</code></bdi> (زي 1800 و 2800) بتقدم routing وخدمات زيادة (wireless، voice). فيها <bdi><code>console port</code></bdi> و <bdi><code>AUX</code></bdi> و <bdi><code>FastEthernet</code></bdi> وفتحات <bdi><code>WIC</code></bdi> تركّب فيها كروت (serial، DSL).</p><p>للدخول: كابل <bdi><code>console</code></bdi>، وبرنامج <bdi><code>PuTTY</code></bdi> على <bdi><code>Serial</code></bdi> بسرعة <bdi><code>9600</code></bdi>.</p></section>
+<section data-sec="boot" id="boot"><h2>التشغيل والمسح</h2><ol><li><bdi><code>ROMMON</code></bdi> يشتغل (زي الـ BIOS).</li><li>يفك ضغط <bdi><code>IOS</code></bdi> ويحمله.</li><li>لو مفيش <bdi><code>startup-config</code></bdi> يسأل عن <bdi><code>initial configuration dialog</code></bdi>: رد <bdi><code>no</code></bdi>.</li></ol><pre dir="ltr">Router&gt; enable
+Router# erase startup-config
+Router# reload
+Save? [yes/no]: no</pre><p class="tip">⚠️ <bdi><code>erase startup-config</code></bdi> بيمسح الإعداد كله. في المعمل بس، أو بعد backup.</p></section>
+<section data-sec="int" id="int"><h2>الـ Interfaces</h2><pre dir="ltr">Router# show ip interface brief
+Interface        IP-Address   Status                  Protocol
+FastEthernet0/0  unassigned   administratively down   down
+Serial0/0/0      unassigned   administratively down   down</pre><ul><li>ports الراوتر <b>مقفولة</b> افتراضيًا: <bdi><code>administratively down</code></bdi>.</li><li><bdi><code>Status</code></bdi> = الوصلة نفسها. <bdi><code>Protocol</code></bdi> = بروتوكول الطبقة 2.</li><li>كمان: <bdi><code>show interfaces</code></bdi> و <bdi><code>show protocols</code></bdi>.</li></ul></section>
+<section data-sec="cfg" id="cfg"><h2>ظبط الـ IP</h2><pre dir="ltr">Router(config)# interface fa0/0
+Router(config-if)# ip address 192.168.1.254 255.255.255.0
+Router(config-if)# no shutdown
+
+Router# show controllers serial 0/0/0
+... V.35 DCE cable
+
+Router(config)# interface serial 0/0/0
+Router(config-if)# clock rate 128000
+Router(config-if)# ip address 192.168.12.1 255.255.255.0
+Router(config-if)# no shutdown</pre><p>في معمل <bdi><code>back-to-back</code></bdi> بين راوترين بكابل serial، الطرف <bdi><code>DCE</code></bdi> بس هو اللي يتحط عليه <bdi><code>clock rate</code></bdi>.</p></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>port الراوتر الافتراضي؟</b></p><button type="button">shutdown</button><button type="button">شغال</button><button type="button">trunk</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>تعرف DCE ولا DTE؟</b></p><button type="button">show controllers</button><button type="button">show ip route</button><button type="button">show vlan</button><p class="why" hidden>✅ </p></div></div>
+<nav class="pages"><a href="g-01.html">السابقة</a><a href="g-03a.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["سرعة الـ console؟","9600"],["administratively down؟","عليه shutdown"],["clock rate على أنهي طرف؟","DCE"],["ملخص الـ interfaces؟","show ip interface brief"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 49: Subnetting السريع بالعشري</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="g-09">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 49: Subnetting السريع بالعشري</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="block" id="block"><h2>فكرة الـ Block</h2><p>الـ octet = block حجمه <b>256</b>. قسّمه، وكل قسم شبكة.</p><ol><li><b>حجم الـ block</b> = 256 ÷ عدد الشبكات.</li><li><b>الـ Networks</b> = مضاعفات الحجم: 0, 64, 128...</li><li><b>Broadcast</b> = الشبكة اللي بعدها ناقص 1.</li><li><b>أول جهاز</b> = network + 1، <b>آخر جهاز</b> = broadcast - 1.</li><li><b>Mask</b> = 256 - حجم الـ block.</li></ol></section>
+<section data-sec="c" id="c"><h2>مثال C: 4 شبكات</h2><p>الحجم 64، والـ mask <bdi><code>255.255.255.192</code></bdi>.</p><table><tr><th>Network</th><th>Hosts</th><th>Broadcast</th></tr><tr><td><bdi><code>192.168.1.0</code></bdi></td><td><bdi><code>.1</code></bdi> – <bdi><code>.62</code></bdi></td><td><bdi><code>.63</code></bdi></td></tr><tr><td><bdi><code>192.168.1.64</code></bdi></td><td><bdi><code>.65</code></bdi> – <bdi><code>.126</code></bdi></td><td><bdi><code>.127</code></bdi></td></tr><tr><td><bdi><code>192.168.1.128</code></bdi></td><td><bdi><code>.129</code></bdi> – <bdi><code>.190</code></bdi></td><td><bdi><code>.191</code></bdi></td></tr><tr><td><bdi><code>192.168.1.192</code></bdi></td><td><bdi><code>.193</code></bdi> – <bdi><code>.254</code></bdi></td><td><bdi><code>.255</code></bdi></td></tr></table></section>
+<section data-sec="b" id="b"><h2>مثال B: 8 شبكات</h2><p>نشتغل على الـ octet <b>التالت</b>: الحجم 32، mask <bdi><code>255.255.224.0</code></bdi>.</p><table><tr><th>Network</th><th>Hosts</th><th>Broadcast</th></tr><tr><td><bdi><code>172.16.0.0</code></bdi></td><td><bdi><code>0.1</code></bdi> – <bdi><code>31.254</code></bdi></td><td><bdi><code>172.16.31.255</code></bdi></td></tr><tr><td><bdi><code>172.16.32.0</code></bdi></td><td><bdi><code>32.1</code></bdi> – <bdi><code>63.254</code></bdi></td><td><bdi><code>172.16.63.255</code></bdi></td></tr><tr><td><bdi><code>172.16.64.0</code></bdi></td><td><bdi><code>64.1</code></bdi> – <bdi><code>95.254</code></bdi></td><td><bdi><code>172.16.95.255</code></bdi></td></tr><tr><td><bdi><code>172.16.96.0</code></bdi></td><td><bdi><code>96.1</code></bdi> – <bdi><code>127.254</code></bdi></td><td><bdi><code>172.16.127.255</code></bdi></td></tr></table></section>
+<section data-sec="a" id="a"><h2>مثال A: 4 شبكات</h2><p>على الـ octet <b>التاني</b>: الحجم 64، mask <bdi><code>255.192.0.0</code></bdi>. الشبكات <bdi><code>10.0.0.0</code></bdi>، <bdi><code>10.64.0.0</code></bdi>، <bdi><code>10.128.0.0</code></bdi>، <bdi><code>10.192.0.0</code></bdi>.</p></section>
+<section data-sec="hw" id="hw"><h2>واجب</h2><p>✏️ <b>جرّب:</b> <bdi><code>192.168.1.0</code></bdi> قسمها 8 شبكات. اكتب الـ mask وأول 3 شبكات.</p><details><summary>الحل</summary><p>الحجم 32، mask <bdi><code>255.255.255.224</code></bdi>. <bdi><code>.0</code></bdi> (bc <bdi><code>.31</code></bdi>)، <bdi><code>.32</code></bdi> (bc <bdi><code>.63</code></bdi>)، <bdi><code>.64</code></bdi> (bc <bdi><code>.95</code></bdi>).</p></details><p>✏️ <b>جرّب:</b> <bdi><code>172.16.0.0</code></bdi> قسمها 4.</p><details><summary>الحل</summary><p>mask <bdi><code>255.255.192.0</code></bdi>. <bdi><code>.0.0</code></bdi> و <bdi><code>.64.0</code></bdi> و <bdi><code>.128.0</code></bdi> و <bdi><code>.192.0</code></bdi> في الـ octet التالت.</p></details><p>✏️ <b>جرّب:</b> <bdi><code>192.168.1.0</code></bdi> قسمها 16.</p><details><summary>الحل</summary><p>الحجم 16، mask <bdi><code>255.255.255.240</code></bdi>. 0, 16, 32 ... 240.</p></details></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>192.168.1.100/26 في أنهي شبكة؟</b></p><button type="button">192.168.1.64</button><button type="button">192.168.1.96</button><button type="button">192.168.1.0</button><p class="why" hidden>✅ 64 لـ 127.</p></div><div class="quiz"><p><b>172.16.70.5/19 الشبكة؟</b></p><button type="button">172.16.64.0</button><button type="button">172.16.70.0</button><button type="button">172.16.32.0</button><p class="why" hidden>✅ الحجم 32.</p></div><div class="quiz"><p><b>آخر جهاز في 192.168.1.32/27؟</b></p><button type="button">192.168.1.62</button><button type="button">192.168.1.63</button><button type="button">192.168.1.64</button><p class="why" hidden>✅ </p></div></div>
+<nav class="pages"><a href="g-08b.html">السابقة</a><a href="g-10.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["mask من حجم الـ block؟","256 - الحجم"],["broadcast؟","الشبكة اللي بعدها - 1"],["حجم block في /27؟","32"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

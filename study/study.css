@@ -95,3 +95,9 @@ a.row:hover{background:var(--soft)}
 /* tap-to-translate terms */
 .term{border-bottom:2px dotted var(--brand);cursor:help;position:relative}
 .term:hover::after,.term:focus::after{content:attr(data-tip);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:max-content;max-width:min(220px,70vw);background:#14213d;color:#fff;border-radius:8px;padding:4px 10px;font-size:.85rem;font-weight:400;direction:rtl;text-align:center;line-height:1.6;white-space:normal;z-index:5}
+
+.tr{display:inline-block;width:auto;font-size:.75rem;padding:1px 10px;margin:0 0 8px;opacity:.75}
+.quiz .tr{display:inline-block;width:auto}
+.trans{border-inline-start:3px solid var(--brand);padding:2px 12px;margin:0 0 12px;opacity:.92}
+.trans[dir=rtl],.trans[dir=rtl] th,.trans[dir=rtl] td{direction:rtl;text-align:right}
+.trans[dir=ltr],.trans[dir=ltr] th,.trans[dir=ltr] td{direction:ltr;text-align:left}

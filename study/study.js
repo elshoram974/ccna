@@ -112,6 +112,21 @@
   }
   progress();
 
+  // button under a block that shows and hides it in the other language
+  function translator(after, make) {
+    const label = isEn ? '🌐 ترجمة' : '🌐 English';
+    const b = el('button', { type: 'button', className: 'tr nohl' }, label);
+    let shown = null;
+    b.onclick = () => {
+      if (shown) { shown.remove(); shown = null; b.textContent = label; return; }
+      shown = el('div', { className: 'trans nohl', dir: isEn ? 'rtl' : 'ltr' });
+      shown.append(make());
+      b.after(shown);
+      b.textContent = isEn ? '✖ اخفي الترجمة' : '✖ Hide';
+    };
+    after.after(b);
+  }
+
   // flashcards
   const cards = isEn ? window.CARDS_EN : window.CARDS;
   if (cards && $('#cards')) {
@@ -134,8 +149,24 @@
 
   // quiz: first option in the markup is the correct one, shown shuffled
   $$('.quiz').filter(q => !hasEn || !!q.closest('.en') === isEn).forEach(q => {
-    const why = $('.why', q), opts = $$('button', q), right = opts[0];
+    const why = $('.why', q), opts = $$('button', q), right = opts[0], original = opts.slice();
     opts.sort(() => Math.random() - .5).forEach(b => q.insertBefore(b, why));
+    const box = hasEn && q.closest('.box');
+    if (box) {
+      const mine = $$('.quiz', q.closest(isEn ? 'div.en' : 'div.ar'));
+      const theirs = $$('div.' + (isEn ? 'ar' : 'en') + ' .quiz', box)[mine.indexOf(q)];
+      if (theirs) {
+        const text = $('p', theirs).textContent;
+        const source = $$(':scope > button', theirs);
+        const answers = source.map(b => b.textContent);
+        translator($('p', q), () => {
+          const d = el('div');
+          d.append(el('p', {}, text));
+          for (const b of opts) d.append(el('p', {}, '• ' + answers[original.indexOf(b)]));
+          return d;
+        });
+      }
+    }
     opts.forEach(b => b.onclick = () => {
       opts.forEach(o => o.classList.remove('right', 'wrong'));
       b.classList.add(b === right ? 'right' : 'wrong');
@@ -146,21 +177,30 @@
   // exams: shuffled, scored on submit, best score kept
   db.best = db.best || {};
   if (window.EXAM && $('#exam')) {
+    const otherExam = isEn ? window.EXAM : window.EXAM_EN;
     if (isEn) window.EXAM = window.EXAM_EN;
     const host = $('#exam'), mix = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
     const showBest = () => { $('#best').textContent = db.best[page] !== undefined ? 'أحسن درجة: ' + db.best[page] + ' من ' + window.EXAM.length : window.EXAM.length + ' سؤال. جاوب من غير ما ترجع للدرس.'; };
     const start = () => {
       host.textContent = '';
-      const items = mix(window.EXAM).map(([text, o], n) => {
+      const items = mix(window.EXAM.map((v, i) => [v, i])).map(([[text, o], index], n) => {
         const box = el('div', { className: 'quiz' });
         box.append(el('p', {}, (n + 1) + '. ' + text));
         let chosen = null;
-        for (const v of mix(o)) {
+        const shuffled = mix(o);
+        for (const v of shuffled) {
           const b = el('button', { type: 'button' }, v);
-          b.onclick = () => { $$('button', box).forEach(x => x.classList.remove('picked')); b.classList.add('picked'); chosen = v; };
+          b.onclick = () => { $$('button:not(.tr)', box).forEach(x => x.classList.remove('picked')); b.classList.add('picked'); chosen = v; };
           box.append(b);
         }
         host.append(box);
+        const other = otherExam && otherExam[index];
+        if (other) translator($('p', box), () => {
+          const d = el('div');
+          d.append(el('p', {}, other[0]));
+          for (const v of shuffled) d.append(el('p', {}, '• ' + other[1][o.indexOf(v)]));
+          return d;
+        });
         return { box, right: o[0], get: () => chosen };
       });
       const send = el('button', { type: 'button' }, 'سلّم');
@@ -168,7 +208,7 @@
         let score = 0;
         for (const it of items) {
           if (it.get() === it.right) score++;
-          $$('button', it.box).forEach(b => { b.disabled = true; if (b.textContent === it.right) b.classList.add('right'); else if (b.textContent === it.get()) b.classList.add('wrong'); });
+          $$('button:not(.tr)', it.box).forEach(b => { b.disabled = true; if (b.textContent === it.right) b.classList.add('right'); else if (b.textContent === it.get()) b.classList.add('wrong'); });
         }
         db.best[page] = Math.max(score, db.best[page] || 0); save(); showBest();
         const again = el('button', { type: 'button' }, 'امتحن تاني');
@@ -180,13 +220,26 @@
     showBest(); start();
   }
 
+  // translate one paragraph: Arabic and English sections are built the same way, so their blocks pair up
+  if (hasEn && page !== 'index') $$('main section').forEach(sec => {
+    const ar = $(':scope > div.ar', sec), en = $(':scope > div.en', sec);
+    if (!ar || !en) return;
+    const [here, there] = isEn ? [en, ar] : [ar, en];
+    const others = [...there.children];
+    [...here.children].forEach((block, i) => {
+      const other = others[i];
+      if (!other || block.matches('pre, figure') || other.textContent.trim() === block.textContent.trim()) return;
+      translator(block, () => other.cloneNode(true));
+    });
+  });
+
   // tap a dotted technical term to see it in Arabic
   const terms = window.TERMS;
   if (terms && page !== 'index') {
     const names = Object.keys(terms).sort((a, b) => b.length - a.length);
-    const find = new RegExp('(?<![A-Za-z0-9-])(' + names.join('|') + ')(?![A-Za-z0-9-])', 'i');
-    const seen = new Set();
+    const find = new RegExp('(?<![A-Za-z0-9-])(' + names.join('|') + ')(?:es|s)?(?![A-Za-z0-9-])', 'i');
     $$('main section').forEach(sec => {
+      const seen = new Set();
       const walker = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT);
       const nodes = [];
       let n;
@@ -196,7 +249,7 @@
         while (node && (m = find.exec(node.data))) {
           const key = names.find(k => k.toLowerCase() === m[1].toLowerCase());
           const seenKey = (node.parentElement.closest('.en') ? 'en ' : 'ar ') + key;
-          const hit = node.splitText(m.index), rest = hit.splitText(m[1].length);
+          const hit = node.splitText(m.index), rest = hit.splitText(m[0].length);
           if (!seen.has(seenKey)) {
             seen.add(seenKey);
             const t = el('span', { className: 'term', tabIndex: 0 });

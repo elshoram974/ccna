@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 8 — ICMP (Internet Control Message Protocol) | CCNA 200-301 Study</title>
+<meta property="og:title" content="Lesson 8 — ICMP (Internet Control Message Protocol) | CCNA 200-301 Study">
+<meta property="og:description" content="شرح تفصيلي لـ Lesson 8 — ICMP (Internet Control Message Protocol) | CCNA 200-301 Study - كورس CCNA 200-301 م. محمد الشوره">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Lesson 8 — ICMP (Internet Control Message Protocol) | CCNA 200-301 Study">
+<meta name="twitter:description" content="شرح تفصيلي لـ Lesson 8 — ICMP (Internet Control Message Protocol) | CCNA 200-301 Study - كورس CCNA 200-301 م. محمد الشوره">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Tajawal:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Premium UI Theme */
+:root {
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --panel2: #f8fafc;
+  --line: #e2e8f0;
+  --text: #0f172a;
+  --muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent2: #f59e0b;
+  --warn: #eab308;
+  --good: #10b981;
+  --bad: #ef4444;
+  --radius: 8px;
+  --maxw: 740px;
+  --font-head: 'Lora', 'Tajawal', serif;
+  --font-body: 'IBM Plex Sans', 'Tajawal', sans-serif;
+  --cli-bg: #f8fafc;
+  --cli-text: #0f172a;
+  --cli-border: #cbd5e1;
+}
+:root[data-theme="dark"] {
+  --bg: #0f172a;
+  --panel: #1e293b;
+  --panel2: #0f172a;
+  --line: #334155;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+  --accent2: #fbbf24;
+  --warn: #eab308;
+  --good: #34d399;
+  --bad: #f87171;
+  --cli-bg: #020617;
+  --cli-text: #cbd5e1;
+  --cli-border: #1e293b;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:75px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.8;font-size:1.05rem;padding-bottom:100px;transition:background-color 0.2s, color 0.2s}
+code,.mono{font-family:'IBM Plex Mono',monospace;font-size:0.9em;background:var(--panel2);padding:2px 6px;border-radius:3px;color:var(--accent2)}
+img{max-width:100%;height:auto;display:block;margin:0 auto}
+p,li,td,th{overflow-wrap:break-word;word-break:break-word;color:var(--text)}
+
+html.lang-en .ar{display:none!important}
+html.lang-ar .en{display:none!important}
+html.lang-en .flip .en{display:none!important}
+html.lang-en .flip .ar{display:block!important}
+html.lang-ar .flip .ar{display:none!important}
+html.lang-ar .flip .en{display:block!important}
+.ar{direction:rtl;text-align:start}
+span.ar{direction:rtl;unicode-bidi:isolate}
+ul.ar,ol.ar{padding-inline-start:0;padding-inline-end:22px}
+
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,0.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;transition:background 0.2s}
+:root[data-theme="dark"] .topbar{background:rgba(15,23,42,0.85)}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--font-head);font-weight:600;font-size:1.15rem;letter-spacing:-0.01em}
+.brand a{text-decoration:none;color:var(--text);border:1px solid var(--line);padding:4px 10px;border-radius:6px;font-size:0.9rem;font-family:var(--font-body);transition:all 0.2s}
+.brand a:hover{background:var(--panel2);border-color:var(--muted)}
+.lesson-tag{color:var(--muted);font-family:var(--font-body);font-size:0.9rem;text-transform:uppercase;letter-spacing:0.05em}
+
+.progress-wrap{flex:1;min-width:120px;max-width:200px;height:4px;background:var(--line);overflow:hidden}
+.progress-bar{height:100%;width:73%;background:var(--accent)}
+
+.controls{display:flex;align-items:center;gap:16px}
+.theme-btn{background:transparent;border:1px solid var(--line);border-radius:4px;padding:6px 12px;cursor:pointer;font-size:1rem;color:var(--text)}
+.theme-btn:hover{background:var(--panel2)}
+.langswitch{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.langswitch button{border:none;background:transparent;color:var(--muted);font-weight:600;padding:6px 16px;cursor:pointer;font-size:0.85rem;font-family:var(--font-body)}
+.langswitch button.active{background:var(--panel2);color:var(--text)}
+
+.shell{max-width:1080px;margin:40px auto 0;padding:0 24px;display:grid;grid-template-columns:1fr;gap:60px}
+@media(min-width:1020px){.shell{grid-template-columns:220px minmax(0,var(--maxw))}.toc{display:block!important}}
+.toc{display:none;position:sticky;top:100px;align-self:start;font-size:0.9rem;font-family:var(--font-body)}
+.toc a{display:block;color:var(--muted);text-decoration:none;padding:8px 0;border-inline-start:2px solid transparent;padding-inline-start:16px;margin-bottom:4px;transition:0.1s}
+.toc a:hover,.toc a.active{color:var(--text);border-inline-start-color:var(--accent)}
+.toc-title{color:var(--text);font-weight:600;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:16px;padding-inline-start:16px}
+
+.hero{padding:20px 0 40px;border-bottom:1px solid var(--line);margin-bottom:40px}
+.hero h1{font-family:var(--font-head);font-size:2.8rem;line-height:1.2;margin:0 0 16px;letter-spacing:-0.02em}
+.hero .sub{color:var(--muted);font-size:1.15rem;max-width:90%}
+.chip{display:inline-flex;align-items:center;background:var(--panel2);padding:4px 12px;font-size:0.85rem;color:var(--text);margin-bottom:24px;font-family:var(--font-body);letter-spacing:0.02em}
+
+main{min-width:0}
+section{margin:60px 0;scroll-margin-top:75px}
+h2{font-family:var(--font-head);font-size:1.8rem;margin-bottom:24px;color:var(--accent)}
+h3{font-family:var(--font-head);font-size:1.3rem;margin:32px 0 16px}
+p{margin:0 0 20px;max-width:70ch}
+ul,ol{padding-inline-start:24px;margin:0 0 24px;max-width:70ch}
+li{margin-bottom:10px}
+.badge{display:inline-block;border:1px solid var(--line);color:var(--text);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.05em;padding:4px 10px;margin-bottom:16px}
+
+.para-block{margin-bottom:24px}
+.tr-btn{display:inline-flex;align-items:center;margin-top:8px;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--accent);background:rgba(37,99,235,0.05);border:1px solid rgba(37,99,235,0.2);padding:6px 14px;border-radius:20px;cursor:pointer;font-weight:600;transition:all 0.2s;font-family:var(--font-body)}
+.tr-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent);transform:translateY(-1px)}
+
+.term{border-bottom:1px dashed var(--accent);cursor:help;position:relative;color:var(--text);font-weight:600}
+.term .tip{visibility:hidden;opacity:0;position:absolute;bottom:140%;inset-inline-start:0;background:var(--text);color:var(--bg);padding:8px 14px;font-size:0.9rem;z-index:20;transition:opacity .15s;font-family:var(--font-body);direction:rtl;text-align:start;width:max-content;max-width:min(280px,70vw);font-weight:400}
+.term:hover .tip,.term.tap .tip{visibility:visible;opacity:1}
+
+/* Editorial styling for source materials */
+.src{margin:32px 0;padding-inline-start:24px;border-inline-start:3px solid var(--accent);background:transparent}
+.src-label{font-size:0.75rem;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:16px}
+
+/* Distinct styling for extra notes */
+.extra{margin:40px 0;padding:32px;background:var(--panel2);border-top:2px solid var(--warn)}
+.extra .lab{color:var(--warn);font-weight:600;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:16px}
+
+.cli{background:var(--cli-bg);color:var(--cli-text);border:1px solid var(--cli-border);border-radius:8px;padding:20px;overflow-x:auto;margin:24px 0;direction:ltr;text-align:start;white-space:pre;font-family:'IBM Plex Mono',monospace;font-size:0.9rem;line-height:1.6;box-shadow:inset 0 2px 4px rgba(0,0,0,0.02)}
+.cli b{color:var(--accent)}
+
+.table-wrap{overflow-x:auto;margin:32px 0}
+table{width:100%;border-collapse:collapse;font-size:0.95rem;min-width:500px;text-align:start}
+th,td{border-bottom:1px solid var(--line);padding:14px 16px;text-align:start}
+th{font-weight:600;color:var(--muted);text-transform:uppercase;font-size:0.8rem;letter-spacing:0.05em}
+.mono-cell{font-family:'IBM Plex Mono',monospace;direction:ltr;text-align:start}
+
+.img-card{margin:40px 0;text-align:center}
+.img-card img{border:1px solid var(--line);border-radius:6px;max-width:100%;height:auto;box-shadow:0 4px 6px -1px rgba(0,0,0,0.05);background:#fff;display:inline-block}
+.img-card figcaption{font-size:0.9rem;color:var(--muted);text-align:center;margin-top:16px;font-style:italic}
+.img-fallback{display:none;padding:32px 24px;background:var(--panel2);border:1px solid var(--line);text-align:center}
+.img-fallback .fb-desc{color:var(--muted);margin-bottom:16px}
+.img-fallback .fb-diagram > div { background: var(--panel2); color: var(--text); padding: 20px; border-radius: 8px; font-family: 'IBM Plex Mono', monospace; overflow-x: auto; text-align: start; direction: ltr; }
+
+.quiz-intro{color:var(--muted);font-size:0.95rem;margin-bottom:24px}
+.q-card{background:var(--panel);border:1px solid var(--line);padding:32px;margin-bottom:24px;border-radius:12px;box-shadow:0 4px 6px -1px rgba(0,0,0,0.05),0 2px 4px -1px rgba(0,0,0,0.03);transition:all 0.2s}
+.q-card:hover{box-shadow:0 10px 15px -3px rgba(0,0,0,0.05),0 4px 6px -2px rgba(0,0,0,0.03)}
+.q-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.q-num{color:var(--muted);font-size:0.85rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:600}
+.q-text{font-weight:500;margin-bottom:24px;font-size:1.15rem;font-family:var(--font-head)}
+.q-card[data-lang=ar] .q-text,.q-card[data-lang=ar] .explain,.q-card[data-lang=ar] .opt span{direction:rtl;text-align:start}
+.opt{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border:1px solid var(--line);margin-bottom:8px;cursor:pointer;border-radius:4px;transition:0.1s}
+.opt:hover{border-color:var(--text)}
+.opt input{margin-top:6px;accent-color:var(--accent)}
+.opt.correct{border-color:var(--good);background:rgba(5,150,105,.05)}
+.opt.wrong{border-color:var(--bad);background:rgba(220,38,38,.05)}
+.opt.disabled{pointer-events:none;opacity:0.8}
+.q-actions{display:flex;gap:12px;margin-top:24px}
+.btn{background:var(--accent);color:#fff;border:none;padding:10px 20px;font-weight:600;cursor:pointer;font-size:0.95rem;border-radius:6px;font-family:var(--font-body);transition:all 0.2s;box-shadow:0 2px 4px rgba(37,99,235,0.2)}
+.btn:hover{background:var(--accent-hover);transform:translateY(-1px);box-shadow:0 4px 6px rgba(37,99,235,0.3)}
+.btn.secondary{background:transparent;border:1px solid var(--line);color:var(--text);box-shadow:none}
+.btn.secondary:hover{background:var(--panel2);border-color:var(--muted);transform:translateY(0)}
+.btn.tiny{padding:6px 12px;font-size:0.8rem;border-radius:4px}
+.btn:disabled{opacity:0.3;cursor:not-allowed}
+.explain{display:none;margin-top:24px;padding:20px;background:var(--panel2);border-inline-start:3px solid var(--accent);font-size:0.95rem}
+.explain.show{display:block}
+.q-result{font-size:0.95rem;font-weight:600;margin-top:16px}
+.q-result.ok{color:var(--good)}.q-result.no{color:var(--bad)}
+
+.lesson-nav{max-width:1080px;margin:80px auto 0;padding:32px 24px;display:flex;justify-content:space-between;border-top:1px solid var(--line);gap:24px}
+.lesson-nav a{color:var(--text);text-decoration:none;border:1px solid var(--line);padding:20px;flex:1;display:flex;flex-direction:column;gap:8px;border-radius:var(--radius);transition:0.1s}
+.lesson-nav a:hover{border-color:var(--text)}
+.lesson-nav a .k{color:var(--muted);font-size:0.8rem;text-transform:uppercase;letter-spacing:0.05em}
+.lesson-nav a strong{font-size:1.1rem;font-family:var(--font-head)}
+.lesson-nav a.next{text-align:end;align-items:flex-end}
+
+.source-footer{max-width:1080px;margin:0 auto 40px;padding:0 24px;color:var(--muted);font-size:0.85rem}
+.source-footer a{color:var(--text);text-decoration:underline;text-underline-offset:4px}
+
+/* CSS Diagrams Minimalist */
+.diagram{border:1px solid var(--line);padding:32px;margin:32px 0}
+.diagram .cap{text-align:center;color:var(--muted);font-size:0.85rem;margin-top:24px;font-style:italic}
+.osi-stack{display:flex;flex-direction:column;gap:4px;max-width:400px;margin:0 auto}
+.osi-stack .layer{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:var(--panel2);font-weight:500;color:var(--text);border:1px solid var(--line)}
+.osi-stack .layer span.num{opacity:0.5;font-size:0.85rem;margin-inline-end:12px}
+.stack-h{display:flex;gap:4px;direction:ltr;flex-wrap:wrap}
+.stack-h .seg{flex:1;min-width:100px;text-align:center;padding:16px 10px;background:var(--panel2);border:1px solid var(--line);color:var(--text);font-family:'IBM Plex Mono',monospace;font-size:0.85rem}
+.ip32{display:flex;gap:4px;direction:ltr}
+.ip32 .oct{flex:1;text-align:center;padding:16px 8px;background:var(--panel2);border:1px solid var(--line);font-family:'IBM Plex Mono',monospace}
+.ip32 .lbl{font-size:0.75rem;opacity:0.7;display:block;margin-top:8px}
+.bits-row{display:flex;direction:ltr;gap:4px;margin:12px 0;font-family:'IBM Plex Mono',monospace;font-size:0.85rem}
+.bits-row .bit{flex:1;text-align:center;background:var(--panel2);border:1px solid var(--line);padding:8px 4px}
+.class-bar{display:flex;direction:ltr;margin:12px 0;font-family:'IBM Plex Mono',monospace;font-size:0.85rem}
+.class-bar div{padding:12px 8px;text-align:center;border:1px solid var(--line)}
+.cb-net{background:var(--panel2);color:var(--text)}
+.cb-host{background:transparent;color:var(--muted)}
+.hdr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;direction:ltr}
+.hdr-grid .f{background:var(--panel2);border:1px solid var(--line);padding:12px 8px;text-align:center;font-size:0.8rem;color:var(--text)}
+.hdr-grid .f b{display:block;font-size:0.85rem;color:var(--text);margin-bottom:4px;font-family:'IBM Plex Mono',monospace}
+.hdr-grid .span2{grid-column:span 2}.hdr-grid .span4{grid-column:span 4}
+</style>
+<script>
+(function(){
+  const savedTheme = localStorage.getItem('ccna-theme') || 'light';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  const savedLang = localStorage.getItem('ccna-lang') || 'en';
+  document.documentElement.lang = savedLang;
+  document.documentElement.dir = savedLang === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.classList.add('lang-'+savedLang);
+})();
+function toggleTheme() {
+  const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', current);
+  localStorage.setItem('ccna-theme', current);
+}
+</script>
+</head>
+<body class="lang-en">
+
+<div class="topbar">
+  <div class="brand">
+    <a href="index.html"><span class="en">Index</span><span class="ar">الفهرس</span></a>
+    <span class="lesson-title">ICMP (Internet Control Message Protocol)</span>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar"></div></div>
+  <div class="controls">
+    <button id="btnTheme" onclick="toggleTheme()" class="theme-btn" title="Toggle Light/Dark Mode">🌓</button>
+    <div class="langswitch">
+      <button id="btnEn" class="active" onclick="setGlobalLang('en')">EN</button>
+      <button id="btnAr" onclick="setGlobalLang('ar')">AR</button>
+    </div>
+  </div>
+  <div class="lesson-tag">8 / 11</div>
+</div>
+<div class="shell"><nav class="toc"><div class="toc-title"><span class="en">Contents</span><span class="ar">المحتويات</span></div><a href="#recap"><span class="en">Recap Quiz</span><span class="ar">اختبار المراجعة</span></a><a href="#what"><span class="en">What is ICMP?</span><span class="ar">ما هو ICMP؟</span></a><a href="#header"><span class="en">ICMP Header</span><span class="ar">ترويسة ICMP</span></a><a href="#types"><span class="en">ICMP Types & Codes</span><span class="ar">أنواع وأكواد ICMP</span></a><a href="#ping"><span class="en">Ping</span><span class="ar">أداة Ping</span></a><a href="#traceroute"><span class="en">Traceroute</span><span class="ar">Traceroute</span></a><a href="#redirect"><span class="en">ICMP Redirect</span><span class="ar">إعادة التوجيه</span></a><a href="#unreachable"><span class="en">Destination Unreachable</span><span class="ar">الوجهة غير قابلة للوصول</span></a><a href="#conclusion"><span class="en">Conclusion</span><span class="ar">الخاتمة</span></a><a href="#quiz"><span class="en">Lesson Quiz</span><span class="ar">اختبار الدرس</span></a></nav><main><div class="hero"><div class="chip"><span class="en">Unit 2: Network Fundamentals</span><span class="ar">الوحدة الثانية: أساسيات الشبكات</span></div>
+<h1>ICMP (Internet Control Message Protocol)</h1><div class="sub"><span class="en">Understanding the diagnostic and error-reporting protocol of IP networks</span><span class="ar">فهم بروتوكول التشخيص والإبلاغ عن الأخطاء في شبكات IP</span></div></div><section id="recap"><span class="badge"><span class="en">Recap</span><span class="ar">مراجعة سريعة</span></span><h2><span class="en">Quick recap quiz</span><span class="ar">اختبار مراجعة سريع</span></h2><div id="recapArea"></div></section><section id="what"><h2><span class="en">What is ICMP?</span><span class="ar">ما هو ICMP؟</span></h2><div class="src"><div class="src-label"><span class="en">SOURCE MATERIAL</span><span class="ar">النص الأصلي من المرجع</span></div><div class="para-block"><div class="en">ICMP (Internet Control Message Protocol) is a network protocol that is used for diagnostics and network management. It is used to send error messages and operational information indicating, for example, that a requested service is not available or that a host or router could not be reached.</div><div class="ar">بروتوكول ICMP (<span class="term">Internet Control Message Protocol<span class="tip">بروتوكول رسائل التحكم بالإنترنت</span></span>) هو بروتوكول شبكي يُستخدم للتشخيص وإدارة الشبكة. يتم استخدامه لإرسال رسائل الأخطاء والمعلومات التشغيلية، مثلاً أن خدمة مطلوبة غير متوفرة أو أنه لا يمكن الوصول إلى جهاز معين أو راوتر.</div><button class="tr-btn" onclick="toggleParaLang(this)"></button></div><div class="para-block"><div class="en">ICMP is part of the IP protocol suite and is defined in RFC 792. ICMP messages are encapsulated within IP packets, but ICMP is considered a layer 3 (Network layer) protocol, not a layer 4 protocol. This is because it is an integral part of the IP suite used for reporting errors — it does not transport user data like TCP or UDP.</div><div class="ar">بروتوكول ICMP جزء من مجموعة بروتوكولات IP ومُعرَّف في <span class="term">RFC 792<span class="tip">وثيقة المعايير الرسمية لبروتوكول ICMP</span></span>. رسائل ICMP تُغلَّف داخل حزم IP، لكن ICMP يُعتبر بروتوكول طبقة 3 (طبقة الشبكة) وليس طبقة 4. وذلك لأنه جزء أساسي من مجموعة IP ويُستخدم للإبلاغ عن الأخطاء — فهو لا ينقل بيانات المستخدم مثل TCP أو UDP.</div><button class="tr-btn" onclick="toggleParaLang(this)"></button></div><div class="para-block"><div class="en">You might wonder: if ICMP messages are inside IP packets, why isn't it considered a layer 4 protocol? The answer is that ICMP exists to support IP itself — it reports on the health and reachability of the network, not to carry application data.</div><div class="ar">قد تتساءل: إذا كانت رسائل ICMP داخل حزم IP، لماذا لا يُعتبر بروتوكول طبقة 4؟ الإجابة هي أن ICMP موجود لدعم IP نفسه — فهو يُبلّغ عن صحة الشبكة وإمكانية الوصول، وليس لنقل بيانات التطبيقات.</div><button class="tr-btn" onclick="toggleParaLang(this)"></button></div></div><div class="extra"><div class="lab"><span class="en">AUTHOR NOTE</span><span class="ar">ملاحظة إضافية للتوضيح</span></div><div class="para-block"><div class="en">Think of ICMP as the 'postal service notification system.' If you send a letter (IP packet) and the recipient's address doesn't exist, the postal service sends YOU a notification card back saying 'Address Not Found.' That notification card is ICMP. It doesn't carry your actual letter — it just tells you something went wrong with the delivery.</div><div class="ar">تخيل ICMP كـ 'نظام إشعارات البريد.' لو بعتت جواب (IP packet) والعنوان اللي بعتله مش موجود، البريد بيبعتلك إشعار يقولك 'العنوان مش موجود.' الإشعار ده هو ICMP. هو مش بينقل الجواب بتاعك — هو بس بيقولك إن في مشكلة في التوصيل.</div><button class="tr-btn" onclick="toggleParaLang(this)"></button></div></div><section id="header"><h2><span class="en">ICMP Header</span><span class="ar">ترويسة ICMP</span></h2><div class="src"><div class="src-label"><span class="en">SOURCE MATERIAL</span><span class="ar">النص الأصلي من المرجع</span></div><div class="para-block"><div class="en">The ICMP header is relatively simple compared to the TCP header we studied earlier. It consists of the following fields:</div><div class="ar">ترويسة ICMP بسيطة نسبياً مقارنة بترويسة TCP اللي درسناها قبل كده. وتتكون من الحقول التالية:</div><button class="tr-btn" onclick="toggleParaLang(this)"></button></div><figure class="img-card"><img src="../images/lesson08/img_1.jpg" alt="ICMP Header Format and Fields" loading="lazy" onerror="imgFail(this)"><div class="img-fallback"><div class="fb-desc">🖼️ ICMP Header</div></div><figcaption><span class="en">Structure of the ICMP Header (Type, Code, Checksum)</span><span class="ar">هيكل ترويسة بروتوكول ICMP (النوع، الكود، فحص الأخطاء)</span></figcaption></figure><div class="diagram"><div class="hdr-grid" style="grid-template-columns:repeat(4,1fr)"><div class="f span1"><b>Type</b>8 bits</div><div class="f span1"><b>Code</b>8 bits</div><div class="f span2"><b>Checksum</b>16 bits</div><div class="f span4"><b>Rest of Header / Data</b>variable (depends on Type and Code)</div></div><div class="cap"><span class="en">ICMP Header Field Layout</span><span class="ar">مخطط حقول ترويسة ICMP</span></div></div><div class="para-block"><div class="en"><b>Type:</b> This 8-bit field identifies the type of ICMP message. For example, Type 8 is an Echo Request (ping), and Type 0 is an Echo Reply.</div><div class="ar"><b>Type:</b> حقل 8 بت يحدد نوع رسالة ICMP. مثلاً، النوع 8 هو طلب Echo (ping)، والنوع 0 هو رد Echo.</div><button class="tr-btn" onclick="toggleParaLang(this)"></button></div><div class="para-block"><div class="en"><b>Code:</b> This 8-bit field provides additional context for the Type. For example, if the Type is 3 (Destination Unreachable), the Code tells you exactly WHY it's unreachable — is the network unreachable? The host? The port?</div><div class="ar"><b>Code:</b> حقل 8 بت يعطي معلومات إضافية عن النوع. مثلاً، لو النوع 3 (الوجهة غير قابلة للوصول)، الكود بيقولك بالظبط ليه — هل الشبكة مش متاحة؟ الجهاز؟ البورت؟</div><button class="tr-btn" onclick="toggleParaLang(this)"></button></div><div class="para-block"><div class="en"><b>Checksum:</b> A 16-bit field used to check the integrity of the ICMP message. It ensures the header has not been corrupted during transit.</div><div class="ar"><b>Checksum:</b> حقل 16 بت يُستخدم للتحقق من سلامة رسالة ICMP. يتأكد إن الترويسة ما اتلفتش أثناء النقل.</div><button class="tr-btn" onclick="toggleParaLang(this)"></button></div></div><div class="extra"><div class="lab"><span class="en">AUTHOR NOTE</span><span class="ar">ملاحظة إضافية للتوضيح</span></div><div class="para-block"><div class="en">Compared to the TCP header (20+ bytes with many fields), the ICMP header is tiny — just 8 bytes minimum. This makes sense because ICMP doesn't need port numbers, sequence numbers, or window sizes. It's not transporting data; it's just delivering a short status message.</div><div class="ar">بالمقارنة مع ترويسة TCP (20+ بايت بحقول كتير)، ترويسة ICMP صغيرة جداً — 8 بايت بس كحد أدنى. وده منطقي لأن ICMP مش محتاج أرقام بورتات أو أرقام تسلسل أو أحجام نوافذ. هو مش بينقل بيانات — هو بس بيوصّل رسالة حالة قصيرة.</div><button class="tr-btn" onclick="toggleParaLang(this)"></button></div></div><section id="types"><h2><span class="en">ICMP Types & Codes</span><span class="ar">أنواع وأكواد ICMP</span></h2><div class="src"><div class="src-label"><span class="en">SOURCE MATERIAL</span><span class="ar">النص الأصلي من المرجع</span></div><div class="para-block"><div class="en">There are many ICMP types but here are the most important ones you need to know for the CCNA exam:</div><div class="ar">في أنواع كتير لـ ICMP لكن دي أهم الأنواع اللي محتاج تعرفها لامتحان CCNA:</div><button class="tr-btn" onclick="toggleParaLang(this)"></button></div><div class="table-wrap"><table><tr><th><span class="en">Type</span><span class="ar">النوع</span></th><th><span class="en">Code</span><span class="ar">الكود</span></th><th><span class="en">Description</span><span class="ar">الوصف</span></th></tr><tr><td class="mono-cell">0</td><td class="mono-cell">0</td><td><span class="en">Echo Reply (response to ping)</span><span class="ar">رد Echo (استجابة للـ ping)</span></td></tr><tr><td class="mono-cell">3</td><td class="mono-cell">0</td><td><span class="en">Destination Network Unreachable</span><span class="ar">الشبكة الوجهة غير قابلة للوصول</span></td></tr><tr><td class="mono-cell">3</td><td class="mono-cell">1</td><td><span class="en">Destination Host Unreachable</span><span class="ar">الجهاز الوجهة غير قابل للوصول</span></td></tr><tr><td class="mono-cell">3</td><td class="mono-cell">3</td><td><span class="en">Destination Port Unreachable</span><span class="ar">البورت الوجهة غير قابل للوصول</span></td></tr><tr><td class="mono-cell">3</td><td class="mono-cell">13</td><td><span class="en">Communication Administratively Prohibited (ACL)</span><span class="ar">الاتصال ممنوع إدارياً (بسبب ACL)</span></td></tr><tr><td class="mono-cell">5</td><td class="mono-cell">0</td><td><span class="en">Redirect for Network</span><span class="ar">إعادة توجيه للشبكة</span></td></tr><tr><td class="mono-cell">5</td><td class="mono-cell">1</td><td><span class="en">Redirect for Host</span><span class="ar">إعادة توجيه للجهاز</span></td></tr><tr><td class="mono-cell">8</td><td class="mono-cell">0</td><td><span class="en">Echo Request (ping)</span><span class="ar">طلب Echo (ping)</span></td></tr><tr><td class="mono-cell">11</td><td class="mono-cell">0</td><td><span class="en">TTL Exceeded in Transit (used by traceroute)</span><span class="ar">انتهاء TTL أثناء النقل (يستخدمه traceroute)</span></td></tr></table></div><div class="para-block"><div class="en">The most common types you will encounter are Type 0 and Type 8 (Echo Reply and Echo Request — used by ping), Type 3 (Destination Unreachable), Type 5 (Redirect), and Type 11 (Time Exceeded — used by traceroute).</div><div class="ar">أكتر الأنواع اللي هتقابلها هي النوع 0 والنوع 8 (رد وطلب Echo — يستخدمهم ping)، والنوع 3 (الوجهة غير قابلة للوصول)، والنوع 5 (إعادة التوجيه)، والنوع 11 (انتهاء الوقت — يستخدمه traceroute).</div><button class="tr-btn" onclick="toggleParaLang(this)"></button></div></div><div class="extra"><div class="lab"><span class="en">AUTHOR NOTE</span><span class="ar">ملاحظة إضافية للتوضيح</span></div><div class="para-block"><div class="en">For the CCNA exam, the most critical ICMP types to memorize are: Type 0/8 for ping, Type 3 for unreachable, Type 5 for redirect, and Type 11 for TTL exceeded. You should also know that Type 3, Code 13 means an ACL (Access Control List) is blocking the traffic — a very common interview question at telecom companies in Egypt.</div><div class="ar">لامتحان CCNA، أهم أنواع ICMP اللي لازم تحفظها: النوع 0/8 لـ ping، النوع 3 لـ unreachable، النوع 5 لـ redirect، والنوع 11 لانتهاء TTL. كمان لازم تعرف إن النوع 3 كود 13 معناه إن في ACL (قائمة تحكم بالوصول) بتمنع الترافيك — ده سؤال شائع جداً في المقابلات في شركات الاتصالات في مصر.</div><button class="tr-btn" onclick="toggleParaLang(this)"></button></div></div><section id="ping"><h2><span class="en">Ping (Echo Request / Echo Reply)</span><span class="ar">أداة Ping (طلب ورد الـ Echo)</span></h2><div class="src"><div class="src-label"><span class="en">SOURCE MATERIAL</span><span class="ar">النص الأصلي من المرجع</span></div><div class="para-block"><div class="en">The ping command is probably the most well-known use of ICMP. When you ping a device, your computer sends an ICMP Echo Request (Type 8) to the target. If the target is reachable and alive, it responds with an ICMP Echo Reply (Type 0).</div><div class="ar">أمر <span class="term">ping<span class="tip">أداة تشخيص شبكة تختبر إمكانية الوصول لجهاز معين</span></span> هو أشهر استخدام لـ ICMP. لما بتعمل ping لجهاز، الكمبيوتر بتاعك بيبعت ICMP Echo Request (النوع 8) للهدف. لو الهدف موجود وشغال، بيرد بـ ICMP Echo Reply (النوع 0).</div><button class="tr-btn" onclick="toggleParaLang(this)"></button></div><figure class="img-card"><img src="../images/lesson08/img_2.jpg" alt="Ping Echo Request and Echo Reply Flow" loading="lazy" onerror="imgFail(this)"><div class="img-fallback"><div class="fb-desc">🖼️ Ping Diagram</div></div><figcaption><span class="en">Ping Diagnostics: Echo Request (Type 8) and Echo Reply (Type 0)</span><span class="ar">تشخيص الشبكة بـ Ping: طلب الـ Echo (النوع 8) ورد الـ Echo (النوع 0)</span></figcaption></figure><div class="diagram"><div style="display:flex; justify-content:space-around; align-items:center; font-family:monospace; margin-bottom:12px;"><div style="padding:16px; border:2px solid var(--text); border-radius:8px;">PC (10.0.0.1)</div><div style="text-align:center; color:var(--accent); font-weight:bold;">Echo Request (Type 8) &rarr;<br>&larr; Echo Reply (Type 0)</div><div style="padding:16px; border:2px solid var(--text); border-radius:8px;">Server (10.0.0.2)</div></div><div class="cap"><span class="en">Ping Flow Schematic</span><span class="ar">مخطط تدفق رسائل Ping</span></div></div><figure class="img-card"><img src="../images/lesson08/img_3.jpg" alt="Wireshark Capture of ICMP Echo Request and Reply" loading="lazy" onerror="imgFail(this)"><div class="img-fallback"><div class="fb-desc">🖼️ Wireshark Ping Capture</div></div><figcaption><span class="en">Wireshark Packet Capture of Ping Exchange</span><span class="ar">التقاط حزم تبادل الـ Ping في برنامج Wireshark</span></figcaption></figure><div class="para-block"><div class="en">Here is an example of a ping on a Cisco IOS device:</div><div class="ar">ده مثال على ping من جهاز سيسكو:</div><button class="tr-btn" onclick="toggleParaLang(this)"></button></div><div class="cli">Router# <b>ping 10.0.0.2</b>
+
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 10.0.0.2, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 1/2/4 ms</div><div class="para-block"><div class="en">Each exclamation mark (!) means a successful reply was received. A period (.) means a timeout — no reply was received within the timeout period. A 'U' means an ICMP Destination Unreachable was received.</div><div class="ar">كل علامة تعجب (!) معناها إن الرد وصل بنجاح. النقطة (.) معناها timeout — مفيش رد وصل في الوقت المحدد. حرف 'U' معناه إن اتبعت رسالة ICMP Destination Unreachable.</div><button class="tr-btn" onclick="toggleParaLang(this)"></button></div></div><div class="extra"><div class="lab"><span class="en">AUTHOR NOTE</span><span class="ar">ملاحظة إضافية للتوضيح</span></div><div class="para-block"><div class="en">Ping is the first tool every network engineer reaches for when troubleshooting. The output tells you a lot: '!!!!!' means everything is working. '.....' means total failure (check cables, IP addresses, routes). 'U.U.U' means a router along the path is telling you 'I don't know how to reach that destination.' In Egyptian telecom interviews, expect questions like: 'You ping a server and get U — what does it mean and where do you troubleshoot?'</div><div class="ar">Ping هي أول أداة أي مهندس شبكات بيستخدمها في التشخيص. المخرجات بتقولك كتير: '!!!!!' يعني كل حاجة شغالة. '.....' يعني فشل تام (افحص الكابلات، عناوين IP، المسارات). 'U.U.U' يعني في راوتر في الطريق بيقولك 'مش عارف أوصل للوجهة دي.' في مقابلات شركات الاتصالات في مصر، توقع أسئلة زي: 'عملت ping لسيرفر وطلع U — يعني إيه وفين تبدأ تحل المشكلة؟'</div><button class="tr-btn" onclick="toggleParaLang(this)"></button></div></div><section id="traceroute"><h2><span class="en">Traceroute</span><span class="ar">أداة Traceroute</span></h2><div class="src"><div class="src-label"><span class="en">SOURCE MATERIAL</span><span class="ar">النص الأصلي من المرجع</span></div><div class="para-block"><div class="en">Traceroute is another incredibly useful ICMP-based tool. It traces the path that packets take from your computer to a destination, showing you every <span class="term">hop<span class="tip">كل راوتر بتعدي عليه الحزمة في طريقها للوجهة</span></span> (router) along the way.</div><div class="ar">Traceroute أداة مفيدة جداً تعتمد على ICMP. بتتبع المسار اللي الحزم بتاخده من جهازك للوجهة، وبتوريك كل <span class="term">hop<span class="tip">كل راوتر الحزمة بتعدي عليه</span></span> (راوتر) في الطريق.</div><button class="tr-btn" onclick="toggleParaLang(this)"></button></div><div class="para-block"><div class="en">Traceroute works by sending packets with an increasing TTL (Time To Live) value. The first packet has TTL=1, so the first router decrements it to 0 and sends back an ICMP Time Exceeded (Type 11) message. The second packet has TTL=2, so it passes the first router but expires at the second. This continues until the packet reaches the final destination.</div><div class="ar">Traceroute بتشتغل عن طريق إرسال حزم بقيمة <span class="term">TTL<span class="tip">Time To Live — عدد الراوترات اللي الحزمة تقدر تعديها</span></span> متزايدة. أول حزمة TTL=1، فأول راوتر بينقّصه لـ 0 ويبعت رسالة ICMP Time Exceeded (النوع 11). تاني حزمة TTL=2، فبتعدي أول راوتر لكن بتنتهي عند التاني. وهكذا لحد ما الحزمة توصل الوجهة النهائية.</div><button class="tr-btn" onclick="toggleParaLang(this)"></button></div><figure class="img-card"><img src="../images/lesson08/img_5.jpg" alt="Traceroute TTL Exceeded Process across Routers" loading="lazy" onerror="imgFail(this)"><div class="img-fallback"><div class="fb-desc">🖼️ Traceroute Process</div></div><figcaption><span class="en">How Traceroute Discovers Hops by Incrementing TTL</span><span class="ar">كيف تكتشف أداة Traceroute الراوترات بزيادة قيمة TTL</span></figcaption></figure><div class="diagram"><div style="display:flex; justify-content:space-around; align-items:center; font-family:monospace; flex-wrap:wrap; gap:8px;"><div style="padding:12px; border:2px solid var(--text); border-radius:8px;">PC</div><div style="text-align:center; color:var(--warn); font-weight:bold;">TTL=1<br>&#x1F6D1;</div><div style="padding:12px; border:2px solid var(--accent); border-radius:8px;">R1</div><div style="text-align:center; color:var(--warn); font-weight:bold;">TTL=2<br>&#x1F6D1;</div><div style="padding:12px; border:2px solid var(--accent); border-radius:8px;">R2</div><div style="text-align:center; color:var(--good); font-weight:bold;">TTL=3<br>&#x2705;</div><div style="padding:12px; border:2px solid var(--text); border-radius:8px;">Server</div></div><div class="cap"><span class="en">Traceroute discovers each hop by incrementing TTL</span><span class="ar">Traceroute بتكتشف كل hop عن طريق زيادة TTL</span></div></div><div class="cli">Router# <b>traceroute 10.0.0.5</b>
+
+Type escape sequence to abort.
+Tracing the route to 10.0.0.5
+
+  1   10.0.0.1    4 ms    2 ms    1 ms
+  2   10.0.0.3    8 ms    6 ms    5 ms
+  3   10.0.0.5   12 ms   10 ms    9 ms</div><div class="para-block"><div class="en">Important note: Windows tracert uses ICMP Echo Requests by default. However, Cisco IOS traceroute and Linux traceroute use UDP packets by default. They still rely on ICMP Time Exceeded messages coming back from each router.</div><div class="ar">ملاحظة مهمة: Windows tracert بيستخدم ICMP Echo Requests افتراضياً. لكن traceroute في Cisco IOS و Linux بيستخدم حزم UDP افتراضياً. لكنهم لسه بيعتمدوا على رسائل ICMP Time Exceeded اللي بترجع من كل راوتر.</div><button class="tr-btn" onclick="toggleParaLang(this)"></button></div></div><div class="extra"><div class="lab"><span class="en">AUTHOR NOTE</span><span class="ar">ملاحظة إضافية للتوضيح</span></div><div class="para-block"><div class="en">In Egyptian ISPs like WE, Orange, and Vodafone, traceroute is a daily tool for NOC engineers. When a customer complains about slow internet, the first thing you do is a traceroute to see WHERE the delay is occurring. If hop 3 shows 200ms but hop 2 shows 5ms, you know the problem is between router 2 and router 3.</div><div class="ar">في شركات الإنترنت المصرية زي WE وأورانج وفودافون، traceroute أداة يومية لمهندسي الـ NOC. لما عميل يشتكي من بطء الإنترنت، أول حاجة تعملها traceroute عشان تشوف فين التأخير. لو الـ hop رقم 3 بيوري 200ms بس الـ hop رقم 2 بيوري 5ms، يبقى المشكلة بين الراوتر 2 و 3.</div><button class="tr-btn" onclick="toggleParaLang(this)"></button></div></div><section id="redirect"><h2><span class="en">ICMP Redirect</span><span class="ar">إعادة التوجيه ICMP Redirect</span></h2><div class="src"><div class="src-label"><span class="en">SOURCE MATERIAL</span><span class="ar">النص الأصلي من المرجع</span></div><div class="para-block"><div class="en">An <span class="term">ICMP Redirect<span class="tip">رسالة بيبعتها الراوتر لجهاز عشان يقوله استخدم مسار أفضل</span></span> (Type 5) message is sent by a router to tell a host that there is a better first-hop router available for a particular destination.</div><div class="ar">رسالة <span class="term">ICMP Redirect<span class="tip">رسالة يبعتها الراوتر للجهاز ليستخدم مسار أحسن</span></span> (النوع 5) بيبعتها الراوتر لجهاز عشان يقوله إن في راوتر أول-hop أفضل متاح لوجهة معينة.</div><button class="tr-btn" onclick="toggleParaLang(this)"></button></div><figure class="img-card"><img src="../images/lesson08/img_10.jpg" alt="ICMP Redirect Message Scenario" loading="lazy" onerror="imgFail(this)"><div class="img-fallback"><div class="fb-desc">🖼️ ICMP Redirect Topology</div></div><figcaption><span class="en">Router notifying Host of a more optimal first-hop router via ICMP Redirect (Type 5)</span><span class="ar">الراوتر يوجه الجهاز لاستخدام مسار أفضل عبر ICMP Redirect (النوع 5)</span></figcaption></figure><div class="para-block"><div class="en">For example, imagine a host sends a packet to Router A, but Router A knows that Router B (which is on the same subnet as the host) has a better route to the destination. Router A will forward the packet to Router B, but also send an ICMP Redirect to the host telling it: 'Next time you want to reach this destination, send your packets directly to Router B instead of me.'</div><div class="ar">مثلاً، تخيل جهاز بيبعت حزمة لـ Router A، لكن Router A يعرف إن Router B (اللي على نفس الشبكة الفرعية للجهاز) عنده مسار أفضل للوجهة. Router A هيوجّه الحزمة لـ Router B، لكن كمان هيبعت ICMP Redirect للجهاز يقوله: 'المرة الجاية لما عايز توصل للوجهة دي، ابعت حزمك مباشرة لـ Router B بدل مني.'</div><button class="tr-btn" onclick="toggleParaLang(this)"></button></div></div><div class="extra"><div class="lab"><span class="en">AUTHOR NOTE</span><span class="ar">ملاحظة إضافية للتوضيح</span></div><div class="para-block"><div class="en">ICMP Redirects can be a security concern. An attacker could send fake ICMP Redirect messages to trick a host into sending traffic through a malicious router (Man-in-the-Middle attack). For this reason, many security-conscious networks disable ICMP Redirects on their routers with the command 'no ip redirects'.</div><div class="ar">ICMP Redirects ممكن يكون فيها مشكلة أمنية. المهاجم يقدر يبعت رسائل ICMP Redirect مزيفة عشان يخدع الجهاز إنه يبعت الترافيك عبر راوتر خبيث (هجوم Man-in-the-Middle). عشان كده، شبكات كتير واعية أمنياً بتعطّل ICMP Redirects على الراوترات بالأمر 'no ip redirects'.</div><button class="tr-btn" onclick="toggleParaLang(this)"></button></div></div><section id="unreachable"><h2><span class="en">Destination Unreachable (Type 3)</span><span class="ar">الوجهة غير قابلة للوصول (النوع 3)</span></h2><div class="src"><div class="src-label"><span class="en">SOURCE MATERIAL</span><span class="ar">النص الأصلي من المرجع</span></div><div class="para-block"><div class="en">ICMP Destination Unreachable (Type 3) is one of the most important ICMP message types. When a router or host cannot deliver a packet, it sends this message back to the source. The Code field tells you exactly what went wrong:</div><div class="ar">رسالة ICMP Destination Unreachable (النوع 3) هي من أهم أنواع رسائل ICMP. لما راوتر أو جهاز ميقدرش يوصّل حزمة، بيبعت الرسالة دي للمصدر. حقل الكود بيقولك بالظبط إيه اللي حصل:</div><button class="tr-btn" onclick="toggleParaLang(this)"></button></div><div class="table-wrap"><table><tr><th><span class="en">Code</span><span class="ar">الكود</span></th><th><span class="en">Meaning</span><span class="ar">المعنى</span></th><th><span class="en">Common Cause</span><span class="ar">السبب الشائع</span></th></tr><tr><td class="mono-cell">0</td><td><span class="en">Network Unreachable</span><span class="ar">الشبكة غير قابلة للوصول</span></td><td><span class="en">No route in the routing table</span><span class="ar">مفيش مسار في جدول التوجيه</span></td></tr><tr><td class="mono-cell">1</td><td><span class="en">Host Unreachable</span><span class="ar">الجهاز غير قابل للوصول</span></td><td><span class="en">ARP failure (host is down or no ARP reply)</span><span class="ar">فشل ARP (الجهاز مطفي أو مفيش رد ARP)</span></td></tr><tr><td class="mono-cell">3</td><td><span class="en">Port Unreachable</span><span class="ar">البورت غير قابل للوصول</span></td><td><span class="en">No application listening on that port</span><span class="ar">مفيش تطبيق شغال على البورت ده</span></td></tr><tr><td class="mono-cell">4</td><td><span class="en">Fragmentation Needed but DF bit set</span><span class="ar">التجزئة مطلوبة لكن بت DF مفعّل</span></td><td><span class="en">Packet too large and can't be fragmented</span><span class="ar">الحزمة كبيرة جداً ومش ممكن تتجزأ</span></td></tr><tr><td class="mono-cell">13</td><td><span class="en">Administratively Prohibited</span><span class="ar">ممنوع إدارياً</span></td><td><span class="en">Blocked by an ACL on the router</span><span class="ar">ممنوع بسبب ACL على الراوتر</span></td></tr></table></div><div class="para-block"><div class="en">Code 0 vs Code 1 is a very important distinction: Code 0 (Network Unreachable) means the router has no route to the destination network at all. Code 1 (Host Unreachable) means the router found the network but the specific host is not responding (usually an ARP issue).</div><div class="ar">الفرق بين كود 0 وكود 1 مهم جداً: كود 0 (شبكة غير قابلة للوصول) معناها الراوتر مالوش أي مسار للشبكة دي أصلاً. كود 1 (جهاز غير قابل للوصول) معناها الراوتر لقي الشبكة بس الجهاز المحدد مش بيرد (عادةً مشكلة ARP).</div><button class="tr-btn" onclick="toggleParaLang(this)"></button></div></div><div class="extra"><div class="lab"><span class="en">AUTHOR NOTE</span><span class="ar">ملاحظة إضافية للتوضيح</span></div><div class="para-block"><div class="en">Code 0 vs Code 1 is a classic Cisco interview question. Here's a real-world way to think about it: Code 0 is like calling a phone number with a non-existent area code — the system has no idea where to route your call. Code 1 is like calling a valid area code and number, but the person's phone is turned off — the system knows where they should be, but they're not there.</div><div class="ar">كود 0 مقابل كود 1 سؤال كلاسيكي في مقابلات سيسكو. طريقة عملية تفكر بيها: كود 0 زي ما تتصل برقم تليفون بكود منطقة مش موجود — النظام مش عارف يوصّل المكالمة خالص. كود 1 زي ما تتصل بكود منطقة ورقم صح، بس التليفون بتاع الشخص مقفول — النظام عارف المفروض يكون فين، بس مش موجود.</div><button class="tr-btn" onclick="toggleParaLang(this)"></button></div></div><section id="conclusion"><h2><span class="en">Conclusion</span><span class="ar">الخاتمة</span></h2><div class="src"><div class="src-label"><span class="en">SOURCE MATERIAL</span><span class="ar">النص الأصلي من المرجع</span></div><div class="para-block"><div class="en">ICMP is a fundamental protocol of the IP suite used for diagnostics and error reporting. It is a Layer 3 protocol despite being encapsulated in IP packets.</div><div class="ar">ICMP بروتوكول أساسي في مجموعة IP بيُستخدم للتشخيص والإبلاغ عن الأخطاء. هو بروتوكول طبقة 3 بالرغم من إنه بيتغلف داخل حزم IP.</div><button class="tr-btn" onclick="toggleParaLang(this)"></button></div><div class="para-block"><div class="en">Key takeaways: Ping uses ICMP Type 8 (Echo Request) and Type 0 (Echo Reply). Traceroute uses ICMP Type 11 (Time Exceeded). Destination Unreachable messages (Type 3) tell you specifically why a packet could not be delivered. ICMP Redirects (Type 5) tell hosts to use a better route.</div><div class="ar">أهم النقاط: Ping بيستخدم ICMP النوع 8 (طلب Echo) والنوع 0 (رد Echo). Traceroute بيستخدم ICMP النوع 11 (انتهاء الوقت). رسائل الوجهة غير قابلة للوصول (النوع 3) بتقولك بالظبط ليه الحزمة ما وصلتش. ICMP Redirect (النوع 5) بيقول للأجهزة تستخدم مسار أفضل.</div><button class="tr-btn" onclick="toggleParaLang(this)"></button></div></div><div class="extra"><div class="lab"><span class="en">AUTHOR NOTE</span><span class="ar">ملاحظة إضافية للتوضيح</span></div><div class="para-block"><div class="en">For the CCNA exam, remember: ICMP = Layer 3, NOT Layer 4. Know the most common Types (0, 3, 5, 8, 11) and be able to distinguish between Destination Unreachable codes. Understand how ping and traceroute work under the hood. And remember that ICMP can be blocked by firewalls and ACLs — just because ping fails doesn't mean the host is actually down!</div><div class="ar">لامتحان CCNA، افتكر: ICMP = طبقة 3 مش طبقة 4. اعرف أهم الأنواع (0، 3، 5، 8، 11) واقدر تفرق بين أكواد Destination Unreachable. افهم إزاي ping و traceroute بيشتغلوا من جوا. وافتكر إن ICMP ممكن يتمنع بالفايروول والـ ACL — مش لمجرد إن ping فشل يبقى الجهاز فعلاً مطفي!</div><button class="tr-btn" onclick="toggleParaLang(this)"></button></div></div><section id="quiz"><h2><span class="en">Lesson quiz</span><span class="ar">اختبار الدرس</span></h2><p class="quiz-intro"><span class="en">Select an answer and check. You can toggle language for each question individually.</span><span class="ar">اختر إجابة وتحقق. يمكنك تبديل اللغة لكل سؤال على حدة.</span></p><div id="quizArea"></div></section></main></div><div class="lesson-nav">
+<a class="prev" href="lesson-07-tcp-window-size-scaling.html"><span class="k"><span class="en">Previous Lesson</span><span class="ar">الدرس السابق</span></span><strong>TCP Window Size Scaling</strong></a>
+<a class="next" href="lesson-09-dns.html"><span class="k"><span class="en">Next Lesson</span><span class="ar">الدرس التالي</span></span><strong>Introduction to DNS</strong></a>
+</div>
+<div class="source-footer">
+    <div class="en">
+      📝 <strong>Source Material:</strong> This lesson is officially sourced from <a href="https://networklessons.com/ip-routing/icmp-internet-control-message-protocol" target="_blank">NetworkLessons.com</a> (PDF: <a href="../pdfs/08-icmp (internet control message protocol).pdf" target="_blank">08-icmp (internet control message protocol).pdf</a>). We transformed it into an interactive, bilingual format with extra simplified notes (yellow boxes) and realistic exam questions for an optimal learning experience!
+    </div>
+    <div class="ar">
+      📝 <strong>المصدر الرسمي:</strong> هذا الدرس مأخوذ رسمياً من <a href="https://networklessons.com/ip-routing/icmp-internet-control-message-protocol" target="_blank">NetworkLessons.com</a> (ملف الـ PDF: <a href="../pdfs/08-icmp (internet control message protocol).pdf" target="_blank">08-icmp (internet control message protocol).pdf</a>). لقد قمنا بتحويله إلى شكل تفاعلي ثنائي اللغة مع إضافة شروحات مبسطة (المربعات الصفراء) وأسئلة امتحانات حقيقية لتسهيل المذاكرة!
+    </div>
+</div>
+<script>
+const UI = {
+  en:{tr:'🌐 Translate to Arabic', trBack:'🌐 Show English', check:'Check answer', reveal:'Reveal answer', q:'Question', ok:'Correct', no:'Incorrect', qlang:'🌐 العربية'},
+  ar:{tr:'🌐 ترجمة للعربية', trBack:'🌐 عرض الإنجليزية', check:'تحقق من الإجابة', reveal:'إظهار الإجابة', q:'سؤال', ok:'إجابة صحيحة', no:'إجابة خاطئة', qlang:'🌐 English'}
+};
+const curLang = () => document.documentElement.classList.contains('lang-ar') ? 'ar' : 'en';
+function arShown(pb){ return (curLang()==='ar') !== pb.classList.contains('flip'); }
+function updBtn(pb){
+  const b = pb.querySelector(':scope > .tr-btn'); if(!b) return;
+  if(curLang()==='en') {
+    b.textContent = arShown(pb) ? UI.en.trBack : UI.en.tr;
+  } else {
+    b.textContent = arShown(pb) ? UI.ar.trBack : UI.ar.tr;
+  }
+}
+function toggleParaLang(btn){ const pb = btn.closest('.para-block'); pb.classList.toggle('flip'); updBtn(pb); }
+function setGlobalLang(l){
+  document.documentElement.dir = (l === 'ar') ? 'rtl' : 'ltr';
+  document.documentElement.classList.remove('lang-en', 'lang-ar');
+  document.documentElement.classList.add('lang-'+l);
+  document.documentElement.lang = l;
+  document.documentElement.classList.remove('lang-en', 'lang-ar');
+  document.documentElement.classList.add('lang-'+l);
+  document.getElementById('btnEn').classList.toggle('active', l==='en');
+  document.getElementById('btnAr').classList.toggle('active', l==='ar');
+  document.querySelectorAll('.para-block').forEach(pb=>{ pb.classList.remove('flip'); updBtn(pb); });
+  document.querySelectorAll('.q-card').forEach(c=>applyQuizLang(c, l));
+  localStorage.setItem('ccna-lang', l);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const savedLang = localStorage.getItem('ccna-lang') || 'en';
+  setGlobalLang(savedLang);
+});
+
+function imgFail(img){
+  if(img.dataset.alt && !img.dataset.tried){ img.dataset.tried='1'; img.src=img.dataset.alt; return; }
+  img.style.display='none';
+  const f=img.parentElement.querySelector('.img-fallback'); if(f) f.style.display='block';
+}
+document.querySelectorAll('.para-block').forEach(updBtn);
+document.querySelectorAll('.term').forEach(t=>t.addEventListener('click',e=>{e.stopPropagation();document.querySelectorAll('.term.tap').forEach(o=>{if(o!==t)o.classList.remove('tap')});t.classList.toggle('tap');}));
+document.addEventListener('click',()=>document.querySelectorAll('.term.tap').forEach(o=>o.classList.remove('tap')));
+const tocLinks=[...document.querySelectorAll('.toc a')];
+const secs=tocLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+function updateToc(){
+  let i = -1;
+  secs.forEach((s,k)=>{ if(s.getBoundingClientRect().top < 200) i = k; });
+  if(i === -1 && secs.length > 0) i = 0;
+  if(window.innerHeight + window.scrollY >= document.body.offsetHeight - 50) i = secs.length - 1;
+  tocLinks.forEach(a=>a.classList.remove('active'));
+  if(tocLinks[i]) tocLinks[i].classList.add('active');
+}
+window.addEventListener('scroll', updateToc, {passive: true});
+updateToc();
+
+function applyQuizLang(card, l){
+  const it=card._item, Tx=UI[l];
+  card.dataset.lang=l;
+  card.querySelector('.q-text').textContent=it.q[l];
+  card.querySelectorAll('.opt span').forEach((s,i)=>s.textContent=it.opts[i][l]);
+  card.querySelector('.explain').textContent=it.explain[l];
+  card.querySelector('.q-num').textContent=Tx.q+' '+card._n+' / '+card._total;
+  card.querySelector('.check').textContent=Tx.check;
+  card.querySelector('.reveal').textContent=Tx.reveal;
+  card.querySelector('.qlang').textContent=Tx.qlang;
+  const r=card.querySelector('.q-result'); if(card._state) r.textContent = card._state==='ok'?Tx.ok:Tx.no;
+}
+function buildQuiz(id, items){
+  const area=document.getElementById(id);
+  if(!area) return;
+  items.forEach((it,qi)=>{
+    const card=document.createElement('div'); card.className='q-card'; card._item=it; card._n=qi+1; card._total=items.length;
+    card.innerHTML=`<div class="q-top"><div class="q-num"></div><button class="btn secondary tiny qlang"></button></div>
+      <div class="q-text"></div><div class="opts"></div>
+      <div class="q-actions"><button class="btn check" disabled></button><button class="btn secondary reveal"></button></div>
+      <div class="q-result"></div><div class="explain"></div>`;
+    const ow=card.querySelector('.opts');
+    it.opts.forEach((o,oi)=>{const lb=document.createElement('label');lb.className='opt';lb.innerHTML=`<input type="radio" name="${id}-${qi}" value="${oi}"><span></span>`;ow.appendChild(lb);});
+    area.appendChild(card);
+    applyQuizLang(card, curLang());
+    card.querySelector('.qlang').onclick=()=>applyQuizLang(card, card.dataset.lang==='en'?'ar':'en');
+    const chk=card.querySelector('.check'), rev=card.querySelector('.reveal'), ex=card.querySelector('.explain'), labs=card.querySelectorAll('.opt'), res=card.querySelector('.q-result');
+    card.querySelectorAll('input').forEach(r=>r.onchange=()=>chk.disabled=false);
+    chk.onclick=()=>{const c=card.querySelector('input:checked'); if(!c) return; const ci=+c.value;
+      labs.forEach((l,i)=>{l.classList.add('disabled'); if(i===it.correct) l.classList.add('correct'); else if(i===ci) l.classList.add('wrong');});
+      card._state = ci===it.correct?'ok':'no'; res.className='q-result '+card._state; res.textContent=UI[card.dataset.lang][card._state];
+      ex.classList.add('show'); chk.disabled=true;};
+    rev.onclick=()=>{labs.forEach((l,i)=>{l.classList.add('disabled'); if(i===it.correct) l.classList.add('correct');}); ex.classList.add('show');};
+  });
+}
+</script>
+<script>
+buildQuiz('recapArea',[{q:{en:'In the previous lesson, we learned about TCP Window Size Scaling. What does a TCP Window Size of 0 mean?',ar:'في الدرس السابق، اتعلمنا عن TCP Window Size Scaling. إيه معنى TCP Window Size يساوي 0؟'},opts:[{en:'The connection has been terminated',ar:'تم إنهاء الاتصال'},{en:"The receiver's buffer is full and the sender must pause",ar:'ذاكرة الاستقبال ممتلئة ويجب على المرسل التوقف'},{en:'The sender has nothing left to send',ar:'المرسل مالوش حاجة تانية يبعتها'},{en:'The cable is disconnected',ar:'الكابل مفصول'}],correct:1,explain:{en:"A window size of 0 means the receiver's buffer is completely full. The sender must stop sending until the receiver processes its buffer and sends a new ACK with a non-zero window.",ar:'حجم نافذة 0 معناه إن ذاكرة الاستقبال ممتلئة تماماً. المرسل لازم يوقف لحد ما المستقبل يعالج الذاكرة ويبعت ACK جديد بحجم نافذة غير صفري.'}},{q:{en:'What mechanism does TCP use to prevent global synchronization?',ar:'إيه الآلية اللي TCP بيستخدمها لمنع المزامنة الشاملة (Global Synchronization)؟'},opts:[{en:'Increase the window size to maximum',ar:'زيادة حجم النافذة للحد الأقصى'},{en:'RED (Random Early Detection)',ar:'RED (الكشف المبكر العشوائي)'},{en:'Switch to UDP',ar:'التحول إلى UDP'},{en:'Disable all TCP connections',ar:'تعطيل كل اتصالات TCP'}],correct:1,explain:{en:'RED drops random packets early before the queue is completely full, preventing all TCP connections from going into slow-start simultaneously.',ar:'RED بيسقط حزم عشوائية مبكراً قبل امتلاء الطابور بالكامل، مما يمنع كل اتصالات TCP من الدخول في البداية البطيئة في نفس الوقت.'}},{q:{en:'What is the main difference between TCP and UDP regarding congestion?',ar:'إيه الفرق الرئيسي بين TCP و UDP فيما يتعلق بالازدحام؟'},opts:[{en:'TCP slows down during congestion; UDP does not',ar:'TCP بيبطئ أثناء الازدحام؛ UDP لا'},{en:'UDP is more reliable than TCP',ar:'UDP أكتر موثوقية من TCP'},{en:'There is no difference',ar:'مفيش فرق'},{en:'UDP uses window sizing too',ar:'UDP بيستخدم حجم النافذة كمان'}],correct:0,explain:{en:"TCP is 'polite' — it reduces its window size when congestion occurs. UDP is 'impolite' — it keeps sending at the same rate regardless, which can starve TCP traffic.",ar:"TCP 'مهذب' — بيقلل حجم نافذته لما يحصل ازدحام. UDP 'مش مهذب' — بيفضل يبعت بنفس المعدل بغض النظر، وده ممكن يحرم ترافيك TCP."}}]);
+buildQuiz('quizArea',[{q:{en:'What layer does ICMP operate at?',ar:'ICMP بيشتغل في أنهي طبقة؟'},opts:[{en:'Layer 1 (Physical)',ar:'طبقة 1 (فيزيائية)'},{en:'Layer 2 (Data Link)',ar:'طبقة 2 (ربط البيانات)'},{en:'Layer 3 (Network)',ar:'طبقة 3 (الشبكة)'},{en:'Layer 4 (Transport)',ar:'طبقة 4 (النقل)'}],correct:2,explain:{en:'ICMP is a Layer 3 (Network layer) protocol. Even though ICMP messages are encapsulated in IP packets, it is considered part of the IP suite at Layer 3.',ar:'ICMP بروتوكول طبقة 3 (طبقة الشبكة). بالرغم من إن رسائل ICMP بتتغلف داخل حزم IP، إلا إنه يُعتبر جزء من مجموعة IP في طبقة 3.'}},{q:{en:"You ping a server from your router and receive 'UUUUU'. What does the 'U' indicate?",ar:"عملت ping لسيرفر من الراوتر وظهرلك 'UUUUU'. الحرف 'U' بيدل على إيه؟"},opts:[{en:'The host is up and responding',ar:'الجهاز شغال وبيرد'},{en:'Unknown error occurred',ar:'حصل خطأ غير معروف'},{en:'An ICMP Destination Unreachable was received',ar:'اتبعت رسالة ICMP Destination Unreachable'},{en:'The connection is using UDP',ar:'الاتصال بيستخدم UDP'}],correct:2,explain:{en:"'U' in ping output stands for Destination Unreachable — an ICMP Type 3 message was returned by a router along the path.",ar:"'U' في مخرجات ping معناها Destination Unreachable — رسالة ICMP نوع 3 رجعت من راوتر في الطريق."}},{q:{en:'Which ICMP Type is used by traceroute to discover intermediate routers?',ar:'أنهي نوع ICMP بيستخدمه traceroute لاكتشاف الراوترات الوسيطة؟'},opts:[{en:'Type 0 — Echo Reply',ar:'النوع 0 — رد Echo'},{en:'Type 3 — Destination Unreachable',ar:'النوع 3 — الوجهة غير قابلة للوصول'},{en:'Type 8 — Echo Request',ar:'النوع 8 — طلب Echo'},{en:'Type 11 — Time Exceeded',ar:'النوع 11 — انتهاء الوقت'}],correct:3,explain:{en:'Traceroute relies on ICMP Type 11 (Time Exceeded) messages. Each router decrements the TTL; when it hits 0, the router sends back a Type 11 message, revealing its IP.',ar:'Traceroute بيعتمد على رسائل ICMP النوع 11 (انتهاء الوقت). كل راوتر بينقّص الـ TTL؛ لما يوصل لـ 0، الراوتر بيبعت رسالة نوع 11، وبكده بيكشف عنوان IP بتاعه.'}},{q:{en:'What is the difference between ICMP Destination Unreachable Code 0 and Code 1?',ar:'إيه الفرق بين ICMP Destination Unreachable كود 0 وكود 1؟'},opts:[{en:'Code 0 = port closed, Code 1 = host down',ar:'كود 0 = البورت مقفول، كود 1 = الجهاز مطفي'},{en:'Code 0 = no route to network, Code 1 = host on network not responding',ar:'كود 0 = مفيش مسار للشبكة، كود 1 = الجهاز على الشبكة مش بيرد'},{en:'Code 0 = TTL expired, Code 1 = ACL blocking',ar:'كود 0 = انتهاء TTL، كود 1 = ACL بيمنع'},{en:'They mean the same thing',ar:'معناهم واحد'}],correct:1,explain:{en:'Code 0 (Network Unreachable) means no route exists to the destination network. Code 1 (Host Unreachable) means the network was found but the specific host is not responding.',ar:'كود 0 (شبكة غير قابلة للوصول) معناها مفيش مسار أصلاً للشبكة. كود 1 (جهاز غير قابل للوصول) معناها الشبكة موجودة بس الجهاز المحدد مش بيرد.'}},{q:{en:'A network engineer pings a server successfully, but the web application on port 80 is not responding. Which ICMP Destination Unreachable code would be returned if the port is closed?',ar:'مهندس شبكات عمل ping لسيرفر بنجاح، لكن التطبيق على البورت 80 مش بيرد. أنهي كود ICMP Destination Unreachable هيرجع لو البورت مقفول؟'},opts:[{en:'Code 0 — Network Unreachable',ar:'كود 0 — شبكة غير قابلة للوصول'},{en:'Code 1 — Host Unreachable',ar:'كود 1 — جهاز غير قابل للوصول'},{en:'Code 3 — Port Unreachable',ar:'كود 3 — بورت غير قابل للوصول'},{en:'Code 13 — Administratively Prohibited',ar:'كود 13 — ممنوع إدارياً'}],correct:2,explain:{en:'Code 3 (Port Unreachable) means the host was reached but no application is listening on the requested port.',ar:'كود 3 (بورت غير قابل للوصول) معناها إن الجهاز تم الوصول ليه لكن مفيش تطبيق شغال على البورت المطلوب.'}},{q:{en:'Why might a successful ping NOT guarantee that a service is actually reachable? (Real interview question)',ar:'ليه نجاح الـ ping ممكن ما يضمنش إن الخدمة فعلاً متاحة؟ (سؤال مقابلة حقيقي)'},opts:[{en:'Ping tests Layer 3 connectivity only, not Layer 4+ services',ar:'Ping بيختبر اتصال طبقة 3 بس، مش خدمات طبقة 4 وما فوقها'},{en:'Ping always fails on firewalled networks',ar:'Ping دايماً بيفشل على الشبكات اللي فيها فايروول'},{en:'Ping uses UDP which is unreliable',ar:'Ping بيستخدم UDP اللي غير موثوق'},{en:'Ping only works on Cisco devices',ar:'Ping بيشتغل على أجهزة سيسكو بس'}],correct:0,explain:{en:'Ping verifies Layer 3 (IP) reachability. A host can respond to ping (ICMP) while having its web server (HTTP, port 80) completely down. Always verify the specific service too.',ar:'Ping بيتحقق من إمكانية الوصول على طبقة 3 (IP) بس. الجهاز ممكن يرد على ping (ICMP) بينما سيرفر الويب بتاعه (HTTP، بورت 80) مطفي تماماً. دايماً اتحقق من الخدمة المحددة كمان.'}}]);
+
+document.addEventListener("DOMContentLoaded", () => {
+  const savedLang = localStorage.getItem('ccna-lang') || 'en';
+  const btnEn = document.getElementById('btnEn');
+  const btnAr = document.getElementById('btnAr');
+  if(btnEn && btnAr) {
+    btnEn.classList.toggle('active', savedLang==='en');
+    btnAr.classList.toggle('active', savedLang==='ar');
+  }
+});
+</script>
+
+<footer style="text-align: center; padding: 20px; margin-top: 40px; font-weight: bold; border-top: 1px solid var(--line);">
+  <a href="https://wa.me/201553668845" target="_blank" style="text-decoration: none; color: var(--accent); font-family: 'IBM Plex Sans', sans-serif; display: inline-flex; align-items: center; gap: 8px; justify-content: center;" dir="ltr">
+    <span class="en">By Mohammed El Shora</span>
+    <span class="ar" style="direction:rtl">بواسطة محمد الشوره</span>
+    <span dir="ltr">- 📞 +201553668845</span>
+  </a>
+</footer>
+
+</body>
+</html>

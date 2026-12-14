@@ -257,7 +257,7 @@ function toggleTheme() {
 <p>طب VoIP؟ مش محتاجين نرتّب الـ packets عند المستقبل؟ أيوه محتاجين، وإلا هنسمع كلام مبلبل. UDP مبيدّيش sequencing، لكن في VoIP مش UDP لوحده: بنستخدم كمان <b>RTP</b> اللي بيوفر sequencing (ومميزات تانية محتاجينها للـ VoIP).</p></div><button class="tr-btn" onclick="toggleParaLang(this)"></button></div>
 
 <figure class="img-card">
-  <img src="images/lesson05/img_1.jpg" alt="TCP vs UDP Feature Comparison" loading="lazy" onerror="imgFail(this)">
+  <img src="../images/lesson05/img_1.jpg" alt="TCP vs UDP Feature Comparison" loading="lazy" onerror="imgFail(this)">
   <div class="img-fallback"><div class="fb-desc">🖼️ Diagram: TCP (reliable, connection-oriented) vs UDP (best-effort, connectionless)</div></div>
   <figcaption><span class="en">TCP vs UDP key technical differences: Connection-oriented vs Connectionless</span><span class="ar">الفروق الجوهرية بين TCP و UDP: بروتوكول موجه بالاتصال مقابل بروتوكول بدون اتصال</span></figcaption>
 </figure>
@@ -265,7 +265,7 @@ function toggleTheme() {
 <div class="extra"><div class="lab"><span class="en">Extra note (not from the PDF)</span><span class="ar">ملحوظة إضافية (مش من المرجع)</span></div><div class="para-block"><div class="en">The lesson lists video streaming under UDP. In real life much streaming (e.g. over HTTP) actually runs on TCP, but for the exam and for this course, follow the lesson: real-time traffic (VoIP, live video) → UDP; downloads, file sharing, printing → TCP.</div><div class="ar">المرجع حاط الـ video streaming تحت UDP. في الواقع كتير من الـ streaming (زي اللي على HTTP) بيشتغل على TCP، لكن للامتحان وللكورس اتبع المرجع: الترافيك اللحظي (VoIP، فيديو مباشر) ← UDP؛ التحميلات ومشاركة الملفات والطباعة ← TCP.</div><button class="tr-btn" onclick="toggleParaLang(this)"></button></div></div></div></section><section id="udp"><h2><span class="en">The UDP header</span><span class="ar">هيدر UDP</span></h2><div class="src"><div class="src-label"><span class="en">From the source (PDF)</span><span class="ar">من المرجع (PDF)</span></div>
 
 <figure class="img-card">
-  <img src="images/web/udp_header.png" data-alt="images/lesson05/img_11.jpg" alt="UDP header structure" loading="lazy" onerror="imgFail(this)">
+  <img src="../images/web/udp_header.png" data-alt="../images/lesson05/img_11.jpg" alt="UDP header structure" loading="lazy" onerror="imgFail(this)">
   <div class="img-fallback"><div class="fb-desc">🖼️ Diagram: UDP header = 16-bit source port | 16-bit destination port | 16-bit UDP length | 16-bit UDP checksum</div></div>
   <figcaption><span class="en">The lightweight 8-byte UDP header structure</span><span class="ar">بنية هيدر UDP فائق البساطة بطول 8 بايت فقط</span></figcaption>
 </figure>
@@ -275,7 +275,7 @@ function toggleTheme() {
 <p>شوف قد إيه بسيط: فيه رقم الـ port المصدر والوجهة (بكده نعرف البيانات دي لأنهي تطبيق)، وchecksum، والـ length.</p></div><button class="tr-btn" onclick="toggleParaLang(this)"></button></div>
 
 <figure class="img-card">
-  <img src="images/lesson05/img_12.jpg" alt="Wireshark Capture: UDP Header Fields" loading="lazy" onerror="imgFail(this)">
+  <img src="../images/lesson05/img_12.jpg" alt="Wireshark Capture: UDP Header Fields" loading="lazy" onerror="imgFail(this)">
   <div class="img-fallback"><div class="fb-desc">🖼️ Wireshark capture of UDP Datagram Header</div></div>
   <figcaption><span class="en">Wireshark capture dissecting the 8-byte UDP header in live traffic</span><span class="ar">تحليل حزمة حقيقية في Wireshark يوضح حقول هيدر UDP الـ 8 بايت</span></figcaption>
 </figure>
@@ -297,7 +297,7 @@ function toggleTheme() {
 <ul><li>H1 بيبعت <b>TCP SYN</b>. (عايز أتكلم معاك)</li><li>H2 بيبعت <b>TCP SYN,ACK</b>. (موافق إنك تتكلم معايا، وأنا كمان عايز أتكلم معاك)</li><li>H1 بيبعت <b>TCP ACK</b>. (موافق إنك تتكلم معايا)</li></ul></div><button class="tr-btn" onclick="toggleParaLang(this)"></button></div>
 
 <figure class="img-card">
-  <img src="images/web/tcp_three_way_handshake.svg" data-alt="images/lesson05/img_4.jpg" alt="TCP 3-way handshake diagram" loading="lazy" onerror="imgFail(this)">
+  <img src="../images/web/tcp_three_way_handshake.svg" data-alt="../images/lesson05/img_4.jpg" alt="TCP 3-way handshake diagram" loading="lazy" onerror="imgFail(this)">
   <div class="img-fallback"><div class="fb-desc">🖼️ Diagram: TCP Three-Way Handshake (SYN &rarr; SYN-ACK &rarr; ACK)</div></div>
   <figcaption><span class="en">TCP Three-Way Handshake connection establishment process</span><span class="ar">عملية المصافحة الثلاثية (3-Way Handshake) لإنشاء اتصال TCP الموثوق</span></figcaption>
 </figure>
@@ -313,7 +313,7 @@ function toggleTheme() {
 <tr><td>ACK</td><td class="mono-cell">0x10 (ACK)</td><td class="mono-cell">Seq: 1, Ack: 1</td><td class="mono-cell">32 bytes</td><td class="mono-cell">5888 (scaled)</td><td class="mono-cell">12 bytes</td></tr></table></div>
 
 <figure class="img-card">
-  <img src="images/lesson05/img_6.jpg" alt="Wireshark Capture: TCP 3-Way Handshake SYN, SYN-ACK, ACK" loading="lazy" onerror="imgFail(this)">
+  <img src="../images/lesson05/img_6.jpg" alt="Wireshark Capture: TCP 3-Way Handshake SYN, SYN-ACK, ACK" loading="lazy" onerror="imgFail(this)">
   <div class="img-fallback"><div class="fb-desc">🖼️ Wireshark capture of TCP 3-Way Handshake packets</div></div>
   <figcaption><span class="en">Wireshark packet capture showing SYN (Packet 1), SYN-ACK (Packet 2), and ACK (Packet 3)</span><span class="ar">التقاط حزم Wireshark يوضح حزم SYN و SYN-ACK و ACK في المصافحة الثلاثية</span></figcaption>
 </figure>

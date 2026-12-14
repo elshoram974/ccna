@@ -345,7 +345,7 @@ Interface: 192.168.1.1 --- 0xb
         <div class="src-label"><span class="en">From the source (PDF)</span><span class="ar">من المرجع (PDF)</span></div>
 
         <figure class="img-card">
-          <img src="images/lesson04/img_2.jpg" data-alt="images/web/arp_protocol.svg" alt="ARP request broadcast from H1 to all hosts" loading="lazy" onerror="imgFail(this)">
+          <img src="../images/lesson04/img_2.jpg" data-alt="../images/web/arp_protocol.svg" alt="ARP request broadcast from H1 to all hosts" loading="lazy" onerror="imgFail(this)">
           <div class="img-fallback"><div class="fb-desc">🖼️ Diagram: H1 (192.168.1.1, MAC AAA) sends an ARP Request to destination MAC FF:FF:FF:FF:FF:FF; every host on the network receives it.</div></div>
           <figcaption><span class="en">ARP Request &mdash; broadcast (FF:FF:FF:FF:FF:FF) sent to all hosts in the broadcast domain</span><span class="ar">طلب ARP (Request) — بث عام (FF:FF:FF:FF:FF:FF) يصل لكل الأجهزة في نطاق البث</span></figcaption>
         </figure>
@@ -361,7 +361,7 @@ Interface: 192.168.1.1 --- 0xb
         </div>
 
         <figure class="img-card">
-          <img src="images/lesson04/img_3.jpg" alt="ARP reply from H2 to H1" loading="lazy" onerror="imgFail(this)">
+          <img src="../images/lesson04/img_3.jpg" alt="ARP reply from H2 to H1" loading="lazy" onerror="imgFail(this)">
           <div class="img-fallback"><div class="fb-desc">🖼️ Diagram: H2 (192.168.1.2, MAC BBB) answers H1 directly with an ARP Reply: source MAC BBB, destination MAC AAA.</div></div>
           <figcaption><span class="en">ARP Reply &mdash; unicast response from H2 returning its physical MAC address to H1</span><span class="ar">رد ARP (Reply) — رد أحادي (Unicast) من H2 يعيد عنوان MAC الفيزيائي إلى H1</span></figcaption>
         </figure>
@@ -394,13 +394,13 @@ Interface: 192.168.1.1 --- 0xb
         </table></div>
 
         <figure class="img-card">
-          <img src="images/lesson04/img_5.jpg" alt="Wireshark Capture: ARP Request Packet Details" loading="lazy" onerror="imgFail(this)">
+          <img src="../images/lesson04/img_5.jpg" alt="Wireshark Capture: ARP Request Packet Details" loading="lazy" onerror="imgFail(this)">
           <div class="img-fallback"><div class="fb-desc">🖼️ Wireshark capture of ARP Request packet</div></div>
           <figcaption><span class="en">Wireshark capture: Dissecting ARP Request (Opcode 1, Target MAC 00:00:00:00:00:00)</span><span class="ar">التقاط Wireshark: تفاصيل حزمة طلب ARP (كود العملية 1، عنوان الهدف أصفار)</span></figcaption>
         </figure>
 
         <figure class="img-card">
-          <img src="images/lesson04/img_6.jpg" alt="Wireshark Capture: ARP Reply Packet Details" loading="lazy" onerror="imgFail(this)">
+          <img src="../images/lesson04/img_6.jpg" alt="Wireshark Capture: ARP Reply Packet Details" loading="lazy" onerror="imgFail(this)">
           <div class="img-fallback"><div class="fb-desc">🖼️ Wireshark capture of ARP Reply packet</div></div>
           <figcaption><span class="en">Wireshark capture: Dissecting ARP Reply (Opcode 2, returning Sender MAC 00:0c:29:63:af:d0)</span><span class="ar">التقاط Wireshark: تفاصيل حزمة رد ARP (كود العملية 2، إرجاع ماك المرسل الحقيقي)</span></figcaption>
         </figure>

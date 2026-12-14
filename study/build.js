@@ -127,6 +127,6 @@ fs.writeFileSync(out('index.html'), shell('index', 'مذاكرة CCNA', `<h1>م�
 ${pages.map(p => (units[p.id] ? `<h2 dir="auto">${units[p.id]}</h2>` : '') + row(p) + exams.filter(e => e.after === p.id).map(examRow).join('')).join('\n')}
 <h2>باقي الكورس</h2>
 <div class="nohl">${pending}</div>
-<div class="box"><p><a href="../index.html">النسخة القديمة من الدروس</a></p></div>
+<div class="box"><p><a href="../index.html">🏠 الصفحة الرئيسية</a></p></div>
 <div class="box nohl" id="notebook"><h2>📒 مذكرتي: التظليل والملاحظات</h2></div>`));
 console.log('built', pages.length, 'pages', exams.length, 'exams');

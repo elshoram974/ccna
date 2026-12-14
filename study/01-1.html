@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 1 — حصة 1: يعني إيه شبكة وليه محتاجين نموذج</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="01-1">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 1 — حصة 1: يعني إيه شبكة وليه محتاجين نموذج</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="net" id="net"><h2>الشبكة</h2><p><b>الشبكة</b> (<bdi><code>Network</code></bdi>) جهازين أو أكتر متوصلين ببعض عشان يبعتوا لبعض بيانات. موبايلك على واي فاي البيت جزء من شبكة.</p><figure><svg viewBox="0 0 360 230" width="360" role="img"><rect x="30" y="0" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="27" text-anchor="middle" direction="ltr">your phone</text><path d="M180 46v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="62" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="89" text-anchor="middle" direction="ltr">Wi-Fi router</text><path d="M180 108v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="124" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="151" text-anchor="middle" direction="ltr">Internet</text><path d="M180 170v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="186" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="213" text-anchor="middle" direction="ltr">web server</text></svg><figcaption>رحلة طلبك لما تفتح موقع</figcaption></figure><ul><li><b>Host</b>: أي جهاز بيبعت أو يستقبل (موبايل، لابتوب، سيرفر).</li><li><b>Server</b>: جهاز بيقدم خدمة، زي موقع.</li><li><b>Client</b>: اللي بيطلب الخدمة، زي المتصفح.</li></ul></section>
+<section data-sec="proto" id="proto"><h2>البروتوكول</h2><p><b>البروتوكول</b> (<bdi><code>Protocol</code></bdi>) قواعد متفق عليها للكلام. زي ما المكالمة بتبدأ بـ «ألو»، والتاني يرد، وبعدين الكلام.</p><p>من غير قواعد واحدة، جهاز بيبعت بطريقة والتاني مستني طريقة تانية، فمحدش يفهم حد.</p><table><tr><th>بروتوكول</th><th>شغلته</th></tr><tr><td><bdi><code>HTTP</code></bdi></td><td>طلب صفحات الويب</td></tr><tr><td><bdi><code>TCP</code></bdi></td><td>توصيل مضمون</td></tr><tr><td><bdi><code>IP</code></bdi></td><td>عنوان كل جهاز وتوصيل بين الشبكات</td></tr><tr><td><bdi><code>Ethernet</code></bdi></td><td>التوصيل داخل الشبكة المحلية بالكابل</td></tr></table><p class="tip">مش مطلوب تحفظهم دلوقتي. هيتكرروا معاك.</p></section>
+<section data-sec="osi" id="osi"><h2>المشكلة وحلها: OSI</h2><p>زمان كل شركة (<bdi><code>Vendor</code></bdi>، زي Cisco أو IBM) كانت بتعمل شبكتها بطريقتها. جهاز شركة ما يشتغلش مع جهاز شركة تانية.</p><p>الحل: تقسيم شغل الشبكة لـ <b>7 طبقات</b>، وكل طبقة ليها وظيفة واحدة. منظمة <bdi><code>ISO</code></bdi> طلّعت النموذج ده سنة 1984 واسمه <b>OSI Model</b>.</p><p><b>مثال الجواب:</b> إنت بتكتب الرسالة، وحد يحطها في ظرف، وحد يكتب العنوان، وحد يشيلها. كل واحد شغلته واحدة، ولو غيرنا العربية اللي بتشيل الظرف، الرسالة نفسها ما تتغيرش.</p><ul><li><b>فايدته 1:</b> أجهزة من شركات مختلفة تشتغل مع بعض.</li><li><b>فايدته 2:</b> لو في عطل، تدور طبقة طبقة. الكابل؟ العنوان؟ البرنامج؟</li></ul><p class="tip">OSI <b>نموذج للفهم</b>. اللي شغال فعلًا على الإنترنت اسمه <bdi><code>TCP/IP</code></bdi>، وهتشوف الفرق في الحصة 2.</p></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>الجهاز اللي بيقدم الخدمة اسمه؟</b></p><button type="button">Server</button><button type="button">Client</button><button type="button">Protocol</button><p class="why" hidden>✅ السيرفر بيرد على طلبات الـ Clients.</p></div><div class="quiz"><p><b>كان إيه سبب ظهور OSI؟</b></p><button type="button">أجهزة الشركات ما كانتش بتشتغل مع بعض</button><button type="button">الإنترنت كان غالي</button><button type="button">الكابلات كانت قصيرة</button><p class="why" hidden>✅ كل شركة كانت بطريقتها.</p></div></div>
+<nav class="pages"><span></span><a href="01-2.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["يعني إيه Protocol؟","قواعد متفق عليها عشان الأجهزة تتكلم"],["يعني إيه Vendor؟","الشركة المصنّعة"],["مين طلّع OSI وإمتى؟","ISO سنة 1984"],["فرق Client و Server؟","Client بيطلب، Server بيقدّم"],["ليه طبقات؟","عشان التوافق وسهولة حل الأعطال"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

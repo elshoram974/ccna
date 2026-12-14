@@ -1,0 +1,114 @@
+// Generates the study pages in this folder. Edit the content here, then run: node study/build.js
+const fs = require('fs'), path = require('path');
+const out = f => path.join(__dirname, f);
+
+const t = s => s.replace(/`(.+?)`/g, '<bdi><code>$1</code></bdi>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const P = s => `<p>${t(s)}</p>`;
+const TIP = s => `<p class="tip">${t(s)}</p>`;
+const L = a => `<ul>${a.map(x => `<li>${t(x)}</li>`).join('')}</ul>`;
+const OL = a => `<ol>${a.map(x => `<li>${t(x)}</li>`).join('')}</ol>`;
+const T = (rows) => `<table><tr>${rows[0].map(c => `<th>${t(c)}</th>`).join('')}</tr>${rows.slice(1).map(r => `<tr>${r.map(c => `<td>${t(c)}</td>`).join('')}</tr>`).join('')}</table>`;
+const FIG = (inner, cap) => `<figure>${inner}<figcaption>${cap}</figcaption></figure>`;
+
+// boxes drawn as SVG; every label is one short line
+const box = (x, y, w, h, fill, label) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${fill}"/><text x="${x + w / 2}" y="${y + h / 2 + 5}" text-anchor="middle" direction="ltr">${label}</text>`;
+const svg = (w, h, body) => `<svg viewBox="0 0 ${w} ${h}" width="${w}" role="img">${body}</svg>`;
+const flow = steps => svg(360, steps.length * 62 - 18, steps.map((s, i) => box(30, i * 62, 300, 44, '#dbe6ff', s) + (i < steps.length - 1 ? `<path d="M180 ${i * 62 + 46}v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/>` : '')).join(''));
+const stack = svg(360, 7 * 46, [['7 Application', '#ffd6a5'], ['6 Presentation', '#ffd6a5'], ['5 Session', '#ffd6a5'], ['4 Transport', '#a8ecc0'], ['3 Network', '#bfe3ff'], ['2 Data Link', '#d9ccff'], ['1 Physical', '#ffc9c4']]
+  .map(([l, c], i) => box(30, i * 46, 300, 40, c, l)).join(''));
+const C = { data: '#ffd6a5', l4: '#a8ecc0', l3: '#bfe3ff', l2: '#d9ccff' };
+const wrap = svg(360, 250, [
+  ['Data', [[250, 100, C.data, 'Data']]],
+  ['Segment', [[180, 70, C.l4, 'TCP'], [250, 100, C.data, 'Data']]],
+  ['Packet', [[110, 70, C.l3, 'IP'], [180, 70, C.l4, 'TCP'], [250, 100, C.data, 'Data']]],
+  ['Frame', [[40, 70, C.l2, 'MAC'], [110, 70, C.l3, 'IP'], [180, 70, C.l4, 'TCP'], [250, 60, C.data, 'Data'], [310, 40, C.l2, 'FCS']]],
+].map(([name, parts], row) => parts.map(([x, w, c, l]) => box(x, row * 50, w - 2, 38, c, l)).join('') + `<text x="4" y="${row * 50 + 24}" direction="ltr" style="fill:#2954d8;font-weight:700;font-size:11px">${name}</text>`).join('') +
+  box(40, 205, 310, 38, '#ffc9c4', 'Bits: 010110100101...'));
+
+const cards = [];
+const pages = [
+  {
+    id: '01-1', title: 'الدرس 1 — حصة 1: يعني إيه شبكة وليه محتاجين نموذج', secs: [
+      ['net', 'الشبكة', P('**الشبكة** (`Network`) جهازين أو أكتر متوصلين ببعض عشان يبعتوا لبعض بيانات. موبايلك على واي فاي البيت جزء من شبكة.') +
+        FIG(flow(['your phone', 'Wi-Fi router', 'Internet', 'web server']), 'رحلة طلبك لما تفتح موقع') +
+        L(['**Host**: أي جهاز بيبعت أو يستقبل (موبايل، لابتوب، سيرفر).', '**Server**: جهاز بيقدم خدمة، زي موقع.', '**Client**: اللي بيطلب الخدمة، زي المتصفح.'])],
+      ['proto', 'البروتوكول', P('**البروتوكول** (`Protocol`) قواعد متفق عليها للكلام. زي ما المكالمة بتبدأ بـ «ألو»، والتاني يرد، وبعدين الكلام.') +
+        P('من غير قواعد واحدة، جهاز بيبعت بطريقة والتاني مستني طريقة تانية، فمحدش يفهم حد.') +
+        T([['بروتوكول', 'شغلته'], ['`HTTP`', 'طلب صفحات الويب'], ['`TCP`', 'توصيل مضمون'], ['`IP`', 'عنوان كل جهاز وتوصيل بين الشبكات'], ['`Ethernet`', 'التوصيل داخل الشبكة المحلية بالكابل']]) +
+        TIP('مش مطلوب تحفظهم دلوقتي. هيتكرروا معاك.')],
+      ['osi', 'المشكلة وحلها: OSI', P('زمان كل شركة (`Vendor`، زي Cisco أو IBM) كانت بتعمل شبكتها بطريقتها. جهاز شركة ما يشتغلش مع جهاز شركة تانية.') +
+        P('الحل: تقسيم شغل الشبكة لـ **7 طبقات**، وكل طبقة ليها وظيفة واحدة. منظمة `ISO` طلّعت النموذج ده سنة 1984 واسمه **OSI Model**.') +
+        P('**مثال الجواب:** إنت بتكتب الرسالة، وحد يحطها في ظرف، وحد يكتب العنوان، وحد يشيلها. كل واحد شغلته واحدة، ولو غيرنا العربية اللي بتشيل الظرف، الرسالة نفسها ما تتغيرش.') +
+        L(['**فايدته 1:** أجهزة من شركات مختلفة تشتغل مع بعض.', '**فايدته 2:** لو في عطل، تدور طبقة طبقة. الكابل؟ العنوان؟ البرنامج؟']) +
+        TIP('OSI **نموذج للفهم**. اللي شغال فعلًا على الإنترنت اسمه `TCP/IP`، وهتشوف الفرق في الحصة 2.')],
+    ],
+    cards: [['يعني إيه Protocol؟', 'قواعد متفق عليها عشان الأجهزة تتكلم'], ['يعني إيه Vendor؟', 'الشركة المصنّعة'], ['مين طلّع OSI وإمتى؟', 'ISO سنة 1984'], ['فرق Client و Server؟', 'Client بيطلب، Server بيقدّم'], ['ليه طبقات؟', 'عشان التوافق وسهولة حل الأعطال']],
+    quiz: [['الجهاز اللي بيقدم الخدمة اسمه؟', ['Server', 'Client', 'Protocol'], 'السيرفر بيرد على طلبات الـ Clients.'], ['كان إيه سبب ظهور OSI؟', ['أجهزة الشركات ما كانتش بتشتغل مع بعض', 'الإنترنت كان غالي', 'الكابلات كانت قصيرة'], 'كل شركة كانت بطريقتها.']],
+  },
+  {
+    id: '01-2', title: 'الدرس 1 — حصة 2: الطبقات السبعة', secs: [
+      ['seven', 'شكلها', P('رقم 1 تحت (السلك والإشارة)، ورقم 7 فوق (البرنامج اللي قدامك).') + FIG(stack, 'الطبقات من فوق لتحت')],
+      ['low', 'الأربع اللي تحت: توصيل البيانات', T([['الطبقة', 'سؤالها', 'أمثلة'], ['1 `Physical`', 'الإشارة هتمشي إزاي؟', 'كابل، ضوء، موجة واي فاي، `Hub`'], ['2 `Data Link`', 'مين الجهاز اللي جنبي؟', '`MAC address`، `Ethernet`، `Switch`'], ['3 `Network`', 'الجهاز فين في العالم؟ أنهي طريق؟', '`IP address`، `Router`'], ['4 `Transport`', 'أنهي برنامج؟ ومضمون ولا سريع؟', '`TCP`، `UDP`، `Port`']]) +
+        L(['**MAC address**: رقم كارت الشبكة. بيُستخدم داخل الشبكة المحلية بس.', '**IP address**: عنوان الجهاز على الشبكة، زي `192.168.1.10`. بيوصّلك لشبكة تانية.', '**Port**: رقم يحدد البرنامج على الجهاز. الويب `80`، والويب المشفر `443`.', '**TCP**: يتأكد إن كله وصل. **UDP**: يبعت بسرعة من غير تأكيد.']) +
+        TIP('تشبيه: `IP` عنوان العمارة، و `Port` رقم الشقة.')],
+      ['up', 'التلاتة اللي فوق: البرامج', T([['الطبقة', 'شغلتها', 'مثال'], ['5 `Session`', 'تفتح المحادثة وتقفلها وتفصل كل واحدة عن التانية', 'فاتح موقعين، ردود كل واحد ما تتلخبطش'], ['6 `Presentation`', 'شكل البيانات: ترميز، ضغط، تشفير', 'صورة `JPEG`، حروف `ASCII`'], ['7 `Application`', 'الخدمة اللي البرنامج بيطلبها من الشبكة', '`HTTP`، إيميل، `FTP`']]) +
+        TIP('`Application` مش معناها Chrome نفسه. معناها البروتوكول اللي Chrome بيستخدمه، زي `HTTP`.')],
+      ['memo', 'طريقة الحفظ', P('من فوق لتحت (7 إلى 1):') + P('<bdi><b>All People Seem To Need Data Processing</b></bdi>') + P('من تحت لفوق (1 إلى 7):') + P('<bdi><b>Please Do Not Throw Sausage Pizza Away</b></bdi>')],
+      ['tcpip', 'المقارنة بـ TCP/IP', T([['OSI', 'TCP/IP'], ['7 و 6 و 5', '`Application`'], ['4 Transport', '`Transport`'], ['3 Network', '`Internet`'], ['2 و 1', '`Network Access`']]) + P('`TCP/IP` أربع طبقات بس، وده اللي الأجهزة شغالة بيه. وفي الشغل الناس بتتكلم بأرقام OSI: «مشكلة Layer 1» يعني كابل أو إشارة.')],
+    ],
+    cards: [['الطبقة 1؟', 'Physical: الإشارة والكابل'], ['الطبقة 2؟', 'Data Link: MAC و Switch'], ['الطبقة 3؟', 'Network: IP و Router'], ['الطبقة 4؟', 'Transport: TCP و UDP و Ports'], ['الطبقة 5؟', 'Session: فتح وقفل المحادثة'], ['الطبقة 6؟', 'Presentation: ترميز وضغط وتشفير'], ['الطبقة 7؟', 'Application: HTTP وأخواتها'], ['Port الويب العادي والمشفر؟', '80 و 443'], ['طبقات TCP/IP؟', 'Application, Transport, Internet, Network Access']],
+    quiz: [['الـ Router بيشتغل أساسًا في طبقة؟', ['Network', 'Data Link', 'Physical'], 'بيقرا عنوان IP.'], ['الـ Switch بيقرا؟', ['MAC address', 'IP address', 'Port'], 'طبقة 2.'], ['الكابل مقطوع، دي مشكلة في؟', ['Layer 1', 'Layer 3', 'Layer 7'], 'Physical.'], ['مين بيتأكد إن البيانات وصلت كلها؟', ['TCP', 'UDP', 'IP'], 'TCP بيعيد اللي ضاع.']],
+  },
+  {
+    id: '01-3', title: 'الدرس 1 — حصة 3: رحلة البيانات و Wireshark', secs: [
+      ['enc', 'التغليف (Encapsulation)', P('وأنت بتبعت، البيانات بتنزل من 7 لـ 1، وكل طبقة **بتغلّفها** بمعلومات بتاعتها اسمها `Header`. زي ظرف جوه ظرف.') +
+        FIG(wrap, 'كل صف بيزود غلاف على اللي فوقه') +
+        T([['الاسم (PDU)', 'الطبقة', 'اتزود عليه'], ['`Data`', '7 و 6 و 5', 'الطلب نفسه'], ['`Segment` (ومع UDP اسمه `Datagram`)', '4', 'Ports'], ['`Packet`', '3', 'عناوين IP'], ['`Frame`', '2', 'عناوين MAC، وفي الآخر `FCS` لكشف الأخطاء'], ['`Bits`', '1', 'أصفار وآحاد على السلك']]) +
+        P('`PDU` = اسم الوحدة في كل طبقة. عند المستقبل العكس: من 1 لـ 7، وكل طبقة تشيل غلافها. اسمه **De-encapsulation**.')],
+      ['web', 'مثال: بتفتح موقع', OL(['المتصفح يعمل طلب `HTTP` (طبقة 7).', '`TCP` يحط Port المصدر (رقم عشوائي) و Port الوجهة `80`.', '`IP` يحط عنوانك وعنوان السيرفر.', '`Ethernet` يحط MAC بتاعك و MAC **الراوتر** (مش السيرفر).', 'يتحول لإشارة ويمشي.', 'الراوتر يشيل الـ Frame، يقرا الـ IP، ويعمل Frame جديد للخطوة اللي بعدها.']) +
+        TIP('أهم نقطة: **عناوين IP بتفضل طول الرحلة** (من غير NAT)، و**عناوين MAC بتتغير في كل خطوة**.')],
+      ['shark', 'شوفها بعينك في Wireshark', FIG('<img src="../images/lesson01/img_6.jpg" alt="Wireshark HTTP capture">', 'كل سطر في النص التحتاني طبقة') +
+        T([['السطر في الصورة', 'الطبقة', 'اللي تقراه'], ['`Frame 39684`', '1', '908 بايت'], ['`Ethernet II`', '2', 'MAC المصدر والوجهة'], ['`Internet Protocol`', '3', 'من `10.56.100.1` لـ `72.163.4.161`'], ['`Transmission Control Protocol`', '4', 'من Port `60522` لـ `80`'], ['`Hypertext Transfer Protocol`', '7', '`GET /` يعني هات الصفحة الرئيسية']])],
+      ['lab', 'تمرين: اعملها بنفسك', OL(['نزّل Wireshark من `wireshark.org` على اللابتوب.', 'افتحه واضغط ضغطتين على `Wi-Fi`.', 'في المتصفح اكتب `http://neverssl.com` (موقع من غير تشفير).', 'في خانة الفلتر فوق اكتب `http` واضغط Enter.', 'اضغط على سطر `GET`.', 'افتح السهم جنب كل سطر تحت، واكتب في الملاحظة: MAC المصدر، IP الوجهة، Port الوجهة.', 'اضغط المربع الأحمر عشان توقف.']) +
+        P('**تتأكد إنك صح:** Port الوجهة `80`، و MAC الوجهة هو الراوتر بتاعك.') +
+        TIP('اعمل capture على شبكتك إنت بس.')],
+    ],
+    cards: [['اسم الـ PDU في طبقة 4؟', 'Segment'], ['في طبقة 3؟', 'Packet'], ['في طبقة 2؟', 'Frame'], ['في طبقة 1؟', 'Bits'], ['يعني إيه Encapsulation؟', 'كل طبقة تضيف Header وإنت نازل'], ['إيه اللي بيتغير في كل خطوة؟', 'عناوين MAC'], ['إيه في آخر الـ Frame؟', 'FCS لكشف الأخطاء']],
+    quiz: [['الترتيب الصح وإنت بتبعت؟', ['Data ثم Segment ثم Packet ثم Frame ثم Bits', 'Bits ثم Frame ثم Packet', 'Data ثم Packet ثم Segment'], 'من 7 لـ 1.'], ['MAC الوجهة وإنت بتفتح موقع برا شبكتك؟', ['MAC الراوتر', 'MAC السيرفر', 'MAC بتاعك'], 'MAC محلي، والراوتر أول خطوة.'], ['عناوين IP بتتحط في طبقة؟', ['3', '2', '4'], 'Network.']],
+  },
+];
+
+const shell = (page, title, body, extra = '') => `<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>${title}</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="${page}">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+${body}
+</main>
+${extra}<script src="study.js"></script>
+</body>
+</html>
+`;
+
+pages.forEach((p, i) => {
+  const body = `<h1>${p.title}</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+${p.secs.map(([id, h, html]) => `<section data-sec="${id}" id="${id}"><h2>${h}</h2>${html}</section>`).join('\n')}
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2>${p.quiz.map(([q, o, why]) => `<div class="quiz"><p><b>${q}</b></p>${o.map(x => `<button type="button">${x}</button>`).join('')}<p class="why" hidden>✅ ${why}</p></div>`).join('')}</div>
+<nav class="pages">${i ? `<a href="${pages[i - 1].id}.html">السابقة</a>` : '<span></span>'}${i < pages.length - 1 ? `<a href="${pages[i + 1].id}.html">التالية</a>` : '<a href="index.html">الفهرس</a>'}</nav>`;
+  fs.writeFileSync(out(p.id + '.html'), shell(p.id, p.title, body, `<script>window.CARDS=${JSON.stringify(p.cards)}</script>\n`));
+});
+
+fs.writeFileSync(out('index.html'), shell('index', 'مذاكرة CCNA', `<h1>مذاكرة CCNA</h1>
+${pages.map(p => `<div class="box"><a class="lesson" href="${p.id}.html"><span>${p.title}</span><span data-count="${p.id}" data-total="${p.secs.length}"></span></a></div>`).join('\n')}
+<div class="box"><p>باقي الدروس من 2 لـ 11 لسه على <a href="../index.html">النسخة القديمة</a>.</p></div>
+<div class="box nohl" id="notebook"><h2>📒 مذكرتي: التظليل والملاحظات</h2></div>`));
+console.log('built', pages.length, 'pages');

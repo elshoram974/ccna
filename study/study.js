@@ -1,0 +1,169 @@
+// Study tools: highlight, notes, "understood" marks, flashcards, quiz, theme, font size, backup.
+// Everything is saved in this browser's localStorage; export/import moves it between devices.
+(function () {
+  const KEY = 'ccna-study';
+  let db;
+  try { db = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { db = {}; }
+  db.hl = db.hl || {}; db.notes = db.notes || {}; db.done = db.done || {}; db.pref = db.pref || {};
+  const save = () => localStorage.setItem(KEY, JSON.stringify(db));
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const el = (tag, attrs = {}, text) => { const e = Object.assign(document.createElement(tag), attrs); if (text !== undefined) e.textContent = text; return e; };
+  const page = document.body.dataset.page;
+
+  // theme and font size
+  const applyPref = () => {
+    document.documentElement.classList.toggle('dark', !!db.pref.dark);
+    document.documentElement.style.fontSize = (db.pref.size || 17) + 'px';
+  };
+  applyPref();
+  const bar = $('#tools');
+  const tool = (label, title, fn) => { const b = el('button', { type: 'button', title }, label); b.onclick = () => { fn(); save(); applyPref(); }; bar.append(b); };
+  tool('🌓', 'ليلي / نهاري', () => db.pref.dark = !db.pref.dark);
+  tool('أ+', 'كبّر الخط', () => db.pref.size = Math.min(23, (db.pref.size || 17) + 1));
+  tool('أ−', 'صغّر الخط', () => db.pref.size = Math.max(14, (db.pref.size || 17) - 1));
+
+  // highlights: stored per block as [start, end, colour] character offsets
+  const blocks = $$('main p, main li, main td').filter(b => !b.closest('.nohl'));
+  function paint(i) {
+    const b = blocks[i];
+    $$('mark', b).forEach(m => m.replaceWith(...m.childNodes));
+    b.normalize();
+    for (const [s, e, c] of (db.hl[page] || {})[i] || []) {
+      const walker = document.createTreeWalker(b, NodeFilter.SHOW_TEXT);
+      const parts = [];
+      let n, pos = 0;
+      while ((n = walker.nextNode())) {
+        const from = Math.max(s - pos, 0), to = Math.min(e - pos, n.length);
+        if (from < to) parts.push([n, from, to]);
+        pos += n.length;
+      }
+      for (const [node, from, to] of parts) {
+        const r = document.createRange();
+        r.setStart(node, from); r.setEnd(node, to);
+        const m = el('mark', { className: c, title: 'اضغط للمسح' });
+        m.onclick = () => { if (!getSelection().isCollapsed) return; db.hl[page][i] = db.hl[page][i].filter(h => !(h[0] === s && h[1] === e)); save(); paint(i); };
+        r.surroundContents(m);
+      }
+    }
+  }
+  if (page !== 'index') {
+    blocks.forEach((b, i) => paint(i));
+    const pop = el('div', { id: 'pop', hidden: true });
+    document.body.append(pop);
+    let picked = null;
+    for (const c of ['y', 'g', 'p']) {
+      const b = el('button', { type: 'button', className: c, title: 'تظليل' });
+      b.onpointerdown = ev => ev.preventDefault();
+      b.onclick = () => {
+        if (!picked) return;
+        const { i, s, e, text } = picked;
+        const list = (db.hl[page] = db.hl[page] || {})[i] || [];
+        db.hl[page][i] = list.filter(h => h[1] <= s || h[0] >= e).concat([[s, e, c, text]]);
+        save(); paint(i); getSelection().removeAllRanges(); pop.hidden = true;
+      };
+      pop.append(b);
+    }
+    document.addEventListener('selectionchange', () => {
+      const sel = getSelection();
+      picked = null;
+      if (!sel.isCollapsed && sel.rangeCount) {
+        const r = sel.getRangeAt(0);
+        const i = blocks.findIndex(b => b.contains(r.startContainer) && b.contains(r.endContainer));
+        if (i >= 0 && r.toString().trim()) {
+          const before = document.createRange();
+          before.selectNodeContents(blocks[i]); before.setEnd(r.startContainer, r.startOffset);
+          const s = before.toString().length;
+          picked = { i, s, e: s + r.toString().length, text: r.toString() };
+        }
+      }
+      pop.hidden = !picked;
+    });
+
+    // notes and "understood" per section
+    $$('main section[data-sec]').forEach(sec => {
+      const id = page + '#' + sec.dataset.sec;
+      const box = el('div', { className: 'mine nohl' });
+      const note = el('textarea', { placeholder: 'ملاحظتي بكلامي أنا...', value: db.notes[id] ? db.notes[id].text : '' });
+      note.oninput = () => { if (note.value.trim()) db.notes[id] = { text: note.value, title: $('h2', sec).textContent }; else delete db.notes[id]; save(); };
+      const ok = el('button', { type: 'button', className: 'ok' });
+      const show = () => { ok.textContent = db.done[id] ? '✅ فهمت الجزء ده' : '⬜ علّم لما تفهمه'; sec.classList.toggle('understood', !!db.done[id]); };
+      ok.onclick = () => { db.done[id] = !db.done[id]; save(); show(); progress(); };
+      show();
+      box.append(note, ok);
+      sec.append(box);
+    });
+  }
+
+  function progress() {
+    const p = $('#progress');
+    if (!p) return;
+    const secs = $$('main section[data-sec]');
+    const n = secs.filter(s => db.done[page + '#' + s.dataset.sec]).length;
+    p.style.width = (secs.length ? n / secs.length * 100 : 0) + '%';
+  }
+  progress();
+
+  // flashcards
+  const cards = window.CARDS;
+  if (cards && $('#cards')) {
+    let queue = cards.slice(), flipped = false;
+    const box = $('#cards');
+    const card = el('button', { type: 'button', className: 'card nohl' });
+    const count = el('p', { className: 'nohl' });
+    const draw = () => {
+      count.textContent = queue.length ? 'فاضل ' + queue.length + ' من ' + cards.length + ' — اضغط الكارت يقلب' : 'خلصت كل الكروت 👏';
+      card.textContent = queue.length ? queue[0][flipped ? 1 : 0] : 'ابدأ من الأول';
+      card.classList.toggle('back', flipped);
+    };
+    card.onclick = () => { if (!queue.length) queue = cards.slice(); else flipped = !flipped; draw(); };
+    const know = el('button', { type: 'button' }, 'عرفتها'), again = el('button', { type: 'button' }, 'لسه، عيدها');
+    know.onclick = () => { queue.shift(); flipped = false; draw(); };
+    again.onclick = () => { if (queue.length) queue.push(queue.shift()); flipped = false; draw(); };
+    box.append(count, card, know, again);
+    draw();
+  }
+
+  // quiz: first option in the markup is the correct one, shown shuffled
+  $$('.quiz').forEach(q => {
+    const why = $('.why', q), opts = $$('button', q), right = opts[0];
+    opts.sort(() => Math.random() - .5).forEach(b => q.insertBefore(b, why));
+    opts.forEach(b => b.onclick = () => {
+      opts.forEach(o => o.classList.remove('right', 'wrong'));
+      b.classList.add(b === right ? 'right' : 'wrong');
+      why.hidden = b !== right;
+    });
+  });
+
+  // notebook and backup on the index page
+  const nb = $('#notebook');
+  if (nb) {
+    const list = el('div');
+    const draw = () => {
+      list.textContent = '';
+      const add = (where, text, cls) => { const a = el('a', { href: where.split('#')[0] + '.html' + (where.includes('#') ? '#' + where.split('#')[1] : ''), className: 'entry ' + cls }, text); list.append(a); };
+      for (const [p, byBlock] of Object.entries(db.hl)) for (const hs of Object.values(byBlock)) for (const h of hs) add(p, h[3], h[2]);
+      for (const [id, n] of Object.entries(db.notes)) add(id, '📝 ' + n.title + ': ' + n.text, '');
+      if (!list.children.length) list.append(el('p', {}, 'لسه فاضية. ظلّل كلام أو اكتب ملاحظة جوه أي حصة.'));
+      $$('[data-count]').forEach(s => {
+        const n = Object.keys(db.done).filter(k => db.done[k] && k.startsWith(s.dataset.count + '#')).length;
+        s.textContent = n + ' / ' + s.dataset.total;
+      });
+    };
+    const out = el('button', { type: 'button' }, 'نزّل نسخة من مذكرتي');
+    out.onclick = () => { const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify(db)], { type: 'application/json' })), download: 'ccna-study-backup.json' }); a.click(); };
+    const file = el('input', { type: 'file', accept: '.json', hidden: true });
+    file.onchange = async () => {
+      try {
+        const x = JSON.parse(await file.files[0].text());
+        for (const k of ['notes', 'done']) Object.assign(db[k], x[k]);
+        for (const [p, v] of Object.entries(x.hl || {})) db.hl[p] = Object.assign(db.hl[p] || {}, v);
+        save(); draw();
+      } catch (e) { alert('الملف مش مظبوط'); }
+    };
+    const inn = el('button', { type: 'button' }, 'رجّع نسخة من جهاز تاني');
+    inn.onclick = () => file.click();
+    nb.append(list, out, inn, file);
+    draw();
+  }
+})();

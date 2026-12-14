@@ -43,6 +43,7 @@ Next: IP Connectivity (OSPF, Gateway Redundancy), IP Services, IPv6, Security, N
 - Page ids are file names and keys for saved progress: do not rename existing ones.
 - Write explanations in your own words and draw diagrams with the helpers. The source is a paid course (NetworkLessons.com) and this repo is public: do not add more copies of its images or text. The user was told this.
 - Fix source mistakes rather than copying them.
+- English text lives in `study/en-<unit>.js` (only `en-h.js` so far); add it to `en` in `build.js`. Term tooltips live in `study/terms.js`.
 
 ## Open items
 - A claude.ai GitHub connector did not give the desktop session any GitHub tools. `git push` works with the computer's saved login.

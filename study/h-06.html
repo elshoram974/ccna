@@ -10,27 +10,36 @@
 <body data-page="h-06">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<p class="crumb nohl"><a href="index.html#u4">📚 الفهرس</a> ‹ الوحدة 4 ‹ <bdi>Routing</bdi></p><h1>الدرس 59: InterVLAN Routing</h1>
+<p class="crumb nohl"><a href="index.html#u4">📚 الفهرس</a> ‹ الوحدة 4 ‹ <bdi>Routing</bdi></p><h1><span class="ar">الدرس 59: InterVLAN Routing</span><span class="en" dir="ltr">Lesson 59: InterVLAN Routing</span></h1>
 <p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
-<section data-sec="opts" id="opts"><h2>3 طرق</h2><table><tr><th>الطريقة</th><th>الجهاز</th><th>امتى</th></tr><tr><td><bdi><code>Router on a stick</code></bdi></td><td>راوتر + سويتش L2</td><td>شبكة صغيرة</td></tr><tr><td><bdi><code>SVI</code></bdi></td><td><bdi><code>multilayer switch</code></bdi></td><td>أكتر من port في الـ VLAN</td></tr><tr><td><bdi><code>Routed port</code></bdi></td><td><bdi><code>multilayer switch</code></bdi></td><td>port واحد للشبكة دي</td></tr></table></section>
-<section data-sec="svi" id="svi"><h2>SVI</h2><pre dir="ltr">SW1(config)# ip routing
+<section data-sec="opts" id="opts"><h2><span class="ar">3 طرق</span><span class="en" dir="ltr">3 ways</span></h2><div class="ar"><table><tr><th>الطريقة</th><th>الجهاز</th><th>امتى</th></tr><tr><td><bdi><code>Router on a stick</code></bdi></td><td>راوتر + سويتش L2</td><td>شبكة صغيرة</td></tr><tr><td><bdi><code>SVI</code></bdi></td><td><bdi><code>multilayer switch</code></bdi></td><td>أكتر من port في الـ VLAN</td></tr><tr><td><bdi><code>Routed port</code></bdi></td><td><bdi><code>multilayer switch</code></bdi></td><td>port واحد للشبكة دي</td></tr></table></div><div class="en" dir="ltr"><table><tr><th>Method</th><th>Device</th><th>When</th></tr><tr><td><bdi><code>Router on a stick</code></bdi></td><td>router + L2 switch</td><td>small network</td></tr><tr><td><bdi><code>SVI</code></bdi></td><td><bdi><code>multilayer switch</code></bdi></td><td>several ports in the VLAN</td></tr><tr><td><bdi><code>Routed port</code></bdi></td><td><bdi><code>multilayer switch</code></bdi></td><td>one port for that network</td></tr></table></div></section>
+<section data-sec="svi" id="svi"><h2><span class="ar">SVI</span><span class="en" dir="ltr">SVI</span></h2><div class="ar"><pre dir="ltr">SW1(config)# ip routing
 SW1(config)# interface vlan 10
 SW1(config-if)# ip address 192.168.10.254 255.255.255.0
 SW1(config-if)# no shutdown
 SW1(config)# interface vlan 20
 SW1(config-if)# ip address 192.168.20.254 255.255.255.0
-SW1(config-if)# no shutdown</pre><p class="tip">لو نسيت <bdi><code>ip routing</code></bdi> السويتش مش هيعمل routing table.</p></section>
-<section data-sec="up" id="up"><h2>SVI امتى تبقى up/up</h2><ol><li>الـ VLAN موجودة و active.</li><li>فيه port واحد على الأقل (access أو trunk) شايل الـ VLAN، شغال وفي <bdi><code>forwarding</code></bdi>.</li></ol><p><bdi><code>switchport autostate exclude</code></bdi> على port يخليه مايأثرش على حالة الـ SVI.</p></section>
-<section data-sec="routed" id="routed"><h2>Routed Port</h2><pre dir="ltr">SW3(config)# interface fa0/16
+SW1(config-if)# no shutdown</pre><p class="tip">لو نسيت <bdi><code>ip routing</code></bdi> السويتش مش هيعمل routing table.</p></div><div class="en" dir="ltr"><pre dir="ltr">SW1(config)# ip routing
+SW1(config)# interface vlan 10
+SW1(config-if)# ip address 192.168.10.254 255.255.255.0
+SW1(config-if)# no shutdown
+SW1(config)# interface vlan 20
+SW1(config-if)# ip address 192.168.20.254 255.255.255.0
+SW1(config-if)# no shutdown</pre><p class="tip">Without <bdi><code>ip routing</code></bdi> the switch builds no routing table.</p></div></section>
+<section data-sec="up" id="up"><h2><span class="ar">SVI امتى تبقى up/up</span><span class="en" dir="ltr">When an SVI is up/up</span></h2><div class="ar"><ol><li>الـ VLAN موجودة و active.</li><li>فيه port واحد على الأقل (access أو trunk) شايل الـ VLAN، شغال وفي <bdi><code>forwarding</code></bdi>.</li></ol><p><bdi><code>switchport autostate exclude</code></bdi> على port يخليه مايأثرش على حالة الـ SVI.</p></div><div class="en" dir="ltr"><ol><li>The VLAN exists and is active.</li><li>At least one access or trunk port carries the VLAN, is up and <bdi><code>forwarding</code></bdi>.</li></ol><p><bdi><code>switchport autostate exclude</code></bdi> on a port stops it affecting the SVI state.</p></div></section>
+<section data-sec="routed" id="routed"><h2><span class="ar">Routed Port</span><span class="en" dir="ltr">Routed port</span></h2><div class="ar"><pre dir="ltr">SW3(config)# interface fa0/16
 SW3(config-if)# no switchport
-SW3(config-if)# ip address 192.168.10.254 255.255.255.0</pre><ul><li>مش تابع لأي VLAN.</li><li>مبيدعمش <bdi><code>sub-interfaces</code></bdi> زي الراوتر.</li></ul></section>
-<section data-sec="rp" id="rp"><h2>Routing Protocols</h2><p>الـ <bdi><code>multilayer switch</code></bdi> يقدر يشغل <bdi><code>OSPF</code></bdi> و <bdi><code>EIGRP</code></bdi> سواء على <bdi><code>SVI</code></bdi> أو <bdi><code>routed port</code></bdi>.</p></section>
-<section data-sec="ex" id="ex"><h2>تمرين</h2><p>✏️ <b>جرّب:</b> SVI بتاع VLAN 10 حالتها <bdi><code>up/down</code></bdi>. السبب؟</p><details><summary>الحل</summary><p>مفيش port شغال في VLAN 10 (أو الـ VLAN مش موجودة). اتأكد بـ <bdi><code>show vlan brief</code></bdi>.</p></details></section>
+SW3(config-if)# ip address 192.168.10.254 255.255.255.0</pre><ul><li>مش تابع لأي VLAN.</li><li>مبيدعمش <bdi><code>sub-interfaces</code></bdi> زي الراوتر.</li></ul></div><div class="en" dir="ltr"><pre dir="ltr">SW3(config)# interface fa0/16
+SW3(config-if)# no switchport
+SW3(config-if)# ip address 192.168.10.254 255.255.255.0</pre><ul><li>It belongs to no VLAN.</li><li>It does not support <bdi><code>sub-interfaces</code></bdi> like a router does.</li></ul></div></section>
+<section data-sec="rp" id="rp"><h2><span class="ar">Routing Protocols</span><span class="en" dir="ltr">Routing protocols</span></h2><div class="ar"><p>الـ <bdi><code>multilayer switch</code></bdi> يقدر يشغل <bdi><code>OSPF</code></bdi> و <bdi><code>EIGRP</code></bdi> سواء على <bdi><code>SVI</code></bdi> أو <bdi><code>routed port</code></bdi>.</p></div><div class="en" dir="ltr"><p>A <bdi><code>multilayer switch</code></bdi> can run <bdi><code>OSPF</code></bdi> and <bdi><code>EIGRP</code></bdi> over an <bdi><code>SVI</code></bdi> or a <bdi><code>routed port</code></bdi>.</p></div></section>
+<section data-sec="ex" id="ex"><h2><span class="ar">تمرين</span><span class="en" dir="ltr">Exercise</span></h2><div class="ar"><p>✏️ <b>جرّب:</b> SVI بتاع VLAN 10 حالتها <bdi><code>up/down</code></bdi>. السبب؟</p><details><summary>الحل</summary><p>مفيش port شغال في VLAN 10 (أو الـ VLAN مش موجودة). اتأكد بـ <bdi><code>show vlan brief</code></bdi>.</p></details></div><div class="en" dir="ltr"><p>✏️ <b>Try it:</b> The VLAN 10 SVI is <bdi><code>up/down</code></bdi>. Why?</p><details><summary>Answer</summary><p>No working port in VLAN 10 (or the VLAN does not exist). Check with <bdi><code>show vlan brief</code></bdi>.</p></details></div></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
-<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>SVI up/down غالبًا؟</b></p><button type="button">مفيش port active في الـ VLAN</button><button type="button">IP غلط</button><button type="button">كابل console</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>routed port يدعم sub-interfaces على السويتش؟</b></p><button type="button">لأ</button><button type="button">أيوه</button><button type="button">في access بس</button><p class="why" hidden>✅ </p></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>SVI up/down غالبًا؟</b></p><button type="button">مفيش port active في الـ VLAN</button><button type="button">IP غلط</button><button type="button">كابل console</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>routed port يدعم sub-interfaces على السويتش؟</b></p><button type="button">لأ</button><button type="button">أيوه</button><button type="button">في access بس</button><p class="why" hidden>✅ </p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>SVI is up/down. Most likely?</b></p><button type="button">no active port in the VLAN</button><button type="button">wrong IP</button><button type="button">console cable</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>Does a switch routed port support sub-interfaces?</b></p><button type="button">No</button><button type="button">Yes</button><button type="button">only in access mode</button><p class="why" hidden>✅ </p></div></div></div>
 <nav class="pages"><a class="prev" href="h-05.html"><small>→ السابق</small><span>الدرس 58: Router on a Stick</span></a><a class="next" href="h-07.html"><small>التالي ←</small><span>الدرس 60: Traceroute</span></a></nav>
 </main>
-<script>window.CARDS=[["SVI؟","interface افتراضي للـ VLAN"],["أمر تشغيل الـ routing؟","ip routing"],["تحويل port لـ L3؟","no switchport"]]</script>
+<script>window.CARDS=[["SVI؟","interface افتراضي للـ VLAN"],["أمر تشغيل الـ routing؟","ip routing"],["تحويل port لـ L3؟","no switchport"]];window.CARDS_EN=[["SVI?","a virtual interface for a VLAN"],["Command that enables routing?","ip routing"],["Make a port Layer 3?","no switchport"]]</script>
+<script src="terms.js"></script>
 <script src="study.js"></script>
 </body>
 </html>

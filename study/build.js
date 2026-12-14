@@ -98,10 +98,17 @@ const shell = (page, title, body, extra = '') => `<!doctype html>
 <main>
 ${body}
 </main>
-${extra}<script src="study.js"></script>
+${extra}<script src="terms.js"></script>
+<script src="study.js"></script>
 </body>
 </html>
 `;
+
+// English text, keyed by page or exam id; pages without it stay Arabic only
+const en = Object.assign({}, require('./en-h.js')(helpers));
+for (const p of pages) if (en[p.id]) for (const [id] of p.secs) if (!en[p.id].secs[id]) throw new Error('no English for ' + p.id + '#' + id);
+const two = (tag, a, b) => b ? `<${tag} class="ar">${a}</${tag}><${tag} class="en" dir="ltr">${b}</${tag}>` : a;
+const quizHtml = list => list.map(([q, o, why]) => `<div class="quiz"><p><b>${q}</b></p>${o.map(x => `<button type="button">${x}</button>`).join('')}<p class="why" hidden>✅ ${why}</p></div>`).join('');
 
 // one linear reading order: each exam sits right after its last lesson, so prev/next crosses units
 const unitNames = { 2: 'Network Fundamentals', 3: 'Network Access', 4: 'IP Connectivity' };
@@ -122,20 +129,21 @@ const crumb = s => `<p class="crumb nohl"><a href="index.html#u${s.unit}">📚 �
 
 seq.forEach((s, i) => {
   if (s.page) {
-    const p = s.page;
-    const body = `${crumb(s)}<h1>${p.title}</h1>
+    const p = s.page, e = en[p.id];
+    const body = `${crumb(s)}<h1>${two('span', p.title, e && e.title)}</h1>
 <p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
-${p.secs.map(([id, h, html]) => `<section data-sec="${id}" id="${id}"><h2>${h}</h2>${html}</section>`).join('\n')}
+${p.secs.map(([id, h, html]) => `<section data-sec="${id}" id="${id}"><h2>${two('span', h, e && e.secs[id][0])}</h2>${two('div', html, e && e.secs[id][1])}</section>`).join('\n')}
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
-<div class="box nohl"><h2>🧠 اختبر نفسك</h2>${p.quiz.map(([q, o, why]) => `<div class="quiz"><p><b>${q}</b></p>${o.map(x => `<button type="button">${x}</button>`).join('')}<p class="why" hidden>✅ ${why}</p></div>`).join('')}</div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2>${two('div', quizHtml(p.quiz), e && quizHtml(e.quiz))}</div>
 ${nav(i)}`;
-    fs.writeFileSync(out(p.id + '.html'), shell(p.id, p.title, body, `<script>window.CARDS=${JSON.stringify(p.cards)}</script>\n`));
+    fs.writeFileSync(out(p.id + '.html'), shell(p.id, p.title, body, `<script>window.CARDS=${JSON.stringify(p.cards)}${e ? ';window.CARDS_EN=' + JSON.stringify(e.cards) : ''}</script>\n`));
   } else {
-    const e = s.exam;
-    fs.writeFileSync(out(e.id + '.html'), shell(e.id, e.title, `${crumb(s)}<h1>${e.title}</h1>
+    const e = s.exam, t = en[e.id];
+    const eq = t && t.q.trim().split('\n').map(l => { const [q, ...o] = l.split('|').map(x => x.trim()); return [q, o]; });
+    fs.writeFileSync(out(e.id + '.html'), shell(e.id, e.title, `${crumb(s)}<h1>${two('span', e.title, t && t.title)}</h1>
 <div class="box nohl"><p id="best"></p><div id="exam"></div></div>
-<div class="box nohl"><h2>💻 سؤال عملي</h2><p>${e.task}</p><details><summary>اعرض الحل بعد ما تحاول</summary><p>${e.answer.replace(/>/g, '&gt;')}</p></details></div>
-${nav(i)}`, `<script>window.EXAM=${JSON.stringify(e.q)}</script>\n`));
+<div class="box nohl"><h2>💻 سؤال عملي</h2>${two('div', `<p>${e.task}</p><details><summary>اعرض الحل بعد ما تحاول</summary><p>${e.answer.replace(/>/g, '&gt;')}</p></details>`, t && `<p>${t.task}</p><details><summary>Show the answer after you try</summary><p>${t.answer.replace(/>/g, '&gt;')}</p></details>`)}</div>
+${nav(i)}`, `<script>window.EXAM=${JSON.stringify(e.q)}${eq ? ';window.EXAM_EN=' + JSON.stringify(eq) : ''}</script>\n`));
   }
 });
 

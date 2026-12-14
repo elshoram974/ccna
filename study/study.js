@@ -17,14 +17,22 @@
     document.documentElement.style.fontSize = (db.pref.size || 17) + 'px';
   };
   applyPref();
+  // English shows only on pages that have it
+  const hasEn = !!$('main .en');
+  const isEn = hasEn && db.pref.lang === 'en';
+  document.documentElement.classList.toggle('lang-en', isEn);
   const bar = $('#tools');
   const tool = (label, title, fn) => { const b = el('button', { type: 'button', title }, label); b.onclick = () => { fn(); save(); applyPref(); }; bar.append(b); };
   tool('🌓', 'ليلي / نهاري', () => db.pref.dark = !db.pref.dark);
   tool('أ+', 'كبّر الخط', () => db.pref.size = Math.min(23, (db.pref.size || 17) + 1));
   tool('أ−', 'صغّر الخط', () => db.pref.size = Math.max(14, (db.pref.size || 17) - 1));
 
+  if (hasEn) tool(isEn ? 'عربي' : 'EN', isEn ? 'اقرا بالعربي' : 'Read in English', () => { db.pref.lang = isEn ? 'ar' : 'en'; save(); location.reload(); });
+
   // highlights: stored per block as [start, end, colour] character offsets
-  const blocks = $$('main p, main li, main td').filter(b => !b.closest('.nohl'));
+  // English blocks go last so highlights saved on the Arabic ones keep their position
+  const all = $$('main p, main li, main td').filter(b => !b.closest('.nohl'));
+  const blocks = all.filter(b => !b.closest('.en')).concat(all.filter(b => b.closest('.en')));
   function paint(i) {
     const b = blocks[i];
     $$('mark', b).forEach(m => m.replaceWith(...m.childNodes));
@@ -85,7 +93,7 @@
       const id = page + '#' + sec.dataset.sec;
       const box = el('div', { className: 'mine nohl' });
       const note = el('textarea', { placeholder: 'ملاحظتي بكلامي أنا...', value: db.notes[id] ? db.notes[id].text : '' });
-      note.oninput = () => { if (note.value.trim()) db.notes[id] = { text: note.value, title: $('h2', sec).textContent }; else delete db.notes[id]; save(); };
+      note.oninput = () => { if (note.value.trim()) db.notes[id] = { text: note.value, title: ($('h2 .ar', sec) || $('h2', sec)).textContent }; else delete db.notes[id]; save(); };
       const ok = el('button', { type: 'button', className: 'ok' });
       const show = () => { ok.textContent = db.done[id] ? '✅ فهمت الجزء ده' : '⬜ علّم لما تفهمه'; sec.classList.toggle('understood', !!db.done[id]); };
       ok.onclick = () => { db.done[id] = !db.done[id]; save(); show(); progress(); };
@@ -105,7 +113,7 @@
   progress();
 
   // flashcards
-  const cards = window.CARDS;
+  const cards = isEn ? window.CARDS_EN : window.CARDS;
   if (cards && $('#cards')) {
     let queue = cards.slice(), flipped = false;
     const box = $('#cards');
@@ -125,7 +133,7 @@
   }
 
   // quiz: first option in the markup is the correct one, shown shuffled
-  $$('.quiz').forEach(q => {
+  $$('.quiz').filter(q => !hasEn || !!q.closest('.en') === isEn).forEach(q => {
     const why = $('.why', q), opts = $$('button', q), right = opts[0];
     opts.sort(() => Math.random() - .5).forEach(b => q.insertBefore(b, why));
     opts.forEach(b => b.onclick = () => {
@@ -138,6 +146,7 @@
   // exams: shuffled, scored on submit, best score kept
   db.best = db.best || {};
   if (window.EXAM && $('#exam')) {
+    if (isEn) window.EXAM = window.EXAM_EN;
     const host = $('#exam'), mix = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
     const showBest = () => { $('#best').textContent = db.best[page] !== undefined ? 'أحسن درجة: ' + db.best[page] + ' من ' + window.EXAM.length : window.EXAM.length + ' سؤال. جاوب من غير ما ترجع للدرس.'; };
     const start = () => {
@@ -169,6 +178,36 @@
       host.append(send);
     };
     showBest(); start();
+  }
+
+  // tap a dotted technical term to see it in Arabic
+  const terms = window.TERMS;
+  if (terms && page !== 'index') {
+    const names = Object.keys(terms).sort((a, b) => b.length - a.length);
+    const find = new RegExp('(?<![A-Za-z0-9-])(' + names.join('|') + ')(?![A-Za-z0-9-])', 'i');
+    const seen = new Set();
+    $$('main section').forEach(sec => {
+      const walker = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      let n;
+      while ((n = walker.nextNode())) if (!n.parentElement.closest('h2, pre, svg, textarea, button, summary')) nodes.push(n);
+      for (let node of nodes) {
+        let m;
+        while (node && (m = find.exec(node.data))) {
+          const key = names.find(k => k.toLowerCase() === m[1].toLowerCase());
+          const seenKey = (node.parentElement.closest('.en') ? 'en ' : 'ar ') + key;
+          const hit = node.splitText(m.index), rest = hit.splitText(m[1].length);
+          if (!seen.has(seenKey)) {
+            seen.add(seenKey);
+            const t = el('span', { className: 'term', tabIndex: 0 });
+            t.dataset.tip = terms[key];
+            hit.replaceWith(t);
+            t.append(hit);
+          }
+          node = rest;
+        }
+      }
+    });
   }
 
   // remember where the reader stopped

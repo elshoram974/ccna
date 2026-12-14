@@ -83,3 +83,15 @@ nav.pages .next{text-align:left;border-color:var(--brand)}
 .row.soon i{border-style:dashed}
 a.row:hover{background:var(--soft)}
 #notebook summary{cursor:pointer;font-weight:700}
+
+/* Arabic / English */
+.en{display:none}
+.lang-en div.en{display:block}
+.lang-en span.en{display:inline}
+.lang-en .ar{display:none}
+.lang-en section,.lang-en h1,.lang-en .box:has(.en){direction:ltr;text-align:left}
+.lang-en .en th,.lang-en .en td,.lang-en .quiz button{text-align:left}
+
+/* tap-to-translate terms */
+.term{border-bottom:2px dotted var(--brand);cursor:help;position:relative}
+.term:hover::after,.term:focus::after{content:attr(data-tip);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:max-content;max-width:min(220px,70vw);background:#14213d;color:#fff;border-radius:8px;padding:4px 10px;font-size:.85rem;font-weight:400;direction:rtl;text-align:center;line-height:1.6;white-space:normal;z-index:5}

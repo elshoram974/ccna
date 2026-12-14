@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 23: اختيار الـ Root Bridge</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="s-04">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 23: اختيار الـ Root Bridge</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="check" id="check"><h2>مين الـ root دلوقتي</h2><pre dir="ltr">SW1# show spanning-tree bridge detail
+VLAN0010
+  Bridge ID  Priority 32778  (priority 32768 sys-id-ext 10)
+             Address  5254.001a.935a</pre><p>لو محدش غيّر حاجة، أقل <bdi><code>MAC</code></bdi> يكسب في <b>كل</b> الـ VLANs. المثال: 3 سويتشات، <bdi><code>VLAN 10, 20, 30</code></bdi>، واللينكات <bdi><code>trunk</code></bdi>، و <bdi><code>SW2</code></bdi> (<bdi><code>5254.0015.bc74</code></bdi>) طلع root للكل. إحنا عايزين: <bdi><code>SW1</code></bdi> للـ 10، و <bdi><code>SW2</code></bdi> للـ 20، و <bdi><code>SW3</code></bdi> للـ 30.</p></section>
+<section data-sec="root" id="root"><h2>الطريقة 1: root primary</h2><pre dir="ltr">SW1(config)# spanning-tree vlan 10 root primary
+SW2(config)# spanning-tree vlan 10 root secondary</pre><table><tr><th>الأمر</th><th>الـ priority الناتجة</th></tr><tr><td><bdi><code>root primary</code></bdi></td><td><bdi><code>24576</code></bdi> (ولو الـ root الحالي أقل من كده، بينزل تحته بـ 4096)</td></tr><tr><td><bdi><code>root secondary</code></bdi></td><td><bdi><code>28672</code></bdi></td></tr></table><p>مفيش حاجة اسمها "secondary root" في البروتوكول. هي مجرد priority أقل من العادي، فيبقى التاني في الترتيب.</p><pre dir="ltr">SW1# show running-config | include priority
+spanning-tree vlan 10 priority 24576</pre><p class="tip"><bdi><code>root primary</code></bdi> بيحسب <b>مرة واحدة</b> وقت ما تكتبه. لو دخل سويتش بـ priority أقل بعدين، هياخد الـ root.</p></section>
+<section data-sec="prio" id="prio"><h2>الطريقة 2: priority بإيدك</h2><pre dir="ltr">SW2(config)# spanning-tree vlan 20 priority 0
+SW3(config)# spanning-tree vlan 30 priority 0</pre><ul><li>من <bdi><code>0</code></bdi> لـ <bdi><code>61440</code></bdi>.</li><li>لازم مضاعفات <b>4096</b>.</li><li><bdi><code>priority 0</code></bdi> في VLAN 20 هتظهر <bdi><code>20</code></bdi>، عشان بيتجمع عليها رقم الـ VLAN.</li><li>تقدر تكتب range: <bdi><code>spanning-tree vlan 10-30 priority 4096</code></bdi>.</li></ul></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>قيمة priority صح؟</b></p><button type="button">8192</button><button type="button">5000</button><button type="button">65535</button><p class="why" hidden>✅ مضاعفات 4096.</p></div><div class="quiz"><p><b>priority 0 على VLAN 30 تظهر؟</b></p><button type="button">30</button><button type="button">0</button><button type="button">32798</button><p class="why" hidden>✅ 0 + 30.</p></div><div class="quiz"><p><b>تخلي SW1 root لـ VLAN 10؟</b></p><button type="button">spanning-tree vlan 10 root primary</button><button type="button">spanning-tree root vlan 10</button><button type="button">vlan 10 root SW1</button><p class="why" hidden>✅ </p></div></div>
+<nav class="pages"><a href="s-03.html">السابقة</a><a href="s-05.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["root primary بيحط؟","24576 غالبًا"],["root secondary؟","28672"],["priority مضاعفات؟","4096"],["أقل وأعلى priority؟","0 و 61440"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

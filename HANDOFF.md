@@ -26,12 +26,13 @@ Give this file to a new chat and say: "Read this and continue".
 - Unit 2 Network Fundamentals (`content-a.js`, `content-b.js`, lesson 1 inside `build.js`), exams 1-4.
 - Unit 3 LAN (`content-c.js`), exam 5.
 - Unit 3 VLANs and Trunks (`content-d.js`), exam 6.
+- Unit 3 Spanning-Tree (`content-e.js`), exam 7.
 
-### Left (129 lessons, listed in `study/toc.json`)
-Next: Spanning-Tree (9 lessons). Then Wireless, IP Connectivity, IP Services, IPv6, Security, Network Management, Network Design, Automation, Cloud, Introduction.
+### Left (120 lessons, listed in `study/toc.json`)
+Next: Wireless, IP Connectivity, IP Services, IPv6, Security, Network Management, Network Design, Automation, Cloud, Introduction.
 
 ### Adding a unit
-1. Create `study/content-e.js` with the same shape as `content-d.js`: page = `{id, title, secs: [[secId, heading, html]], cards: [[front, back]], quiz: [[question, [right, wrong, wrong], why]]}`. The first option is the right one. Helpers: `P, TIP, L, OL, T, FIG, flow, IMG, CODE`. Backticks become code, `**x**` becomes bold.
+1. Create `study/content-f.js` with the same shape as `content-d.js`: page = `{id, title, secs: [[secId, heading, html]], cards: [[front, back]], quiz: [[question, [right, wrong, wrong], why]]}`. The first option is the right one. Helpers: `P, TIP, L, OL, T, FIG, flow, IMG, CODE`. Backticks become code, `**x**` becomes bold.
 2. In `build.js`: add it to `pages.push(...)` and add the unit heading to `units`.
 3. In `content-exams.js`: push an exam `{id, title, after: <last page id>, q, task, answer}`. One question per line: `text | right | wrong | wrong`.
 4. Remove that unit from `toc.json`.

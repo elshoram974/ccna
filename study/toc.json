@@ -10,20 +10,6 @@
   ]
  ],
  [
-  "الوحدة 3: Spanning-Tree",
-  [
-   "Introduction to spanning-tree",
-   "Per vlan spanning tree (pvst)",
-   "Spanning tree port states",
-   "Spanning-tree root bridge configuration",
-   "Spanning-tree cost calculation",
-   "Cisco portfast configuration",
-   "Rapid spanning-tree (rstp)",
-   "Rapid spanning-tree configuration",
-   "Spanning-tree bpduguard"
-  ]
- ],
- [
   "الوحدة 3: Wireless",
   [
    "Cisco wireless ap modes",

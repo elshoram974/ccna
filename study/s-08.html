@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 27: إعداد Rapid PVST</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="s-08">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 27: إعداد Rapid PVST</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="cfg" id="cfg"><h2>الإعداد</h2><pre dir="ltr">SW1(config)# spanning-tree mode rapid-pvst
+SW2(config)# spanning-tree mode rapid-pvst
+SW3(config)# spanning-tree mode rapid-pvst</pre><p>أمر واحد. <bdi><code>rapid-pvst</code></bdi> يعني شجرة <bdi><code>rapid</code></bdi> لكل VLAN.</p></section>
+<section data-sec="debug" id="debug"><h2>شوف الـ sync</h2><p>اقفل الـ ports على <bdi><code>SW1</code></bdi>، شغّل <bdi><code>debug spanning-tree events</code></bdi> على التلاتة، وافتح port:</p><pre dir="ltr">SW1# RSTP(1): Fa0/14 is now designated
+SW1# RSTP(1): transmitting a proposal on Fa0/14
+SW2# RSTP(1): updt roles, received superior bpdu on Fa0/14
+SW2# RSTP(1): Fa0/14 is now root port
+SW2# RSTP(1): transmitting an agreement on Fa0/14
+SW1# RSTP(1): received an agreement on Fa0/14
+SW2# RSTP(1): transmitting a proposal on Fa0/16
+SW3# RSTP(1): transmitting an agreement on Fa0/16</pre><p class="tip"><bdi><code>debug spanning-tree bpdu</code></bdi> يوريك الـ BPDUs. لو عايز تقرا محتواها استخدم <bdi><code>Wireshark</code></bdi>. وبعد ما تخلص: <bdi><code>undebug all</code></bdi>.</p></section>
+<section data-sec="ver" id="ver"><h2>التأكد</h2><pre dir="ltr">SW3# show spanning-tree
+VLAN0001
+  Spanning tree enabled protocol rstp
+  Root ID    Priority 4097
+             Address  0011.bb0b.3600
+             Cost     19
+
+Interface  Role Sts Cost  Prio.Nbr Type
+Fa0/14     Root FWD 19    128.14   P2p
+Fa0/16     Altn BLK 19    128.16   P2p</pre><p><bdi><code>protocol rstp</code></bdi> (القديم كان <bdi><code>ieee</code></bdi>). و <bdi><code>show</code></bdi> لسه بيكتب <bdi><code>BLK</code></bdi> للـ port المقفول.</p></section>
+<section data-sec="cases" id="cases"><h2>تجارب</h2><table><tr><th>التجربة</th><th>اللي هتشوفه</th></tr><tr><td><bdi><code>hub</code></bdi> بين SW2 و SW3 ولينكين</td><td>على SW2 port <bdi><code>Desg</code></bdi> والتاني <bdi><code>Back BLK</code></bdi>، والنوع <bdi><code>Shr</code></bdi> والـ cost <bdi><code>100</code></bdi></td></tr><tr><td>تقفل الـ root port بتاع SW3</td><td>الـ alternate يبقى root port فورًا</td></tr><tr><td>تقفل اللينك بين SW1 و SW2</td><td>SW2 يفتكر نفسه root لحظة، لحد ما ييجيله BPDU أحسن من SW3</td></tr><tr><td>SW2 يرجع <bdi><code>mode pvst</code></bdi></td><td>جيرانه يكتبوا <bdi><code>P2p Peer(STP)</code></bdi>، واللينك يعدي على listening و learning</td></tr></table></section>
+<section data-sec="edge" id="edge"><h2>الـ Edge port</h2><p>port عليه جهاز من غير <bdi><code>portfast</code></bdi> هيفضل يبعت <bdi><code>proposal</code></bdi> للجهاز ومحدش يرد، وبعد المؤقتات يبقى forwarding. الحل:</p><pre dir="ltr">SW2(config)# interface fa0/2
+SW2(config-if)# spanning-tree portfast
+SW2# show spanning-tree | begin Interface
+Fa0/2   Desg FWD 19   128.4   P2p Edge</pre><p class="tip">لو <bdi><code>edge port</code></bdi> استقبل <bdi><code>BPDU</code></bdi>، بيفقد صفة الـ edge ويتعامل عادي.</p></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>show spanning-tree في rapid-pvst يكتب protocol؟</b></p><button type="button">rstp</button><button type="button">ieee</button><button type="button">pvst</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>علامة إن فيه hub؟</b></p><button type="button">النوع Shr</button><button type="button">النوع P2p Edge</button><button type="button">Peer(STP)</button><p class="why" hidden>✅ half duplex.</p></div></div>
+<nav class="pages"><a href="s-07b.html">السابقة</a><a href="s-09.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["أمر تشغيل RSTP؟","spanning-tree mode rapid-pvst"],["Peer(STP)؟","الجار شغال بالقديم"],["Back BLK؟","backup port مقفول"],["من غير portfast في RSTP؟","الـ port يتأخر لحد ما المؤقت يخلص"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 22: حالات الـ Port</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="s-03">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 22: حالات الـ Port</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="states" id="states"><h2>الحالات</h2><p>ليه لمبة السويتش بتبقى برتقالي شوية بعد ما توصل الكابل؟ <bdi><code>spanning-tree</code></bdi> بيتأكد إن مفيش loop قبل ما يعدي بيانات.</p><figure><svg viewBox="0 0 360 230" width="360" role="img"><rect x="30" y="0" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="27" text-anchor="middle" direction="ltr">Blocking (up to 20s)</text><path d="M180 46v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="62" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="89" text-anchor="middle" direction="ltr">Listening (15s)</text><path d="M180 108v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="124" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="151" text-anchor="middle" direction="ltr">Learning (15s)</text><path d="M180 170v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="186" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="213" text-anchor="middle" direction="ltr">Forwarding</text></svg><figcaption>طريق الـ port لحد ما يشتغل</figcaption></figure><table><tr><th>الحالة</th><th>يعدي بيانات؟</th><th>يتعلم MAC؟</th><th>المدة</th></tr><tr><td><bdi><code>Blocking</code></bdi></td><td>لأ</td><td>لأ</td><td>20 ثانية (<bdi><code>Max Age</code></bdi>)</td></tr><tr><td><bdi><code>Listening</code></bdi></td><td>لأ</td><td>لأ</td><td>15 ثانية</td></tr><tr><td><bdi><code>Learning</code></bdi></td><td>لأ</td><td><b>أيوه</b></td><td>15 ثانية</td></tr><tr><td><bdi><code>Forwarding</code></bdi></td><td><b>أيوه</b></td><td>أيوه</td><td>مستمرة</td></tr></table><ul><li><b>root</b> أو <b>designated</b> بس هو اللي يطلع لـ <bdi><code>listening</code></bdi>.</li><li>الـ <bdi><code>non-designated</code></bdi> يفضل <bdi><code>blocking</code></bdi>.</li><li>في كل الحالات السويتش لسه بيستقبل <bdi><code>BPDU</code></bdi>.</li></ul></section>
+<section data-sec="time" id="time"><h2>الحساب</h2><table><tr><th>الموقف</th><th>الوقت</th></tr><tr><td>port لسه متوصل</td><td>15 + 15 = <b>30 ثانية</b></td></tr><tr><td>port كان مقفول والـ topology اتغيرت</td><td>20 + 15 + 15 = <b>50 ثانية</b></td></tr></table><p class="tip">30 ثانية كتير: الجهاز ممكن يبوت ويطلب <bdi><code>DHCP</code></bdi> قبل ما الـ port يشتغل. الحل <bdi><code>PortFast</code></bdi> (الدرس 25).</p></section>
+<section data-sec="see" id="see"><h2>شوفها بنفسك</h2><pre dir="ltr">SW1# debug spanning-tree events
+00:14:57: STP: VLAN0001 Fa0/1 -&gt; listening
+00:15:12: STP: VLAN0001 Fa0/1 -&gt; learning
+00:15:27: STP: VLAN0001 Fa0/1 -&gt; forwarding
+SW1# undebug all</pre><p>وبـ <bdi><code>show spanning-tree vlan 1</code></bdi> هتشوف <bdi><code>LIS</code></bdi> وبعدين <bdi><code>LRN</code></bdi> وبعدين <bdi><code>FWD</code></bdi>.</p></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>في learning السويتش؟</b></p><button type="button">يتعلم MAC بس</button><button type="button">يعدي بيانات</button><button type="button">مبيستقبلش BPDU</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>مدة forward delay؟</b></p><button type="button">15 ثانية</button><button type="button">2 ثانية</button><button type="button">20 ثانية</button><p class="why" hidden>✅ </p></div></div>
+<nav class="pages"><a href="s-02.html">السابقة</a><a href="s-04.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["ترتيب الحالات؟","blocking, listening, learning, forwarding"],["مين يتعلم MAC من غير ما يعدي بيانات؟","learning"],["من listening لـ forwarding؟","30 ثانية"],["من blocking لـ forwarding؟","50 ثانية"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

@@ -146,3 +146,29 @@ trunk شغال و VLAN مش معدية | allowed VLANs | duplex | DNS`),
   task: 'سويتشين. اعمل VLAN 10 و 20، وقسّم ports، واعمل LACP بلينكين بينهم trunk مسموح فيه 10 و 20 بس، و native 99. جرّبها في Packet Tracer.',
   answer: 'vlan 10 > vlan 20 > vlan 99 > interface fa0/1 > switchport mode access > switchport access vlan 10 > interface range gi0/1 - 2 > channel-group 1 mode active > interface port-channel 1 > switchport trunk encapsulation dot1q (لو الموديل محتاجها) > switchport mode trunk > switchport trunk native vlan 99 > switchport trunk allowed vlan 10,20',
 });
+
+module.exports.push({
+  id: 'exam-7', title: 'امتحان 7: Spanning-Tree', after: 's-09', q: q(`
+spanning-tree بيمنع | loops في طبقة 2 | loops في الـ routing | تكرار IP
+فريم Ethernet مفيهوش | TTL | Source MAC | FCS
+Bridge ID | Priority + MAC | IP + MAC | Port + VLAN
+الـ root هو | أقل Bridge ID | أعلى Bridge ID | أكبر سويتش
+Priority الافتراضية | 32768 | 4096 | 128
+priority VLAN 20 الافتراضية الظاهرة | 32788 | 32768 | 20
+مضاعفات الـ priority | 4096 | 1024 | 1000
+root primary بيحط غالبًا | 24576 | 28672 | 0
+Cost بتاع 100 Mbit | 19 | 4 | 100
+Cost بتاع 1 Gbit | 4 | 19 | 1
+تكلفة طريق 1G ثم 10M | 104 | 23 | 14
+port بيتعلم MAC ومبيعديش بيانات | learning | listening | blocking
+من blocking لـ forwarding أقصى وقت | 50 ثانية | 30 ثانية | 15 ثانية
+Hello time | 2 ثانية | 15 ثانية | 20 ثانية
+PVST معناها | شجرة لكل VLAN | شجرة واحدة للكل | شجرة لكل port
+PortFast على | ports الأجهزة | اللينكات بين السويتشات | ports الـ root
+RSTP بيجمع blocking و listening في | discarding | learning | disabled
+احتياطي الـ root port في RSTP | alternate | backup | designated
+أمر RSTP | spanning-tree mode rapid-pvst | spanning-tree rstp enable | vtp mode rapid
+BPDU Guard لما يستقبل BPDU | err-disabled | forwarding | listening`),
+  task: '3 سويتشات في مثلث بلينكات Gigabit. الـ MAC: SW1 = 00aa، SW2 = 00bb، SW3 = 00cc. اكتب root و port roles من غير تعديل، وبعدين الأوامر اللي تخلي SW3 هو root لـ VLAN 1 و SW2 البديل، وتشغّل RSTP و PortFast مع BPDU Guard.',
+  answer: 'من غير تعديل: SW1 root (ports بتاعته designated)، SW2 و SW3 الـ root port ناحية SW1، لينك SW2–SW3: SW2 designated و SW3 alternate. الأوامر: SW3: spanning-tree vlan 1 root primary > SW2: spanning-tree vlan 1 root secondary > على التلاتة: spanning-tree mode rapid-pvst > spanning-tree portfast default > spanning-tree portfast bpduguard default',
+});

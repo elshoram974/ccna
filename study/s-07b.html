@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 26 — حصة 2: السرعة جاية منين</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="s-07b">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 26 — حصة 2: السرعة جاية منين</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="links" id="links"><h2>نوع اللينك</h2><table><tr><th>النوع</th><th>إمتى</th><th>سريع؟</th></tr><tr><td><bdi><code>Edge</code></bdi></td><td>port عليه <bdi><code>portfast</code></bdi> (جهاز)</td><td>forwarding فورًا</td></tr><tr><td><bdi><code>Point-to-point</code></bdi> (<bdi><code>P2p</code></bdi>)</td><td>full duplex بين سويتشين</td><td>بالـ sync</td></tr><tr><td><bdi><code>Shared</code></bdi> (<bdi><code>Shr</code></bdi>)</td><td>half duplex (hub)</td><td>لأ، زي القديم</td></tr></table></section>
+<section data-sec="sync" id="sync"><h2>آلية الـ Sync</h2><p>بدل ما نستنى مؤقتات، السويتشين <b>بيتفاهموا</b>:</p><figure><svg viewBox="0 0 360 292" width="360" role="img"><rect x="30" y="0" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="27" text-anchor="middle" direction="ltr">SW1 sends a Proposal</text><path d="M180 46v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="62" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="89" text-anchor="middle" direction="ltr">SW2 blocks its non-edge ports</text><path d="M180 108v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="124" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="151" text-anchor="middle" direction="ltr">SW2 sends an Agreement</text><path d="M180 170v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="186" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="213" text-anchor="middle" direction="ltr">SW1 and SW2 link: Forwarding</text><path d="M180 232v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="248" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="275" text-anchor="middle" direction="ltr">SW2 repeats it with SW3 and SW4</text></svg><figcaption>المصافحة بتتنقل من الـ root لتحت</figcaption></figure><p>السويتش بيقفل اللي تحته <b>مؤقتًا</b> عشان يضمن إن مفيش loop، وبعدين يفتح اللينك اللي فوق فورًا.</p></section>
+<section data-sec="fail" id="fail"><h2>لو لينك وقع</h2><p>لو الـ <bdi><code>root port</code></bdi> وقع وعندك <bdi><code>alternate</code></bdi>، بيبقى root port <b>على طول</b>. في القديم كنت محتاج تشغّل <bdi><code>UplinkFast</code></bdi> بإيدك، هنا جاهز.</p></section>
+<section data-sec="tc" id="tc"><h2>تغيير الـ Topology</h2><ul><li>يعتبر تغيير <b>بس</b> لما port مش edge يدخل <bdi><code>forwarding</code></bdi>. وقوع لينك لوحده مش تغيير.</li><li>السويتش يشغّل مؤقت <bdi><code>TC While</code></bdi> (ضعف الـ hello)، ويمسح الـ MAC المتعلمة على الـ ports دي.</li><li>يبعت BPDU فيها <bdi><code>TC bit</code></bdi>، والجيران يمسحوا ويمرروها.</li><li>الخبر ينتشر في الشبكة على طول، مش لازم يطلع للـ root الأول زي القديم.</li></ul></section>
+<section data-sec="compat" id="compat"><h2>مع القديم</h2><p><bdi><code>RSTP</code></bdi> و <bdi><code>STP</code></bdi> القديم بيشتغلوا مع بعض، بس على اللينك ده بيرجعوا للبطء (listening و learning).</p></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>RSTP بيسرّع بإيه؟</b></p><button type="button">تفاهم proposal و agreement</button><button type="button">مؤقتات أقصر</button><button type="button">يلغي الـ root</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>لينك half duplex يعتبر؟</b></p><button type="button">Shared</button><button type="button">Point-to-point</button><button type="button">Edge</button><p class="why" hidden>✅ </p></div></div>
+<nav class="pages"><a href="s-07a.html">السابقة</a><a href="s-08.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["رسالتين الـ sync؟","Proposal و Agreement"],["P2p معناه؟","full duplex"],["Shr معناه؟","half duplex"],["Edge port؟","port عليه portfast"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

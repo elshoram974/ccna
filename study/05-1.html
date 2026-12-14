@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 5 — حصة 1: TCP ولا UDP</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="05-1">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 5 — حصة 1: TCP ولا UDP</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="two" id="two"><h2>ليه اتنين؟</h2><p>الاتنين في <b>الطبقة 4</b>. <bdi><code>TCP</code></bdi> = <b>Reliable</b> (مضمون). <bdi><code>UDP</code></bdi> = <b>Best-effort</b> (يبعت من غير ضمان).</p><p><b>حكاية 1:</b> بتنزّل فيلم 20 جيجا، ونص الطريق ضاعت كام حزمة. الملف هيبوظ. محتاج <bdi><code>TCP</code></bdi> يبعت الضايع تاني (<bdi><code>Retransmission</code></bdi>).</p><p><b>حكاية 2:</b> مكالمة <bdi><code>VoIP</code></bdi>. لو حزمة ضاعت وأتبعتت تاني، هتسمع كلمة من ثانيتين فاتوا. أحسن تضيع. محتاج <bdi><code>UDP</code></bdi>.</p></section>
+<section data-sec="cmp" id="cmp"><h2>المقارنة</h2><table><tr><th></th><th>TCP</th><th>UDP</th></tr><tr><td>الاتصال</td><td><bdi><code>Connection-oriented</code></bdi></td><td><bdi><code>Connectionless</code></bdi></td></tr><tr><td>الترتيب</td><td>أيوه (<bdi><code>Sequence number</code></bdi>)</td><td>لأ</td></tr><tr><td>تأكيد الوصول</td><td>أيوه (<bdi><code>ACK</code></bdi>)</td><td>لأ</td></tr><tr><td>الاستخدام</td><td>تحميل، مشاركة ملفات، طباعة، ويب</td><td><bdi><code>VoIP</code></bdi>، فيديو مباشر</td></tr></table><p><bdi><code>VoIP</code></bdi> محتاج ترتيب برضه: بيستخدم بروتوكول اسمه <bdi><code>RTP</code></bdi> فوق <bdi><code>UDP</code></bdi>.</p><p class="tip">كتير من الفيديو على الويب فعلًا بيمشي على TCP. في الامتحان: اللحظي = UDP.</p></section>
+<section data-sec="udp" id="udp"><h2>UDP Header: 8 byte بس</h2><table><tr><th>الحقل</th><th>الحجم</th></tr><tr><td><bdi><code>Source port</code></bdi></td><td>16 bit</td></tr><tr><td><bdi><code>Destination port</code></bdi></td><td>16 bit</td></tr><tr><td><bdi><code>Length</code></bdi></td><td>16 bit</td></tr><tr><td><bdi><code>Checksum</code></bdi></td><td>16 bit</td></tr></table><figure><img src="../images/web/udp_header.png" alt="UDP Header" loading="lazy"><figcaption>UDP Header</figcaption></figure><figure><img src="../images/lesson05/img_12.jpg" alt="UDP in Wireshark"><figcaption>UDP في Wireshark</figcaption></figure><ul><li>مبيعملش اتصال.</li><li>كشف أخطاء محدود بالـ checksum.</li><li>مفيش استرجاع للبيانات الضايعة.</li></ul></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>تنزيل ملف مهم؟</b></p><button type="button">TCP</button><button type="button">UDP</button><button type="button">ARP</button><p class="why" hidden>✅ لازم كله يوصل.</p></div><div class="quiz"><p><b>ليه مكالمة الصوت على UDP؟</b></p><button type="button">إعادة الإرسال هتيجي متأخرة ومزعجة</button><button type="button">UDP أأمن</button><button type="button">TCP مبيشيلش صوت</button><p class="why" hidden>✅ Real time.</p></div></div>
+<nav class="pages"><a href="04-2.html">السابقة</a><a href="05-2.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["TCP نوعه؟","Reliable و connection-oriented"],["UDP نوعه؟","Best-effort و connectionless"],["طول UDP header؟","8 byte"],["VoIP يستخدم؟","UDP ومعاه RTP"],["حقول UDP؟","Source port, Destination port, Length, Checksum"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

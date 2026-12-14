@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 5 — حصة 2: 3-Way Handshake و Flow Control</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="05-2">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 5 — حصة 2: 3-Way Handshake و Flow Control</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="hs" id="hs"><h2>المصافحة</h2><p>قبل أي بيانات، <bdi><code>TCP</code></bdi> بيعمل اتصال بـ 3 رسايل:</p><table><tr><th>#</th><th>من</th><th>Flags</th><th>SEQ</th><th>ACK</th><th>معناها</th></tr><tr><td>1</td><td>H1</td><td><bdi><code>SYN</code></bdi></td><td>1</td><td>-</td><td>عايز أتكلم معاك</td></tr><tr><td>2</td><td>H2</td><td><bdi><code>SYN, ACK</code></bdi></td><td>100</td><td>2</td><td>موافق، وأنا كمان</td></tr><tr><td>3</td><td>H1</td><td><bdi><code>ACK</code></bdi></td><td>2</td><td>101</td><td>تمام</td></tr></table><figure><img src="../images/web/tcp_three_way_handshake.svg" alt="3-Way Handshake" loading="lazy"><figcaption>3-Way Handshake</figcaption></figure><p><b>ACK = رقم البايت الجاي اللي مستنيه.</b> <bdi><code>SYN</code></bdi> بيتحسب بايت واحد، فالرد <bdi><code>+1</code></bdi>. الأرقام الحقيقية عشوائية وكبيرة.</p></section>
+<section data-sec="ws" id="ws"><h2>في Wireshark</h2><p>مثال: <bdi><code>192.168.1.2</code></bdi> بيتصل بـ <bdi><code>174.143.213.184</code></bdi>: <bdi><code>SYN</code></bdi> ثم <bdi><code>SYN, ACK</code></bdi> ثم <bdi><code>ACK</code></bdi>. في قسم <bdi><code>Flags</code></bdi> تلاقي الـ bit المتفعل.</p><p><b>تمرين:</b> التقط وافتح موقع، واكتب الفلتر <bdi><code>tcp.flags.syn==1</code></bdi>، وتابع الأرقام.</p></section>
+<section data-sec="flow" id="flow"><h2>Flow control و Window</h2><p>كمبيوتر سريع بيبعت لموبايل ضعيف: الموبايل هيغرق. الحل: كل <bdi><code>segment</code></bdi> من المستقبل فيه <b>Window size</b> = «أقدر أستقبل كام byte». المرسل ميتعدهاش.</p><p>مثال: H1 بعت 10 byte بـ <bdi><code>SEQ=1</code></bdi>. H2 يرد <bdi><code>ACK=11</code></bdi>: «استلمت العشرة، ابعت من 11».</p><p><b>Window أكبر = سرعة أعلى</b> (<bdi><code>Throughput</code></bdi>)، لأنك بتستنى ACK مرات أقل.</p></section>
+<section data-sec="tcp" id="tcp"><h2>اللي TCP بيقدمه</h2><ul><li>اتصال قبل الإرسال.</li><li><bdi><code>ACK</code></bdi> لكل اللي يوصل.</li><li><bdi><code>Retransmission</code></bdi> للضايع.</li><li>ترتيب بالـ <bdi><code>Sequence number</code></bdi>.</li><li><bdi><code>Flow control</code></bdi> بالـ <bdi><code>Window</code></bdi>.</li></ul><p class="tip"><bdi><code>tcpdump</code></bdi> أداة لينكس بتلتقط من غير واجهة. تحفظ ملف وتفتحه في Wireshark.</p></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>أول رسالة في الاتصال؟</b></p><button type="button">SYN</button><button type="button">ACK</button><button type="button">FIN</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>بعت 20 byte من SEQ=1، الـ ACK؟</b></p><button type="button">21</button><button type="button">20</button><button type="button">2</button><p class="why" hidden>✅ 1 + 20.</p></div><div class="quiz"><p><b>Flow control بيتم بـ؟</b></p><button type="button">Window size</button><button type="button">TTL</button><button type="button">Port</button><p class="why" hidden>✅ </p></div></div>
+<nav class="pages"><a href="05-1.html">السابقة</a><a href="06-1.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["خطوات الـ handshake؟","SYN, SYN-ACK, ACK"],["ACK رقمه بيعني؟","البايت الجاي المستني"],["Window size؟","عدد الـ bytes المسموح قبل ACK"],["SEQ=500 و SYN، الرد ACK = ؟","501"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

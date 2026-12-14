@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 11 — حصة 2: حماية Enable وأنواع التشفير</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="11-2">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 11 — حصة 2: حماية Enable وأنواع التشفير</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="en" id="en"><h2>enable password</h2><p>من غير حماية، <bdi><code>enable</code></bdi> يديك كل الصلاحيات.</p><pre dir="ltr">Switch(config)# enable password cisco</pre><p>بقى يسأل، بس المشكلة إنها متخزنة <b>مكشوفة</b>.</p></section>
+<section data-sec="t7" id="t7"><h2>Type 0 و Type 7</h2><pre dir="ltr">Switch# show running-config | include password
+no service password-encryption
+enable password cisco
+username admin password 0 cisco</pre><p><bdi><code>0</code></bdi> = نص صريح. الأمر ده يموّهها:</p><pre dir="ltr">Switch(config)# service password-encryption
+! result:
+enable password 7 13061E010803
+username admin password 7 110A1016141D</pre><p class="tip"><b>Type 7 مش تشفير حقيقي</b> (<bdi><code>Vigenère XOR</code></bdi> بمفتاح ثابت معروف). بيتفك فورًا. بيحمي من حد بيبص من ورا كتفك بس.</p></section>
+<section data-sec="sec" id="sec"><h2>enable secret (Hash)</h2><p><bdi><code>secret</code></bdi> بتتخزن <bdi><code>Hash</code></bdi>: اتجاه واحد، مبتترجعش.</p><pre dir="ltr">Switch(config)# enable secret cisco
+enable secret 5 $1$CANW$U9Y8O6KeFhrFR4l1Qo07h/</pre><p>لو الاتنين موجودين، <b><bdi><code>enable secret</code></bdi> بيكسب</b> و <bdi><code>enable password</code></bdi> بيتجاهل.</p></section>
+<section data-sec="t89" id="t89"><h2>Type 8 و 9</h2><pre dir="ltr">Switch(config)# enable secret ?
+  0  UNENCRYPTED password will follow
+  5  MD5 HASHED secret will follow
+  8  PBKDF2 HASHED secret will follow
+  9  SCRYPT HASHED secret will follow
+
+Switch(config)# enable algorithm-type sha256 secret cisco
+Switch(config)# username rene algorithm-type sha256 secret cisco</pre><table><tr><th>Type</th><th>الخوارزمية</th><th>الأمر</th><th>القوة</th></tr><tr><td>0</td><td>نص صريح</td><td><bdi><code>password</code></bdi></td><td>صفر</td></tr><tr><td>7</td><td>Vigenère</td><td><bdi><code>service password-encryption</code></bdi></td><td>ضعيف جدًا</td></tr><tr><td>5</td><td>MD5 + salt</td><td><bdi><code>enable secret</code></bdi></td><td>قديم، بيتخمّن بسرعة</td></tr><tr><td>8</td><td>PBKDF2 SHA-256</td><td><bdi><code>algorithm-type sha256 secret</code></bdi></td><td>قوي (موصى به)</td></tr><tr><td>9</td><td>Scrypt</td><td><bdi><code>algorithm-type scrypt secret</code></bdi></td><td>الأقوى، بياكل ذاكرة المهاجم</td></tr></table></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>أضعف تشفير من دول؟</b></p><button type="button">Type 7</button><button type="button">Type 5</button><button type="button">Type 9</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>service password-encryption بيطلع Type؟</b></p><button type="button">7</button><button type="button">5</button><button type="button">8</button><p class="why" hidden>✅ </p></div></div>
+<nav class="pages"><a href="11-1.html">السابقة</a><a href="11-3.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["Type 7؟","تمويه بيتفك"],["Type 5؟","MD5"],["Type 8 و 9؟","PBKDF2 و Scrypt"],["secret و password مع بعض؟","secret يكسب"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

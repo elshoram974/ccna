@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 11 — حصة 3: SSH و AAA وتحصين الجهاز</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="11-3">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 11 — حصة 3: SSH و AAA وتحصين الجهاز</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="vty" id="vty"><h2>VTY و SSH</h2><p>الإدارة عن بعد على خطوط <bdi><code>VTY</code></bdi> (غالبًا 16: من 0 لـ 15). من غير باسورد أو مصادقة، الجهاز <b>بيرفض</b> الاتصال.</p><pre dir="ltr">Switch(config)# hostname SW1
+SW1(config)# ip domain-name mynetwork.com
+SW1(config)# username admin secret StrongPass123
+SW1(config)# crypto key generate rsa modulus 2048
+SW1(config)# ip ssh version 2
+SW1(config)# line vty 0 15
+SW1(config-line)# transport input ssh
+SW1(config-line)# login local</pre><table><tr><th></th><th>Telnet</th><th>SSH</th></tr><tr><td>Port</td><td>23</td><td>22</td></tr><tr><td>التشفير</td><td>مفيش</td><td>أيوه (زي AES)</td></tr><tr><td>في Wireshark</td><td><bdi><code>Follow TCP Stream</code></bdi> يبين الباسورد</td><td>مش مقروء</td></tr></table><p class="tip"><bdi><code>transport input ssh</code></bdi> بيقفل Telnet.</p></section>
+<section data-sec="aaa" id="aaa"><h2>AAA</h2><p>500 جهاز: لو موظف مشي هتعدّل 500 مرة؟ الحل سيرفر مركزي. <b>AAA</b> = <bdi><code>Authentication</code></bdi> (إنت مين) و <bdi><code>Authorization</code></bdi> (مسموحلك إيه) و <bdi><code>Accounting</code></bdi> (عملت إيه).</p><figure><svg viewBox="0 0 360 230" width="360" role="img"><rect x="30" y="0" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="27" text-anchor="middle" direction="ltr">Admin logs in (SSH)</text><path d="M180 46v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="62" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="89" text-anchor="middle" direction="ltr">Switch = AAA client</text><path d="M180 108v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="124" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="151" text-anchor="middle" direction="ltr">TACACS+ / RADIUS server</text><path d="M180 170v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="186" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="213" text-anchor="middle" direction="ltr">allow or deny</text></svg><figcaption>ISE أو FreeRADIUS</figcaption></figure><figure><img src="../images/web/radius_authentication.png" alt="RADIUS" loading="lazy"><figcaption>RADIUS</figcaption></figure><table><tr><th></th><th>TACACS+</th><th>RADIUS</th></tr><tr><td>الأصل</td><td>Cisco</td><td>معيار مفتوح IETF</td></tr><tr><td>النقل</td><td><bdi><code>TCP 49</code></bdi></td><td><bdi><code>UDP 1812/1813</code></bdi> (أو 1645/1646)</td></tr><tr><td>AAA</td><td>كل واحد منفصل</td><td>Authentication و Authorization مع بعض</td></tr><tr><td>التشفير</td><td>المحتوى كله</td><td>الباسورد بس</td></tr><tr><td>الاستخدام</td><td>إدارة أجهزة الشبكة</td><td>دخول المستخدمين و Wi-Fi</td></tr></table><pre dir="ltr">Switch(config)# aaa new-model
+Switch(config)# tacacs server ISE_SERVER
+Switch(config-server-tacacs)# address ipv4 10.1.1.50
+Switch(config-server-tacacs)# key MySecretKey123</pre></section>
+<section data-sec="harden" id="harden"><h2>قائمة التحصين</h2><ol><li><bdi><code>enable algorithm-type sha256 secret <pass></code></bdi></li><li><bdi><code>username <user> algorithm-type sha256 secret <pass></code></bdi></li><li><bdi><code>line con 0</code></bdi> ثم <bdi><code>login local</code></bdi></li><li><bdi><code>line vty 0 15</code></bdi> ثم <bdi><code>transport input ssh</code></bdi> و <bdi><code>login local</code></bdi></li><li><bdi><code>service password-encryption</code></bdi></li></ol><p>وأهم حاجة باسورد طويلة: حروف كبيرة وصغيرة وأرقام ورموز.</p></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>تسمح بـ SSH بس؟</b></p><button type="button">transport input ssh</button><button type="button">login local</button><button type="button">ip ssh version 2</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>بيشفر المحتوى كله؟</b></p><button type="button">TACACS+</button><button type="button">RADIUS</button><button type="button">Telnet</button><p class="why" hidden>✅ </p></div></div>
+<nav class="pages"><a href="11-2.html">السابقة</a><a href="index.html">الفهرس</a></nav>
+</main>
+<script>window.CARDS=[["Telnet و SSH ports؟","23 و 22"],["AAA؟","Authentication, Authorization, Accounting"],["TACACS+ نقل وتشفير؟","TCP 49 والمحتوى كله"],["RADIUS نقل وتشفير؟","UDP 1812/1813 والباسورد بس"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

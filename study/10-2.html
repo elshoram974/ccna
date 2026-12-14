@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 10 — حصة 2: الذاكرة والحفظ</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="10-2">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 10 — حصة 2: الذاكرة والحفظ</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="mem" id="mem"><h2>أنواع الذاكرة</h2><table><tr><th>الذاكرة</th><th>بتتمسح مع الكهربا؟</th><th>فيها</th><th>تشوفها</th></tr><tr><td><bdi><code>RAM</code></bdi></td><td>أيوه</td><td><bdi><code>running-config</code></bdi>، routing table، ARP</td><td><bdi><code>show running-config</code></bdi></td></tr><tr><td><bdi><code>NVRAM</code></bdi></td><td>لأ</td><td><bdi><code>startup-config</code></bdi>، register</td><td><bdi><code>show startup-config</code></bdi></td></tr><tr><td><bdi><code>Flash</code></bdi></td><td>لأ</td><td>صورة <bdi><code>IOS</code></bdi> (.bin) ونسخ</td><td><bdi><code>show flash:</code></bdi></td></tr><tr><td><bdi><code>ROM</code></bdi></td><td>لأ (قراءة بس)</td><td>bootstrap، <bdi><code>POST</code></bdi>، <bdi><code>ROMMON</code></bdi></td><td><bdi><code>show version</code></bdi></td></tr></table><figure><img src="../images/lesson10/img_9.jpg" alt="RAM و NVRAM" loading="lazy"><figcaption>RAM و NVRAM</figcaption></figure></section>
+<section data-sec="save" id="save"><h2>الحفظ</h2><p>أي أمر بيشتغل فورًا في <bdi><code>running-config</code></bdi>. لو مش محفوظ يضيع مع reload.</p><pre dir="ltr">Switch# copy running-config startup-config
+Destination filename [startup-config]?
+Building configuration...
+[OK]
+Switch# write memory        ! or: wr</pre></section>
+<section data-sec="erase" id="erase"><h2>ضبط المصنع</h2><pre dir="ltr">Switch# write erase         ! or: erase startup-config
+Switch# reload
+Switch# delete flash:vlan.dat</pre><p class="tip">مسح <bdi><code>startup-config</code></bdi> <b>مبيمسحش VLANs</b>. هي في <bdi><code>vlan.dat</code></bdi> على الـ Flash.</p></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>الكهربا قطعت من غير حفظ؟</b></p><button type="button">التعديلات تضيع</button><button type="button">تفضل</button><button type="button">IOS يتمسح</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>POST في؟</b></p><button type="button">ROM</button><button type="button">RAM</button><button type="button">NVRAM</button><p class="why" hidden>✅ </p></div></div>
+<nav class="pages"><a href="10-1.html">السابقة</a><a href="10-3.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["running-config فين؟","RAM"],["startup-config فين؟","NVRAM"],["IOS فين؟","Flash"],["VLANs فين؟","vlan.dat في Flash"],["أمر الحفظ؟","copy run start أو wr"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

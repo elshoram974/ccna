@@ -135,6 +135,42 @@
     });
   });
 
+  // exams: shuffled, scored on submit, best score kept
+  db.best = db.best || {};
+  if (window.EXAM && $('#exam')) {
+    const host = $('#exam'), mix = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
+    const showBest = () => { $('#best').textContent = db.best[page] !== undefined ? 'أحسن درجة: ' + db.best[page] + ' من ' + window.EXAM.length : window.EXAM.length + ' سؤال. جاوب من غير ما ترجع للدرس.'; };
+    const start = () => {
+      host.textContent = '';
+      const items = mix(window.EXAM).map(([text, o], n) => {
+        const box = el('div', { className: 'quiz' });
+        box.append(el('p', {}, (n + 1) + '. ' + text));
+        let chosen = null;
+        for (const v of mix(o)) {
+          const b = el('button', { type: 'button' }, v);
+          b.onclick = () => { $$('button', box).forEach(x => x.classList.remove('picked')); b.classList.add('picked'); chosen = v; };
+          box.append(b);
+        }
+        host.append(box);
+        return { box, right: o[0], get: () => chosen };
+      });
+      const send = el('button', { type: 'button' }, 'سلّم');
+      send.onclick = () => {
+        let score = 0;
+        for (const it of items) {
+          if (it.get() === it.right) score++;
+          $$('button', it.box).forEach(b => { b.disabled = true; if (b.textContent === it.right) b.classList.add('right'); else if (b.textContent === it.get()) b.classList.add('wrong'); });
+        }
+        db.best[page] = Math.max(score, db.best[page] || 0); save(); showBest();
+        const again = el('button', { type: 'button' }, 'امتحن تاني');
+        again.onclick = () => { start(); scrollTo(0, 0); };
+        send.replaceWith(el('h2', {}, 'درجتك: ' + score + ' من ' + items.length), again);
+      };
+      host.append(send);
+    };
+    showBest(); start();
+  }
+
   // notebook and backup on the index page
   const nb = $('#notebook');
   if (nb) {
@@ -145,6 +181,7 @@
       for (const [p, byBlock] of Object.entries(db.hl)) for (const hs of Object.values(byBlock)) for (const h of hs) add(p, h[3], h[2]);
       for (const [id, n] of Object.entries(db.notes)) add(id, '📝 ' + n.title + ': ' + n.text, '');
       if (!list.children.length) list.append(el('p', {}, 'لسه فاضية. ظلّل كلام أو اكتب ملاحظة جوه أي حصة.'));
+      $$('[data-best]').forEach(s => { const v = (db.best || {})[s.dataset.best]; s.textContent = v === undefined ? '' : 'أحسن: ' + v; });
       $$('[data-count]').forEach(s => {
         const n = Object.keys(db.done).filter(k => db.done[k] && k.startsWith(s.dataset.count + '#')).length;
         s.textContent = n + ' / ' + s.dataset.total;
@@ -156,7 +193,7 @@
     file.onchange = async () => {
       try {
         const x = JSON.parse(await file.files[0].text());
-        for (const k of ['notes', 'done']) Object.assign(db[k], x[k]);
+        for (const k of ['notes', 'done', 'best']) { db[k] = db[k] || {}; Object.assign(db[k], x[k]); }
         for (const [p, v] of Object.entries(x.hl || {})) db.hl[p] = Object.assign(db.hl[p] || {}, v);
         save(); draw();
       } catch (e) { alert('الملف مش مظبوط'); }

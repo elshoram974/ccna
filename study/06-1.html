@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 6 — TCP Header</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="06-1">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 6 — TCP Header</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="map" id="map"><h2>شكله</h2><p>أقل طول <b>20 byte</b> (<bdi><code>Data Offset = 5</code></bdi>)، وأقصى <b>60 byte</b> مع <bdi><code>Options</code></bdi>.</p><figure><img src="../images/web/tcp_header.png" alt="TCP Header" loading="lazy"><figcaption>TCP Header</figcaption></figure></section>
+<section data-sec="f" id="f"><h2>الحقول</h2><table><tr><th>الحقل</th><th>الحجم</th><th>دوره</th></tr><tr><td><bdi><code>Source port</code></bdi></td><td>16</td><td>port المرسل</td></tr><tr><td><bdi><code>Destination port</code></bdi></td><td>16</td><td>port البرنامج المطلوب</td></tr><tr><td><bdi><code>Sequence number</code></bdi></td><td>32</td><td>ترتيب البيانات. البداية رقم عشوائي، و Wireshark بيعرضه <bdi><code>0</code></bdi> (relative)</td></tr><tr><td><bdi><code>Acknowledgment number</code></bdi></td><td>32</td><td>رقم البايت الجاي المطلوب</td></tr><tr><td><bdi><code>Data Offset</code></bdi> (DO)</td><td>4</td><td>طول الـ header</td></tr><tr><td><bdi><code>Reserved</code></bdi></td><td>3</td><td>دايمًا 0</td></tr><tr><td><bdi><code>Flags</code></bdi></td><td>9</td><td>نوع الرسالة</td></tr><tr><td><bdi><code>Window</code></bdi></td><td>16</td><td>Flow control</td></tr><tr><td><bdi><code>Checksum</code></bdi></td><td>16</td><td>فحص أخطاء</td></tr><tr><td><bdi><code>Urgent pointer</code></bdi></td><td>16</td><td>آخر البيانات العاجلة لو <bdi><code>URG</code></bdi></td></tr><tr><td><bdi><code>Options</code></bdi></td><td>0 – 320</td><td>اختياري، زي <bdi><code>MSS</code></bdi></td></tr></table></section>
+<section data-sec="flags" id="flags"><h2>الـ Flags الستة المهمة</h2><table><tr><th>Flag</th><th>معناه</th></tr><tr><td><bdi><code>SYN</code></bdi></td><td>يلا نبدأ، وده رقم البداية</td></tr><tr><td><bdi><code>ACK</code></bdi></td><td>استلمت</td></tr><tr><td><bdi><code>PSH</code></bdi></td><td>سلّم للتطبيق فورًا</td></tr><tr><td><bdi><code>FIN</code></bdi></td><td>خلصت. الإنهاء <b>العادي</b>، وكل طرف يبعت FIN لأن TCP <bdi><code>full duplex</code></bdi></td></tr><tr><td><bdi><code>RST</code></bdi></td><td>اقطع فورًا. لما يحصل خطأ</td></tr><tr><td><bdi><code>URG</code></bdi></td><td>فيه بيانات عاجلة</td></tr></table><p class="tip">الحقل 9 bit: الستة دول، و 3 للتحكم في الزحمة (<bdi><code>NS</code></bdi>, <bdi><code>CWR</code></bdi>, <bdi><code>ECE</code></bdi>).</p></section>
+<section data-sec="ws" id="ws"><h2>مثال Wireshark</h2><figure><img src="../images/lesson06/img_2.jpg" alt="TCP header in Wireshark"><figcaption>أول رسالة SYN</figcaption></figure><table><tr><th>Field</th><th>Value</th><th>معناها</th></tr><tr><td>Source Port</td><td>41417</td><td>عشوائي</td></tr><tr><td>Destination Port</td><td>23</td><td>Telnet</td></tr><tr><td>Sequence</td><td>0</td><td>relative</td></tr><tr><td>Header Length</td><td>24 byte</td><td>فيه Options</td></tr><tr><td>Flags</td><td><bdi><code>0x002</code></bdi></td><td>SYN</td></tr><tr><td>Window</td><td>4128</td><td></td></tr><tr><td>Options</td><td>MSS 1460</td><td>أكبر بيانات في segment</td></tr></table></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>الإنهاء الطبيعي للاتصال؟</b></p><button type="button">FIN</button><button type="button">RST</button><button type="button">SYN</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>Telnet بيستخدم port؟</b></p><button type="button">23</button><button type="button">80</button><button type="button">443</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>المستقبل بيقول للمرسل «قلل» عن طريق؟</b></p><button type="button">Window</button><button type="button">Checksum</button><button type="button">Urgent pointer</button><p class="why" hidden>✅ </p></div></div>
+<nav class="pages"><a href="05-2.html">السابقة</a><a href="07-1.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["أقل وأقصى TCP header؟","20 و 60 byte"],["FIN مقابل RST؟","إنهاء عادي / قطع فوري"],["PSH؟","سلّم للتطبيق فورًا"],["MSS؟","أكبر كمية data في segment"],["Seq و Ack حجمهم؟","32 bit"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

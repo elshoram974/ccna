@@ -1,0 +1,100 @@
+// Cumulative exams. Each question: [text, [right, wrong, wrong]]; order is shuffled in the browser.
+const q = s => s.trim().split('\n').map(l => { const [t, ...o] = l.split(' | '); return [t, o]; });
+module.exports = [
+  {
+    id: 'exam-1', title: 'امتحان 1: الدروس 1 لـ 3', after: '03-1', q: q(`
+OSI فيه كام طبقة؟ | 7 | 4 | 5
+الـ Switch في طبقة؟ | 2 | 3 | 1
+TCP و UDP في طبقة؟ | 4 | 3 | 7
+ترتيب التغليف وإنت بتبعت | Segment, Packet, Frame, Bits | Frame, Packet, Segment, Bits | Packet, Segment, Frame, Bits
+PDU طبقة 3 | Packet | Frame | Segment
+طبقة التشفير والضغط | Presentation | Session | Transport
+طول IPv4 | 32 bit | 48 bit | 128 bit
+11000000 بالعشري | 192 | 128 | 224
+172 مكتوبة Binary | 10101100 | 11001010 | 10110100
+10.200.3.4 من Class | A | B | C
+أنهي عنوان Private؟ | 192.168.50.1 | 192.169.1.1 | 172.40.1.1
+Broadcast الشبكة 10.0.0.0/8 | 10.255.255.255 | 10.0.0.255 | 255.0.0.0
+127.0.0.1 | Loopback | Broadcast | Multicast
+أقل طول IPv4 header | 20 byte | 8 byte | 60 byte
+TTL وصل 0 | الراوتر يرمي الحزمة ويبعت ICMP | الحزمة ترجع تتبعت | يتجدد
+Protocol = 6 | TCP | UDP | ICMP
+DF متفعل والحزمة أكبر من MTU | تترمي ويرجع ICMP | تتقسم | تتضغط
+أجزاء نفس الحزمة ليها نفس | Identification | TTL | Checksum
+اللي بيتغير في كل hop | MAC | IP المصدر | البيانات`),
+    task: 'العنوان 192.168.10.77 بـ mask 255.255.255.0: اكتب الـ Class، ونوعه، و Network، و Broadcast، وأول وآخر جهاز، وآخر octet بالـ Binary.',
+    answer: 'Class C، Private، Network 192.168.10.0، Broadcast 192.168.10.255، أول 192.168.10.1، آخر 192.168.10.254، 77 = 01001101.',
+  },
+  {
+    id: 'exam-2', title: 'امتحان 2: الدروس 4 لـ 6', after: '06-1', q: q(`
+ARP بيحوّل | IP لـ MAC | MAC لـ Port | اسم لـ IP
+ARP Request | Broadcast | Unicast | Multicast
+ARP Reply Opcode | 2 | 1 | 0
+أمر جدول ARP في Windows | arp -a | ipconfig /arp | show arp -w
+لو الوجهة برا الشبكة، ARP على | Default gateway | الوجهة نفسها | DNS
+ARP بيعدي Router؟ | لأ | أيوه | لو Broadcast
+UDP header | 8 byte | 20 byte | 4 byte
+أنهي من خصائص UDP | من غير اتصال | ترتيب مضمون | إعادة إرسال
+مكالمة صوت | UDP | TCP | ARP
+ترتيب الـ handshake | SYN, SYN-ACK, ACK | ACK, SYN, FIN | SYN, ACK, SYN-ACK
+SYN برقم 100، الرد ACK | 101 | 100 | 200
+بعت 500 byte من SEQ 1000، الـ ACK | 1500 | 1001 | 500
+حقل Flow control | Window | TTL | Urgent pointer
+إنهاء طبيعي | FIN | RST | PSH
+قطع فوري | RST | FIN | URG
+أقل TCP header | 20 byte | 8 byte | 32 byte
+Sequence number حجمه | 32 bit | 16 bit | 8 bit
+Data Offset بيقول | طول الـ header | طول الملف | رقم الـ port
+Telnet port | 23 | 22 | 80`),
+    task: 'H1 عايز يفتح موقع برا شبكته وجدول ARP فاضي. اكتب بالترتيب أول 5 رسايل تقريبًا (سيب DNS).',
+    answer: 'ARP Request للـ gateway (broadcast)، ARP Reply من الراوتر، TCP SYN، SYN-ACK، ACK. وبعدها طلب HTTP.',
+  },
+  {
+    id: 'exam-3', title: 'امتحان 3: الدروس 7 لـ 9', after: '09-3', q: q(`
+أقصى window من غير scaling | 65535 | 1460 | 8388480
+Slow Start في الأول بيكبر | أسي | خطي | ثابت
+بعد الفقد الـ window | ترجع segment واحد | تتضاعف | تبقى صفر للأبد
+RED بيرمي | حزم عشوائية بدري | كل الجديد لما الطابور يتملي | حزم UDP بس
+المستقبل مش ملاحق خالص | Window = 0 | RST | TTL = 0
+ليه UDP ممكن يجوّع TCP | UDP مبيبطأش | UDP أأمن | TCP أقدم
+Ping بيستخدم Type | 8 و 0 | 3 و 5 | 11 و 3
+Traceroute بيعتمد على | TTL و Time Exceeded | ARP | Window
+Host unreachable | Type 3 Code 1 | Type 3 Code 0 | Type 11 Code 1
+ACL منعت الترافيك | Type 3 Code 13 | Type 5 Code 1 | Type 8
+ICMP Redirect | Type 5 | Type 3 | Type 0
+tracert في Windows يبعت | ICMP Echo | TCP SYN | ARP
+DNS port | 53 | 80 | 25
+الاستعلام العادي | UDP | TCP | ICMP
+سجل IPv6 | AAAA | A | MX
+IP لاسم | PTR | CNAME | NS
+اسم مستعار | CNAME | SOA | TXT
+FQDN بينتهي بـ | نقطة | شرطة | com/
+يمسح DNS cache | ipconfig /flushdns | ipconfig /release | arp -d`),
+    task: 'مستخدم يقول المواقع مش بتفتح. ping 8.8.8.8 ناجح. اكتب المشكلة غالبًا فين وخطوتين للتأكد والحل.',
+    answer: 'DNS. جرّب ping google.com أو nslookup، شوف ipconfig /all، اعمل ipconfig /flushdns أو غيّر DNS لـ 8.8.8.8 / 1.1.1.1.',
+  },
+  {
+    id: 'exam-4', title: 'امتحان 4: الدروس 10 و 11', after: '11-3', q: q(`
+سرعة الكونسول | 9600 | 115200 دايمًا | 1200
+Prompt الـ global config | Switch(config)# | Switch# | Switch>
+أمر دخول config | configure terminal | enable | line config
+running-config في | RAM | NVRAM | Flash
+startup-config في | NVRAM | RAM | ROM
+صورة IOS في | Flash | RAM | NVRAM
+أمر الحفظ | copy running-config startup-config | copy startup-config running-config | reload
+VLANs متخزنة في | vlan.dat | startup-config | ROM
+يوقف ping معلق | Ctrl+Shift+6 | Ctrl+A | Ctrl+E
+show من جوه config | do show | run show | ! show
+باسورد مستخدمين على الكونسول | login local | login | password local
+أضعف نوع | Type 7 | Type 8 | Type 9
+الأقوى | Type 9 | Type 5 | Type 7
+secret و password موجودين | secret يشتغل | password يشتغل | الاتنين مطلوبين
+SSH port | 22 | 23 | 443
+يمنع Telnet | transport input ssh | no login | service password-encryption
+TACACS+ | TCP 49 | UDP 1812 | TCP 23
+RADIUS بيشفر | الباسورد بس | الحزمة كلها | ولا حاجة
+AAA آخر A | Accounting | Access | Address`),
+    task: 'اكتب أوامر switch جديد: hostname SW1، enable secret، مستخدم admin، console بـ login local، VTY بـ SSH بس، واحفظ. جرّبها في Packet Tracer.',
+    answer: 'enable > configure terminal > hostname SW1 > enable secret X > username admin secret Y > ip domain-name lab.local > crypto key generate rsa modulus 2048 > ip ssh version 2 > line console 0 > login local > line vty 0 15 > transport input ssh > login local > end > copy running-config startup-config',
+  },
+];

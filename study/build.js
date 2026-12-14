@@ -25,7 +25,9 @@ const wrap = svg(360, 250, [
 ].map(([name, parts], row) => parts.map(([x, w, c, l]) => box(x, row * 50, w - 2, 38, c, l)).join('') + `<text x="4" y="${row * 50 + 24}" direction="ltr" style="fill:#2954d8;font-weight:700;font-size:11px">${name}</text>`).join('') +
   box(40, 205, 310, 38, '#ffc9c4', 'Bits: 010110100101...'));
 
-const cards = [];
+const CODE = s => `<pre dir="ltr">${s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>`;
+const IMG = (f, cap) => FIG(`<img src="../images/web/${f}" alt="${cap}" loading="lazy">`, cap);
+const helpers = { P, TIP, L, OL, T, FIG, flow, IMG, CODE };
 const pages = [
   {
     id: '01-1', title: 'الدرس 1 — حصة 1: يعني إيه شبكة وليه محتاجين نموذج', secs: [
@@ -51,7 +53,7 @@ const pages = [
       ['low', 'الأربع اللي تحت: توصيل البيانات', T([['الطبقة', 'سؤالها', 'أمثلة'], ['1 `Physical`', 'الإشارة هتمشي إزاي؟', 'كابل، ضوء، موجة واي فاي، `Hub`'], ['2 `Data Link`', 'مين الجهاز اللي جنبي؟', '`MAC address`، `Ethernet`، `Switch`'], ['3 `Network`', 'الجهاز فين في العالم؟ أنهي طريق؟', '`IP address`، `Router`'], ['4 `Transport`', 'أنهي برنامج؟ ومضمون ولا سريع؟', '`TCP`، `UDP`، `Port`']]) +
         L(['**MAC address**: رقم كارت الشبكة. بيُستخدم داخل الشبكة المحلية بس.', '**IP address**: عنوان الجهاز على الشبكة، زي `192.168.1.10`. بيوصّلك لشبكة تانية.', '**Port**: رقم يحدد البرنامج على الجهاز. الويب `80`، والويب المشفر `443`.', '**TCP**: يتأكد إن كله وصل. **UDP**: يبعت بسرعة من غير تأكيد.']) +
         TIP('تشبيه: `IP` عنوان العمارة، و `Port` رقم الشقة.')],
-      ['up', 'التلاتة اللي فوق: البرامج', T([['الطبقة', 'شغلتها', 'مثال'], ['5 `Session`', 'تفتح المحادثة وتقفلها وتفصل كل واحدة عن التانية', 'فاتح موقعين، ردود كل واحد ما تتلخبطش'], ['6 `Presentation`', 'شكل البيانات: ترميز، ضغط، تشفير', 'صورة `JPEG`، حروف `ASCII`'], ['7 `Application`', 'الخدمة اللي البرنامج بيطلبها من الشبكة', '`HTTP`، إيميل، `FTP`']]) +
+      ['up', 'التلاتة اللي فوق: البرامج', T([['الطبقة', 'شغلتها', 'مثال'], ['5 `Session`', 'تفتح المحادثة وتقفلها وتفصل كل واحدة عن التانية', 'فاتح موقعين، ردود كل واحد ما تتلخبطش'], ['6 `Presentation`', 'شكل البيانات: ترميز، ضغط، تشفير', 'صورة `JPEG`، ترميز حروف `ASCII` أو `EBCDIC`'], ['7 `Application`', 'الخدمة اللي البرنامج بيطلبها من الشبكة', '`HTTP`، إيميل، `FTP`']]) +
         TIP('`Application` مش معناها Chrome نفسه. معناها البروتوكول اللي Chrome بيستخدمه، زي `HTTP`.')],
       ['memo', 'طريقة الحفظ', P('من فوق لتحت (7 إلى 1):') + P('<bdi><b>All People Seem To Need Data Processing</b></bdi>') + P('من تحت لفوق (1 إلى 7):') + P('<bdi><b>Please Do Not Throw Sausage Pizza Away</b></bdi>')],
       ['tcpip', 'المقارنة بـ TCP/IP', T([['OSI', 'TCP/IP'], ['7 و 6 و 5', '`Application`'], ['4 Transport', '`Transport`'], ['3 Network', '`Internet`'], ['2 و 1', '`Network Access`']]) + P('`TCP/IP` أربع طبقات بس، وده اللي الأجهزة شغالة بيه. وفي الشغل الناس بتتكلم بأرقام OSI: «مشكلة Layer 1» يعني كابل أو إشارة.')],
@@ -77,6 +79,9 @@ const pages = [
     quiz: [['الترتيب الصح وإنت بتبعت؟', ['Data ثم Segment ثم Packet ثم Frame ثم Bits', 'Bits ثم Frame ثم Packet', 'Data ثم Packet ثم Segment'], 'من 7 لـ 1.'], ['MAC الوجهة وإنت بتفتح موقع برا شبكتك؟', ['MAC الراوتر', 'MAC السيرفر', 'MAC بتاعك'], 'MAC محلي، والراوتر أول خطوة.'], ['عناوين IP بتتحط في طبقة؟', ['3', '2', '4'], 'Network.']],
   },
 ];
+
+pages.push(...require('./content-a.js')(helpers), ...require('./content-b.js')(helpers));
+const exams = require('./content-exams.js');
 
 const shell = (page, title, body, extra = '') => `<!doctype html>
 <html lang="ar" dir="rtl">
@@ -107,8 +112,17 @@ ${p.secs.map(([id, h, html]) => `<section data-sec="${id}" id="${id}"><h2>${h}</
   fs.writeFileSync(out(p.id + '.html'), shell(p.id, p.title, body, `<script>window.CARDS=${JSON.stringify(p.cards)}</script>\n`));
 });
 
+for (const e of exams) {
+  fs.writeFileSync(out(e.id + '.html'), shell(e.id, e.title, `<h1>${e.title}</h1>
+<div class="box nohl"><p id="best"></p><div id="exam"></div></div>
+<div class="box nohl"><h2>💻 سؤال عملي</h2><p>${e.task}</p><details><summary>اعرض الحل بعد ما تحاول</summary><p>${e.answer.replace(/>/g, '&gt;')}</p></details></div>
+<nav class="pages"><a href="index.html">الفهرس</a></nav>`, `<script>window.EXAM=${JSON.stringify(e.q)}</script>\n`));
+}
+
+const row = p => `<div class="box"><a class="lesson" href="${p.id}.html"><span>${p.title}</span><span data-count="${p.id}" data-total="${p.secs.length}"></span></a></div>`;
+const examRow = e => `<div class="box" style="border-color:#e8a317"><a class="lesson" href="${e.id}.html"><span>📝 ${e.title}</span><span data-best="${e.id}"></span></a></div>`;
 fs.writeFileSync(out('index.html'), shell('index', 'مذاكرة CCNA', `<h1>مذاكرة CCNA</h1>
-${pages.map(p => `<div class="box"><a class="lesson" href="${p.id}.html"><span>${p.title}</span><span data-count="${p.id}" data-total="${p.secs.length}"></span></a></div>`).join('\n')}
-<div class="box"><p>باقي الدروس من 2 لـ 11 لسه على <a href="../index.html">النسخة القديمة</a>.</p></div>
+${pages.map(p => row(p) + exams.filter(e => e.after === p.id).map(examRow).join('')).join('\n')}
+<div class="box"><p><a href="../index.html">النسخة القديمة من الدروس</a></p></div>
 <div class="box nohl" id="notebook"><h2>📒 مذكرتي: التظليل والملاحظات</h2></div>`));
-console.log('built', pages.length, 'pages');
+console.log('built', pages.length, 'pages', exams.length, 'exams');

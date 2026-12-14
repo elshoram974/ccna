@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 9 — حصة 3: Records و Cisco و حل المشاكل</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="09-3">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 9 — حصة 3: Records و Cisco و حل المشاكل</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="rec" id="rec"><h2>أنواع السجلات</h2><table><tr><th>Record</th><th>بيعمل إيه</th></tr><tr><td><bdi><code>A</code></bdi></td><td>اسم لـ IPv4</td></tr><tr><td><bdi><code>AAAA</code></bdi></td><td>اسم لـ IPv6 (128 bit)</td></tr><tr><td><bdi><code>CNAME</code></bdi></td><td>اسم مستعار لاسم تاني</td></tr><tr><td><bdi><code>MX</code></bdi></td><td>سيرفر الإيميل، ومعاه أولوية</td></tr><tr><td><bdi><code>PTR</code></bdi></td><td>العكس: IP لاسم</td></tr><tr><td><bdi><code>NS</code></bdi></td><td>السيرفرات المسؤولة عن الـ zone</td></tr><tr><td><bdi><code>SOA</code></bdi></td><td>بيانات إدارية ورقم النسخة والمؤقتات</td></tr><tr><td><bdi><code>TXT</code></bdi></td><td>نصوص، زي حماية الإيميل</td></tr></table></section>
+<section data-sec="cisco" id="cisco"><h2>على Cisco</h2><pre dir="ltr">Router(config)# no ip domain-lookup</pre><p>من غيره لو كتبت <bdi><code>shwo</code></bdi> غلط، الراوتر يفتكره اسم جهاز ويقعد يترجم.</p><pre dir="ltr">Router(config)# ip domain-lookup
+Router(config)# ip name-server 8.8.8.8 1.1.1.1
+Router(config)# ip domain-name mycompany.local</pre></section>
+<section data-sec="tools" id="tools"><h2>أوامر التشخيص</h2><table><tr><th>الأمر</th><th>النظام</th><th>بيعمل</th></tr><tr><td><bdi><code>ipconfig /displaydns</code></bdi></td><td>Windows</td><td>يعرض الـ cache</td></tr><tr><td><bdi><code>ipconfig /flushdns</code></bdi></td><td>Windows</td><td>يمسحه</td></tr><tr><td><bdi><code>nslookup google.com</code></bdi></td><td>Windows</td><td>يسأل DNS</td></tr><tr><td><bdi><code>dig google.com</code></bdi></td><td>Linux / macOS</td><td>تفاصيل أكتر</td></tr></table></section>
+<section data-sec="fix" id="fix"><h2>النت «قاطع»: شخّص</h2><ol><li><bdi><code>ping 8.8.8.8</code></bdi>. نجح؟ يبقى التوصيل والتوجيه سليمين.</li><li><bdi><code>ping google.com</code></bdi>. <bdi><code>could not find host</code></bdi>؟ المشكلة DNS.</li><li><bdi><code>ipconfig /all</code></bdi> شوف سيرفر DNS، و <bdi><code>ipconfig /flushdns</code></bdi>، وجرّب <bdi><code>8.8.8.8</code></bdi> أو <bdi><code>1.1.1.1</code></bdi>.</li></ol><p class="tip">DNS العادي <b>Cleartext</b>. <bdi><code>DoH</code></bdi> (443) و <bdi><code>DoT</code></bdi> (853) بيشفروه.</p></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>ping 8.8.8.8 شغال و google.com لأ؟</b></p><button type="button">DNS</button><button type="button">الكابل</button><button type="button">الـ switch</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>سجل البريد؟</b></p><button type="button">MX</button><button type="button">A</button><button type="button">PTR</button><p class="why" hidden>✅ </p></div></div>
+<nav class="pages"><a href="09-2.html">السابقة</a><a href="10-1.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["AAAA؟","IPv6"],["MX؟","إيميل"],["PTR؟","IP لاسم"],["CNAME؟","اسم مستعار"],["يمنع تهنيج الأمر الغلط؟","no ip domain-lookup"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

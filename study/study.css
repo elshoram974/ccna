@@ -40,3 +40,8 @@ mark.p,.p{background:#ffc2da;color:#14213d}
 .lesson{display:flex;justify-content:space-between;gap:10px;text-decoration:none;color:var(--text);font-weight:700}
 nav.pages{display:flex;justify-content:space-between;gap:10px;margin:14px 0 80px}
 nav.pages a{color:var(--brand);font-weight:700}
+pre{direction:ltr;text-align:left;background:#0f172a;color:#d7e3ff;border-radius:10px;padding:12px;overflow-x:auto;font-size:.85rem;line-height:1.6}
+td,th{overflow-wrap:anywhere}
+.quiz button.picked{outline:3px solid var(--brand)}
+.quiz button:disabled{color:var(--text)}
+.quiz button.right:disabled,.quiz button.wrong:disabled{color:#14213d}

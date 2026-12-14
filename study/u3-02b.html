@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 2 — حصة 2: Duplex و Frame و MAC</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="u3-02b">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 2 — حصة 2: Duplex و Frame و MAC</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="hub" id="hub"><h2>Hub والتصادم</h2><p>الـ <bdi><code>Hub</code></bdi> جهاز غبي: اللي ييجي على port يكرره على <b>الباقي كله</b>. لو اتنين بعتوا مع بعض يحصل <b>Collision</b> والاتنين يضيعوا.</p><ul><li><b>Half duplex</b>: يا تبعت يا تستقبل.</li><li><b>Full duplex</b>: الاتنين في نفس الوقت (السويتش).</li></ul></section>
+<section data-sec="csma" id="csma"><h2>CSMA/CD</h2><p><bdi><code>Carrier Sense</code></bdi> = اسمع الخط. <bdi><code>Multi Access</code></bdi> = الكل بيشارك. <bdi><code>Collision Detection</code></bdi> = اكتشف التصادم.</p><ol><li>الخط فاضي؟ ابعت.</li><li>حصل تصادم: ابعت إشارة تشويش (<bdi><code>jam</code></bdi>) عشان محدش يبعت.</li><li>كل جهاز يستنى وقت <b>عشوائي</b>.</li><li>يعيد الإرسال.</li></ol><p>مع switch و full duplex مفيش تصادم، فالبروتوكول متقفل. الواي فاي لسه half duplex وبيستخدم <bdi><code>CSMA/CA</code></bdi> (<b>تجنّب</b> التصادم).</p></section>
+<section data-sec="frame" id="frame"><h2>شكل الـ Frame</h2><table><tr><th>الحقل</th><th>دوره</th></tr><tr><td><bdi><code>Preamble</code></bdi> (7 byte)</td><td>مزامنة</td></tr><tr><td><bdi><code>SFD</code></bdi></td><td>الفريم بيبدأ دلوقتي</td></tr><tr><td><bdi><code>Destination</code></bdi></td><td>MAC المستقبل</td></tr><tr><td><bdi><code>Source</code></bdi></td><td>MAC المرسل</td></tr><tr><td><bdi><code>Type</code></bdi></td><td><bdi><code>0800</code></bdi> IPv4، <bdi><code>86DD</code></bdi> IPv6، <bdi><code>0806</code></bdi> ARP</td></tr><tr><td><bdi><code>Data</code></bdi></td><td>البيانات، زي IP packet</td></tr><tr><td><bdi><code>FCS</code></bdi></td><td>فحص السلامة</td></tr></table><p><bdi><code>FCS</code></bdi>: المرسل يحسب قيمة، والمستقبل يحسبها تاني. مختلفة؟ الفريم <b>يترمي</b>. مفيش إعادة إرسال هنا، دي شغلة <bdi><code>TCP</code></bdi>.</p></section>
+<section data-sec="mac" id="mac"><h2>MAC Address</h2><p>48 bit (6 byte) بالـ hex. نفس العنوان بـ 3 أشكال: <bdi><code>0000.0c12.3456</code></bdi> (Cisco)، <bdi><code>00:00:0c:12:34:56</code></bdi>، <bdi><code>00-00-0c-12-34-56</code></bdi> (Windows).</p><ul><li>أول 24 bit = <bdi><code>OUI</code></bdi>: كود الشركة من <bdi><code>IEEE</code></bdi> (<bdi><code>0000.0c</code></bdi> = Cisco).</li><li>آخر 24 bit: الشركة توزعهم. العنوان المحروق = <bdi><code>BIA</code></bdi>.</li><li>Broadcast = <bdi><code>FFFF.FFFF.FFFF</code></bdi>.</li><li>أنواعه: unicast (واحد)، multicast (مجموعة)، broadcast (الكل).</li></ul><p><b>تمرين:</b> <bdi><code>ipconfig /all</code></bdi> وشوف <bdi><code>Physical Address</code></bdi>، أول 6 خانات شركة كارتك.</p></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>بعد التصادم كل جهاز؟</b></p><button type="button">يستنى وقت عشوائي</button><button type="button">يبعت فورًا</button><button type="button">يقفل الـ port</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>مين بيعيد إرسال الفريم الفاسد؟</b></p><button type="button">طبقة أعلى زي TCP</button><button type="button">FCS</button><button type="button">Preamble</button><p class="why" hidden>✅ </p></div></div>
+<nav class="pages"><a href="u3-02a.html">السابقة</a><a href="u3-03.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["CSMA/CD فين مستخدم؟","half duplex"],["الواي فاي بيستخدم؟","CSMA/CA"],["طول MAC؟","48 bit"],["OUI؟","أول 24 bit، كود الشركة"],["FCS غلط؟","الفريم يترمي"],["Type = 0800؟","IPv4"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

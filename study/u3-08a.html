@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 8 — حصة 1: أعطال Speed و Duplex</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="u3-08a">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 8 — حصة 1: أعطال Speed و Duplex</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="start" id="start"><h2>أول خطوة</h2><p>ping فاشل بين جهازين على سويتش؟ ابدأ بالـ interfaces.</p><pre dir="ltr">SW1# show ip interface brief
+SW1# show interfaces fa0/1
+FastEthernet0/1 is down, line protocol is down (notconnect)
+  Half-duplex, Auto-speed</pre><table><tr><th>الحالة</th><th>معناها</th></tr><tr><td><bdi><code>up / up</code></bdi></td><td>شغال</td></tr><tr><td><bdi><code>down / down</code></bdi> (notconnect)</td><td>طبقة 1: كابل، نوع كابل، كارت، speed</td></tr><tr><td><bdi><code>up / down</code></bdi></td><td>طبقة 2: encapsulation مثلًا</td></tr><tr><td><bdi><code>err-disabled</code></bdi></td><td>السويتش قفله لسبب</td></tr><tr><td><bdi><code>administratively down</code></bdi></td><td>معمول <bdi><code>shutdown</code></bdi></td></tr></table></section>
+<section data-sec="dup" id="dup"><h2>Duplex</h2><pre dir="ltr">SW1(config)# interface fa0/1
+SW1(config-if)# duplex auto</pre><p><bdi><code>Gigabit</code></bdi> مفيهوش half duplex. و <bdi><code>CDP</code></bdi> ممكن يطلعلك رسالة <bdi><code>duplex mismatch</code></bdi>.</p><p class="tip">غالبًا duplex mismatch مبيقفلش الـ link: بيشتغل ببطء مع <bdi><code>late collisions</code></bdi> و <bdi><code>CRC</code></bdi>. ركز على العدادات.</p></section>
+<section data-sec="spd" id="spd"><h2>Speed</h2><p>port مظبوط <bdi><code>10Mb/s</code></bdi> والطرف التاني مختلف: ممكن يقع.</p><pre dir="ltr">SW1(config)# interface fa0/3
+SW1(config-if)# speed auto
+%LINK-3-UPDOWN: Interface FastEthernet0/3, changed state to up</pre></section>
+<section data-sec="cnt" id="cnt"><h2>عدادات تبص عليها</h2><table><tr><th>العداد</th><th>غالبًا</th></tr><tr><td><bdi><code>CRC</code></bdi> / <bdi><code>input errors</code></bdi></td><td>كابل وحش أو تشويش</td></tr><tr><td><bdi><code>collisions</code></bdi> / <bdi><code>late collision</code></bdi></td><td>مشكلة duplex</td></tr><tr><td><bdi><code>runts</code></bdi> / <bdi><code>giants</code></bdi></td><td>فريمات أصغر أو أكبر من الطبيعي</td></tr></table></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>status: administratively down، الحل؟</b></p><button type="button">no shutdown</button><button type="button">duplex auto</button><button type="button">غير الكابل</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>CRC بيزيد؟</b></p><button type="button">كابل أو تشويش</button><button type="button">DNS</button><button type="button">VLAN</button><p class="why" hidden>✅ </p></div></div>
+<nav class="pages"><a href="u3-07.html">السابقة</a><a href="u3-08b.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["down/down؟","طبقة 1"],["up/down؟","طبقة 2"],["late collision؟","duplex mismatch غالبًا"],["يظبط السرعة تلقائي؟","speed auto"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

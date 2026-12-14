@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 8 — حصة 2: err-disabled و Encapsulation</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="u3-08b">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 8 — حصة 2: err-disabled و Encapsulation</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="ed" id="ed"><h2>Port Security</h2><pre dir="ltr">SW1# show interfaces fa0/1
+FastEthernet0/1 is down, line protocol is down (err-disabled)
+
+SW1# show interfaces status err-disabled
+Port   Status        Reason
+Fa0/1  err-disabled  psecure-violation
+
+SW1# show port-security interface fa0/1
+Port Status            : Secure-shutdown
+Maximum MAC Addresses  : 1
+Last Source Address    : 000c.2928.5c6c
+
+SW1# show port-security interface fa0/1 address
+1  0019.569d.5742  SecureConfigured  Fa0/1</pre><p>الـ port مسموحله MAC واحد (<bdi><code>0019.569d.5742</code></bdi>) وجه جهاز تاني، فاتقفل.</p></section>
+<section data-sec="fix" id="fix"><h2>الإصلاح</h2><p>صلّح السبب (غيّر الـ MAC المسموح أو شيل port security)، وبعدين <b>اقفل وافتح</b> الـ port.</p><pre dir="ltr">SW1(config)# interface fa0/1
+SW1(config-if)# no switchport port-security
+SW1(config-if)# shutdown
+SW1(config-if)# no shutdown</pre><p class="tip">في الشغل الأحسن تغيّر العنوان المسموح بدل ما تشيل الحماية.</p></section>
+<section data-sec="vio" id="vio"><h2>Violation modes</h2><table><tr><th>Mode</th><th>الـ port</th><th>Log</th></tr><tr><td><bdi><code>shutdown</code></bdi> (الافتراضي)</td><td>err-disabled</td><td>أيوه</td></tr><tr><td><bdi><code>restrict</code></bdi></td><td>يفضل up ويرمي الترافيك الغريب</td><td>أيوه</td></tr><tr><td><bdi><code>protect</code></bdi></td><td>يفضل up ويرمي</td><td>لأ</td></tr></table><p>يعني عدم وجود err-disabled <b>مش</b> معناه إن مفيش مشكلة port security. بص كمان على <bdi><code>show mac address-table</code></bdi>.</p></section>
+<section data-sec="enc" id="enc"><h2>Protocol mismatch</h2><p>خط <bdi><code>Serial</code></bdi> بين راوترين: الحالة <bdi><code>up / down</code></bdi>.</p><pre dir="ltr">R1# show ip interface brief | include 1/0
+Serial1/0  192.168.12.1  YES manual up  down
+R1# show interfaces serial 1/0
+  Encapsulation HDLC
+R2# show interfaces serial 1/0
+  Encapsulation PPP
+
+R1(config)# interface serial 1/0
+R1(config-if)# encapsulation ppp</pre><p>الطرفين لازم نفس الـ encapsulation. معظم المشاكل بتبان من <bdi><code>show interfaces</code></bdi> على الطرفين ومقارنتهم.</p></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>serial up/down و encapsulation مختلف، طبقة؟</b></p><button type="button">2</button><button type="button">1</button><button type="button">4</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>يعرض سبب err-disabled؟</b></p><button type="button">show interfaces status err-disabled</button><button type="button">show ip route</button><button type="button">show vlan</button><p class="why" hidden>✅ </p></div></div>
+<nav class="pages"><a href="u3-08a.html">السابقة</a><a href="index.html">الفهرس</a></nav>
+</main>
+<script>window.CARDS=[["سبب err-disabled هنا؟","psecure-violation"],["ترجّع port من err-disabled؟","صلّح السبب ثم shutdown / no shutdown"],["الـ violation الافتراضي؟","shutdown"],["restrict و protect؟","الاتنين up، restrict بيسجل log"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 2 — حصة 1: كابلات Ethernet</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="u3-02a">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 2 — حصة 1: كابلات Ethernet</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="std" id="std"><h2>معايير Ethernet</h2><p><bdi><code>Ethernet</code></bdi> عيلة معايير اسمها بيبدأ بـ <bdi><code>802.3</code></bdi>. بتوصف طبقتين: <b>Physical</b> و <b>Data Link</b>. السرعات مختلفة بس <b>شكل الـ frame واحد</b>، فتقدر تخلطهم.</p><table><tr><th>السرعة</th><th>الاسم</th><th>IEEE</th><th>الكابل / المسافة</th></tr><tr><td>10 Mbps</td><td><bdi><code>10BASE-T</code></bdi></td><td><bdi><code>802.3i</code></bdi></td><td>UTP، 100m</td></tr><tr><td>100 Mbps</td><td><bdi><code>100BASE-TX</code></bdi> (Fast)</td><td><bdi><code>802.3u</code></bdi></td><td>UTP، 100m</td></tr><tr><td>1 Gbps</td><td><bdi><code>1000BASE-T</code></bdi></td><td><bdi><code>802.3ab</code></bdi></td><td>UTP، 100m</td></tr><tr><td>1 Gbps</td><td><bdi><code>1000BASE-LX</code></bdi></td><td><bdi><code>802.3z</code></bdi></td><td>Fiber، 5000m</td></tr><tr><td>10 Gbps</td><td><bdi><code>10GBASE-T</code></bdi></td><td><bdi><code>802.3an</code></bdi></td><td>UTP، 100m</td></tr></table></section>
+<section data-sec="utp" id="utp"><h2>UTP</h2><p><bdi><code>Unshielded Twisted Pair</code></bdi>: نحاس بينقل إشارة كهربا. رخيص وسهل، وأقصاه <b>100 متر</b>. بيبعت 1 بجهد عالي و 0 بجهد واطي.</p><ul><li>4 أزواج (8 أسلاك)، كل زوج لونين متطابقين.</li><li>الأسلاك <b>ملفوفة</b> عشان تقلل التشويش (<bdi><code>EMI</code></bdi> و <bdi><code>crosstalk</code></bdi>).</li><li>الطرف اسمه <bdi><code>RJ45</code></bdi> فيه 8 <bdi><code>pins</code></bdi>.</li></ul></section>
+<section data-sec="cable" id="cable"><h2>Straight ولا Crossover؟</h2><p>في <bdi><code>10/100</code></bdi>: زوج للإرسال وزوج للاستقبال، على الـ pins <bdi><code>1,2</code></bdi> و <bdi><code>3,6</code></bdi>. الكمبيوتر والراوتر والـ AP بيبعتوا على <bdi><code>1,2</code></bdi>. الـ switch بيبعت على <bdi><code>3,6</code></bdi>.</p><table><tr><th>بتوصل</th><th>الكابل</th></tr><tr><td>PC مع Switch</td><td>Straight-through</td></tr><tr><td>Router مع Switch</td><td>Straight-through</td></tr><tr><td>Switch مع Switch</td><td>Crossover</td></tr><tr><td>PC مع PC</td><td>Crossover</td></tr><tr><td>PC مع Router</td><td>Crossover</td></tr></table><p>في الـ crossover: <bdi><code>1↔3</code></bdi> و <bdi><code>2↔6</code></bdi>.</p><p class="tip">القاعدة: <b>جهازين من نفس النوع = crossover</b>. والأجهزة الحديثة فيها <bdi><code>auto-MDIX</code></bdi> بتظبط لوحدها.</p></section>
+<section data-sec="gig" id="gig"><h2>Gigabit</h2><p><bdi><code>1000BASE-T</code></bdi> بيستخدم <b>الأزواج الأربعة</b>، وكل زوج بيبعت ويستقبل في نفس الوقت. الـ crossover فيه كمان <bdi><code>4↔7</code></bdi> و <bdi><code>5↔8</code></bdi>.</p></section>
+<section data-sec="fiber" id="fiber"><h2>Fiber</h2><p>بينقل <b>ضوء</b> في زجاج أو بلاستيك. فقد أقل، مسافات كيلومترات، ومفيش <bdi><code>EMI</code></bdi>. السويتشات فيها فتحات <bdi><code>SFP</code></bdi> تحط فيها منفذ fiber أو UTP، وممكن تتغير والجهاز شغال.</p></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>PC مع Switch؟</b></p><button type="button">Straight-through</button><button type="button">Crossover</button><button type="button">Rollover</button><p class="why" hidden>✅ نوعين مختلفين.</p></div><div class="quiz"><p><b>مسافة 2 كيلو؟</b></p><button type="button">Fiber</button><button type="button">UTP Cat5</button><button type="button">Crossover</button><p class="why" hidden>✅ </p></div></div>
+<nav class="pages"><a href="u3-01.html">السابقة</a><a href="u3-02b.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["أقصى طول UTP؟","100 متر"],["ليه الأسلاك ملفوفة؟","تقلل EMI و crosstalk"],["Switch مع Switch؟","Crossover (أو auto-MDIX)"],["Gigabit بيستخدم كام زوج؟","4"],["SFP؟","فتحة تحط فيها fiber أو UTP"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

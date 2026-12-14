@@ -98,3 +98,27 @@ AAA آخر A | Accounting | Access | Address`),
     answer: 'enable > configure terminal > hostname SW1 > enable secret X > username admin secret Y > ip domain-name lab.local > crypto key generate rsa modulus 2048 > ip ssh version 2 > line console 0 > login local > line vty 0 15 > transport input ssh > login local > end > copy running-config startup-config',
   },
 ];
+
+module.exports.push({
+  id: 'exam-5', title: 'امتحان 5: Network Access (LAN)', after: 'u3-08b', q: q(`
+أقصى طول UTP | 100 متر | 500 متر | 10 متر
+Switch مع Switch من غير auto-MDIX | Crossover | Straight-through | Rollover
+معيار PoE الأول | 802.3af | 802.3z | 802.11n
+CSMA/CD لازم مع | Half duplex | Full duplex | Fiber بس
+طول MAC | 48 bit | 32 bit | 128 bit
+أول 24 bit في MAC | OUI | TTL | FCS
+Switch بـ 12 جهاز، collision domains | 12 | 1 | 2
+مين بيقسم broadcast domain | Router | Hub | Repeater
+السويتش بيتعلم من | Source MAC | Destination MAC | Source IP
+وجهة unicast مجهولة | Flood | Drop | ARP
+aging time الافتراضي | 300 ثانية | 30 ثانية | 4 ساعات
+PoE+ من الـ PSE | 30 W | 15.4 W | 99 W
+PoE injector نوعه | Midspan | Endspan | SFP
+خطوط full mesh لـ 8 | 28 | 56 | 16
+down/down يدل على | طبقة 1 | طبقة 3 | DNS
+err-disabled بسبب port security، الإرجاع | shutdown ثم no shutdown | reload بس | clear arp
+violation mode الافتراضي | shutdown | protect | restrict
+late collisions غالبًا | duplex mismatch | IP مكرر | DNS`),
+  task: 'شركة: 2 switches متوصلين ببعض، على كل واحد 5 أجهزة، وراوتر متوصل بواحد منهم. من غير VLANs: كام collision domain وكام broadcast domain (اعتبر جنب الراوتر التاني مش متوصل)؟',
+  answer: 'Collision: 5 + 5 أجهزة + 1 الخط بين السويتشين + 1 خط الراوتر = 12. Broadcast: 1.',
+});

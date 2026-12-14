@@ -80,7 +80,8 @@ const pages = [
   },
 ];
 
-pages.push(...require('./content-a.js')(helpers), ...require('./content-b.js')(helpers));
+pages.push(...require('./content-a.js')(helpers), ...require('./content-b.js')(helpers), ...require('./content-c.js')(helpers));
+const units = { '01-1': 'الوحدة 2: Network Fundamentals', 'u3-01': 'الوحدة 3: Network Access (LAN)' };
 const exams = require('./content-exams.js');
 
 const shell = (page, title, body, extra = '') => `<!doctype html>
@@ -122,7 +123,7 @@ for (const e of exams) {
 const row = p => `<div class="box"><a class="lesson" href="${p.id}.html"><span>${p.title}</span><span data-count="${p.id}" data-total="${p.secs.length}"></span></a></div>`;
 const examRow = e => `<div class="box" style="border-color:#e8a317"><a class="lesson" href="${e.id}.html"><span>📝 ${e.title}</span><span data-best="${e.id}"></span></a></div>`;
 fs.writeFileSync(out('index.html'), shell('index', 'مذاكرة CCNA', `<h1>مذاكرة CCNA</h1>
-${pages.map(p => row(p) + exams.filter(e => e.after === p.id).map(examRow).join('')).join('\n')}
+${pages.map(p => (units[p.id] ? `<h2 dir="auto">${units[p.id]}</h2>` : '') + row(p) + exams.filter(e => e.after === p.id).map(examRow).join('')).join('\n')}
 <div class="box"><p><a href="../index.html">النسخة القديمة من الدروس</a></p></div>
 <div class="box nohl" id="notebook"><h2>📒 مذكرتي: التظليل والملاحظات</h2></div>`));
 console.log('built', pages.length, 'pages', exams.length, 'exams');

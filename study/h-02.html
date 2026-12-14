@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 55: Static Route</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="h-02">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 55: Static Route</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="why" id="why"><h2>المشكلة</h2><p>الراوتر بيعرف الشبكات <b>المتوصلة فيه بس</b>. أي شبكة تانية: يرمي الـ packet. فبنقوله الطريق بإيدينا.</p><figure><svg viewBox="0 0 360 168" width="360" role="img"><rect x="30" y="0" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="27" text-anchor="middle" direction="ltr">HQ 192.168.12.1</text><path d="M180 46v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="62" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="89" text-anchor="middle" direction="ltr">Branch 192.168.12.2</text><path d="M180 108v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="124" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="151" text-anchor="middle" direction="ltr">شبكة 2.2.2.0/24</text></svg><figcaption></figcaption></figure></section>
+<section data-sec="cmd" id="cmd"><h2>الأمر</h2><pre dir="ltr">HQ# ping 2.2.2.2
+.....   Success rate is 0 percent
+
+HQ(config)# ip route 2.2.2.0 255.255.255.0 192.168.12.2
+
+HQ# show ip route
+S  2.2.2.0 [1/0] via 192.168.12.2</pre><table><tr><th>الجزء</th><th>معناه</th></tr><tr><td><bdi><code>2.2.2.0</code></bdi></td><td>الشبكة المطلوبة</td></tr><tr><td><bdi><code>255.255.255.0</code></bdi></td><td>الـ mask بتاعها</td></tr><tr><td><bdi><code>192.168.12.2</code></bdi></td><td><bdi><code>next hop</code></bdi>: أبعت لمين</td></tr></table><p class="tip">متنساش طريق <b>الرجوع</b>. لو الطرف التاني ميعرفش شبكتك، الـ ping هيفشل.</p></section>
+<section data-sec="def" id="def"><h2>Default Route</h2><p>الإنترنت فيه شبكات كتير جدًا. سطر واحد يقول: أي حاجة متعرفهاش ابعتها لـ <bdi><code>ISP</code></bdi>.</p><pre dir="ltr">HQ(config)# ip route 0.0.0.0 0.0.0.0 1.2.3.1</pre><p>بيظهر <bdi><code>S*</code></bdi>، ويبقى <bdi><code>gateway of last resort</code></bdi>.</p></section>
+<section data-sec="lpm" id="lpm"><h2>أدق سطر يكسب</h2><p>الهدف <bdi><code>192.168.1.140</code></bdi> والتلاتة دول يغطوه:</p><table><tr><th>السطر</th><th>via</th><th>يكسب؟</th></tr><tr><td><bdi><code>192.168.0.0/16</code></bdi></td><td><bdi><code>10.1.1.2</code></bdi></td><td>لأ</td></tr><tr><td><bdi><code>192.168.1.0/24</code></bdi></td><td><bdi><code>10.2.2.2</code></bdi></td><td>لأ</td></tr><tr><td><bdi><code>192.168.1.128/25</code></bdi></td><td><bdi><code>10.3.3.2</code></bdi></td><td>✅ الأطول</td></tr></table><p class="tip"><bdi><code>longest prefix match</code></bdi>: أطول mask هو اللي يتنفذ.</p></section>
+<section data-sec="bad" id="bad"><h2>العيب</h2><p>مع راوترات كتير هتكتب routes كتير، ولو لينك وقع مفيش تحويل لوحده. هنا ييجي <bdi><code>dynamic routing</code></bdi>.</p><p>✏️ <b>جرّب:</b> اكتب على <bdi><code>Branch</code></bdi> route لشبكة <bdi><code>1.2.3.0/24</code></bdi> عن طريق <bdi><code>HQ</code></bdi>.</p><details><summary>الحل</summary><p><bdi><code>ip route 1.2.3.0 255.255.255.0 192.168.12.1</code></bdi></p></details></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>راوتر مش لاقي أي route؟</b></p><button type="button">يرمي الـ packet</button><button type="button">يعمل flood</button><button type="button">يبعت لكل الجيران</button><p class="why" hidden>✅ غير السويتش.</p></div><div class="quiz"><p><b>10.1.1.5 مع /8 و /24 يغطوه؟</b></p><button type="button">/24</button><button type="button">/8</button><button type="button">الاتنين</button><p class="why" hidden>✅ </p></div></div>
+<nav class="pages"><a href="h-01.html">السابقة</a><a href="h-03.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["أمر static route؟","ip route network mask next-hop"],["default route؟","ip route 0.0.0.0 0.0.0.0 next-hop"],["S في الجدول؟","static"],["longest prefix match؟","أدق mask يكسب"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 57: رحلة الـ Packet خطوة خطوة</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="h-04">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 57: رحلة الـ Packet خطوة خطوة</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="top" id="top"><h2>الشبكة</h2><figure><svg viewBox="0 0 360 230" width="360" role="img"><rect x="30" y="0" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="27" text-anchor="middle" direction="ltr">H1 192.168.1.1</text><path d="M180 46v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="62" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="89" text-anchor="middle" direction="ltr">R1</text><path d="M180 108v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="124" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="151" text-anchor="middle" direction="ltr">R2</text><path d="M180 170v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="186" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="213" text-anchor="middle" direction="ltr">H2 192.168.2.2</text></svg><figcaption>R1 و R2 بينهم 192.168.12.0/24</figcaption></figure><p><bdi><code>routing</code></bdi> هنا يعني <b>تمرير</b> الـ packet من interface لـ interface، مش تعلم الطرق.</p></section>
+<section data-sec="h1" id="h1"><h2>H1</h2><ol><li>الهدف local؟ لأ، يبقى gateway <bdi><code>192.168.1.254</code></bdi>.</li><li>يعرف MAC الـ gateway من <bdi><code>ARP table</code></bdi> (<bdi><code>arp -a</code></bdi>)، أو يبعت <bdi><code>ARP request</code></bdi>.</li><li>يبعت frame.</li></ol></section>
+<section data-sec="r1" id="r1"><h2>R1</h2><ol><li>يفحص الـ <bdi><code>FCS</code></bdi>. غلط؟ يرمي.</li><li>الـ MAC الهدف بتاعه؟ (أو broadcast/multicast بيسمعه).</li><li>يفك الـ frame ويرميه.</li><li>يفحص <bdi><code>header checksum</code></bdi>.</li><li>يدور في الـ <bdi><code>routing table</code></bdi>: <bdi><code>192.168.2.0/24 via 192.168.12.2</code></bdi>.</li><li>يدور تاني على <bdi><code>192.168.12.2</code></bdi> يطلع من أنهي port (<bdi><code>recursive lookup</code></bdi>).</li><li>ينقص <bdi><code>TTL</code></bdi> بواحد ويحسب الـ checksum من جديد.</li><li><bdi><code>ARP</code></bdi> لـ <bdi><code>192.168.12.2</code></bdi>، ويعمل <b>frame جديد</b> ويبعت.</li></ol></section>
+<section data-sec="r2" id="r2"><h2>R2 و H2</h2><p><bdi><code>R2</code></bdi> يعمل نفس الخطوات، بس الشبكة <bdi><code>connected</code></bdi>، فيعمل <bdi><code>ARP</code></bdi> لـ <bdi><code>H2</code></bdi> نفسه. <bdi><code>H2</code></bdi> يلاقي الـ MAC والـ IP بتوعه، ويبص على <bdi><code>protocol field</code></bdi> (TCP ولا UDP).</p></section>
+<section data-sec="table" id="table"><h2>إيه بيتغير</h2><table><tr><th></th><th><bdi><code>MAC</code></bdi> المصدر والهدف</th><th><bdi><code>IP</code></bdi> المصدر والهدف</th><th><bdi><code>TTL</code></bdi></th></tr><tr><td>كل hop</td><td><b>بيتغيروا</b></td><td>ثابتين</td><td>ينقص 1</td></tr></table><p class="tip">ده سؤال امتحان مشهور. (استثناء الـ IP: لما يكون فيه <bdi><code>NAT</code></bdi>.)</p><p>✏️ <b>جرّب:</b> الـ frame من <bdi><code>R1</code></bdi> لـ <bdi><code>R2</code></bdi>: MAC المصدر والهدف إيه؟ و IP؟</p><details><summary>الحل</summary><p>MAC: من <bdi><code>R1</code></bdi> (الـ port ناحية <bdi><code>R2</code></bdi>) لـ <bdi><code>R2</code></bdi>. IP: من <bdi><code>192.168.1.1</code></bdi> لـ <bdi><code>192.168.2.2</code></bdi>.</p></details></section>
+<section data-sec="codes" id="codes"><h2>أكواد الجدول</h2><table><tr><th>الكود</th><th>معناه</th></tr><tr><td><bdi><code>C</code></bdi></td><td>شبكة متوصلة</td></tr><tr><td><bdi><code>L</code></bdi></td><td>عنوان الراوتر نفسه <bdi><code>/32</code></bdi></td></tr><tr><td><bdi><code>S</code></bdi></td><td>static</td></tr><tr><td><bdi><code>O</code></bdi> / <bdi><code>D</code></bdi> / <bdi><code>R</code></bdi></td><td>OSPF / EIGRP / RIP</td></tr></table></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>FCS غلط؟</b></p><button type="button">الـ frame يترمي</button><button type="button">الراوتر يصلحه</button><button type="button">يطلب إعادة</button><p class="why" hidden>✅ Ethernet مبيصلحش.</p></div><div class="quiz"><p><b>TTL داخل R1 بـ 128 بعد R2؟</b></p><button type="button">126</button><button type="button">128</button><button type="button">127</button><p class="why" hidden>✅ </p></div></div>
+<nav class="pages"><a href="h-03.html">السابقة</a><a href="h-05.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["بيتغير كل hop؟","MAC و TTL"],["ثابت في الطريق؟","IP المصدر والهدف"],["L في الجدول؟","local /32"],["recursive lookup؟","دور على طريق للـ next hop"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

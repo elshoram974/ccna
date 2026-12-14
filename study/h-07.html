@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 60: Traceroute</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="h-07">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 60: Traceroute</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="why" id="why"><h2>ليه</h2><p><bdi><code>ping</code></bdi> يقولك فيه مشكلة. <bdi><code>traceroute</code></bdi> يقولك <b>فين</b>: كل راوتر في الطريق.</p></section>
+<section data-sec="ttl" id="ttl"><h2>الحيلة: TTL</h2><p>كل راوتر ينقص <bdi><code>TTL</code></bdi> بواحد، ولما يوصل 0 يرمي ويرد <bdi><code>TTL exceeded</code></bdi>.</p><table><tr><th>probe</th><th>مين يرد</th><th>الرد</th></tr><tr><td><bdi><code>TTL=1</code></bdi></td><td><bdi><code>R1</code></bdi></td><td><bdi><code>TTL exceeded</code></bdi></td></tr><tr><td><bdi><code>TTL=2</code></bdi></td><td><bdi><code>R2</code></bdi></td><td><bdi><code>TTL exceeded</code></bdi></td></tr><tr><td><bdi><code>TTL=3</code></bdi></td><td><bdi><code>R3</code></bdi></td><td><bdi><code>TTL exceeded</code></bdi></td></tr><tr><td><bdi><code>TTL=4</code></bdi></td><td>الهدف</td><td>وصلنا</td></tr></table><p>كل قيمة بتتبعت 3 مرات عشان متوسط الوقت.</p></section>
+<section data-sec="os" id="os"><h2>حسب النظام</h2><table><tr><th>النظام</th><th>الأمر</th><th>بيبعت</th></tr><tr><td>Windows</td><td><bdi><code>tracert</code></bdi></td><td><bdi><code>ICMP</code></bdi></td></tr><tr><td>Linux</td><td><bdi><code>traceroute</code></bdi></td><td><bdi><code>UDP</code></bdi> (من port 33434)</td></tr><tr><td>Cisco IOS</td><td><bdi><code>traceroute</code></bdi></td><td><bdi><code>UDP</code></bdi></td></tr></table><pre dir="ltr">R1# traceroute 192.168.3.1 probe 1
+  1 192.168.12.2 0 msec
+  2 192.168.23.3 4 msec
+  3 192.168.3.1 0 msec</pre><p>بطيء على Cisco بسبب DNS lookup: <bdi><code>no ip domain-lookup</code></bdi>. للإلغاء <bdi><code>Ctrl+Shift+6</code></bdi>.</p></section>
+<section data-sec="read" id="read"><h2>قراءة النتيجة</h2><table><tr><th>اللي تشوفه</th><th>معناه</th></tr><tr><td><bdi><code>* * *</code></bdi></td><td>مفيش رد: مفيش طريق، أو firewall/ACL</td></tr><tr><td><bdi><code>!H</code></bdi></td><td><bdi><code>host unreachable</code></bdi>: الراوتر ده ميعرفش الهدف</td></tr></table></section>
+<section data-sec="back" id="back"><h2>طريق الرجوع</h2><p>ممكن الفشل يكون لأن الراوترات مش عارفة ترد <b>لمصدرك</b>.</p><pre dir="ltr">R1# traceroute 192.168.3.1 source loopback 0</pre><p>✏️ <b>جرّب:</b> الـ trace وقف بعد <bdi><code>R2</code></bdi>. تبص فين؟</p><details><summary>الحل</summary><p>على <bdi><code>R3</code></bdi> وما بعده: هل عنده طريق للهدف، وطريق رجوع للمصدر؟</p></details></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>أول probe الـ TTL؟</b></p><button type="button">1</button><button type="button">255</button><button type="button">30</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>الأمر على Windows؟</b></p><button type="button">tracert</button><button type="button">traceroute</button><button type="button">trace</button><p class="why" hidden>✅ </p></div></div>
+<nav class="pages"><a href="h-06.html">السابقة</a><a href="h-08.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["traceroute بيعتمد على؟","TTL"],["Windows بيبعت؟","ICMP"],["Cisco بيبعت؟","UDP"],["!H؟","unreachable"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

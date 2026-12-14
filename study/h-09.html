@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 62: مزايا وعيوب Route Summarization</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="h-09">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 62: مزايا وعيوب Route Summarization</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="what" id="what"><h2>الفكرة</h2><p>سطر واحد يمثل شبكات كتير. اسمه كمان <bdi><code>aggregation</code></bdi> أو <bdi><code>supernetting</code></bdi>. الحساب اتشرح في الدرس 52.</p><pre dir="ltr">R1(config)# interface g0/1
+R1(config-if)# ip summary-address rip 172.16.0.0 255.255.0.0
+
+R2# show ip route rip
+R 172.16.0.0/16 [120/1] via 192.168.12.1</pre></section>
+<section data-sec="good" id="good"><h2>المزايا</h2><ul><li><bdi><code>memory</code></bdi> أقل: جدول أصغر.</li><li><bdi><code>bandwidth</code></bdi> و <bdi><code>CPU</code></bdi> أقل.</li><li><b>استقرار</b>: لو شبكة واحدة وقعت، الملخص يفضل معلن ومفيش updates.</li><li>الملخص بيتشال بس لما <b>كل</b> الشبكات اللي تحته تقع.</li></ul></section>
+<section data-sec="bad1" id="bad1"><h2>عيب 1: ترافيك لشبكات مش موجودة</h2><p><bdi><code>172.16.4.4</code></bdi> جوه <bdi><code>/16</code></bdi> بس مش موجودة. <bdi><code>R2</code></bdi> يبعتها لـ <bdi><code>R1</code></bdi>، و <bdi><code>R1</code></bdi> يرميها.</p><pre dir="ltr">R2# ping 172.16.4.4
+U.U.U    ! U = unreachable</pre></section>
+<section data-sec="bad2" id="bad2"><h2>عيب 2: Sub-optimal routing</h2><table><tr><th><bdi><code>R2</code></bdi> عنده</th><th>عن طريق</th></tr><tr><td><bdi><code>172.16.0.0/16</code></bdi> (ملخص)</td><td><bdi><code>R1</code></bdi> مباشرة</td></tr><tr><td><bdi><code>172.16.1.0/24</code></bdi> (مفصل)</td><td><bdi><code>R3</code></bdi> ثم <bdi><code>R1</code></bdi></td></tr></table><p>هيختار <bdi><code>R3</code></bdi> عشان <bdi><code>/24</code></bdi> أدق، حتى لو الطريق أطول.</p><p>✏️ <b>جرّب:</b> ملخص معلن لـ 4 شبكات وواحدة وقعت. الجيران هيعرفوا؟</p><details><summary>الحل</summary><p>لأ. الملخص فاضل طالما فيه شبكة واحدة شغالة.</p></details></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>ميزة مش من مزايا summarization؟</b></p><button type="button">تشفير الترافيك</button><button type="button">جدول أصغر</button><button type="button">استقرار</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>ملخص /16 ومفصل /24 للهدف؟</b></p><button type="button">المفصل /24</button><button type="button">الملخص</button><button type="button">الأقدم</button><p class="why" hidden>✅ </p></div></div>
+<nav class="pages"><a href="h-08.html">السابقة</a><a href="index.html">الفهرس</a></nav>
+</main>
+<script>window.CARDS=[["summarization اسمه كمان؟","supernetting"],["U في ping؟","unreachable"],["امتى الملخص يختفي؟","لما كل الشبكات تحته تقع"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

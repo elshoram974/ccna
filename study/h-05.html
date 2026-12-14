@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 58: Router on a Stick</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="h-05">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 58: Router on a Stick</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="idea" id="idea"><h2>الفكرة</h2><p>كل <bdi><code>VLAN</code></bdi> شبكة لوحدها، ومحتاجين راوتر بينهم. بدل port لكل VLAN: <b>كابل واحد</b> <bdi><code>trunk</code></bdi>، والراوتر يعمل <bdi><code>sub-interfaces</code></bdi>.</p><figure><svg viewBox="0 0 360 230" width="360" role="img"><rect x="30" y="0" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="27" text-anchor="middle" direction="ltr">VLAN 10 و 20</text><path d="M180 46v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="62" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="89" text-anchor="middle" direction="ltr">SW1</text><path d="M180 108v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="124" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="151" text-anchor="middle" direction="ltr">trunk (802.1Q)</text><path d="M180 170v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="186" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="213" text-anchor="middle" direction="ltr">R1 fa0/0.10 و .20</text></svg><figcaption></figcaption></figure></section>
+<section data-sec="sw" id="sw"><h2>السويتش</h2><pre dir="ltr">SW1(config)# interface fa0/3
+SW1(config-if)# switchport trunk encapsulation dot1q
+SW1(config-if)# switchport mode trunk
+SW1(config-if)# switchport trunk allowed vlan 10,20</pre><p>سطر <bdi><code>encapsulation</code></bdi> بيتكتب بس في السويتشات اللي بتدعم <bdi><code>ISL</code></bdi> كمان.</p></section>
+<section data-sec="r" id="r"><h2>الراوتر</h2><pre dir="ltr">R1(config)# interface fa0/0
+R1(config-if)# no shutdown
+R1(config)# interface fa0/0.10
+R1(config-subif)# encapsulation dot1Q 10
+R1(config-subif)# ip address 192.168.10.254 255.255.255.0
+R1(config)# interface fa0/0.20
+R1(config-subif)# encapsulation dot1Q 20
+R1(config-subif)# ip address 192.168.20.254 255.255.255.0</pre><ul><li><bdi><code>encapsulation dot1Q 10</code></bdi> هو اللي بيربط الـ sub-interface بالـ VLAN. رقم <bdi><code>.10</code></bdi> مجرد اسم.</li><li>الـ gateway بتاع أجهزة كل VLAN هو IP الـ sub-interface بتاعها.</li><li>متنساش <bdi><code>no shutdown</code></bdi> على الـ port الأساسي.</li></ul></section>
+<section data-sec="pro" id="pro"><h2>ميزة وعيب</h2><table><tr><th>ميزة</th><th>عيب</th></tr><tr><td>رخيص: أي سويتش L2</td><td>الراوتر <bdi><code>single point of failure</code></bdi>، والترافيك طالع ونازل على نفس الكابل</td></tr></table><p>✏️ <b>جرّب:</b> أضف <bdi><code>VLAN 30</code></bdi> بشبكة <bdi><code>192.168.30.0/24</code></bdi>.</p><details><summary>الحل</summary><p><bdi><code>interface fa0/0.30</code></bdi> ثم <bdi><code>encapsulation dot1Q 30</code></bdi> ثم <bdi><code>ip address 192.168.30.254 255.255.255.0</code></bdi>، وأضف 30 للـ allowed على السويتش بـ <bdi><code>switchport trunk allowed vlan add 30</code></bdi>.</p></details></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>لينك السويتش للراوتر؟</b></p><button type="button">trunk</button><button type="button">access</button><button type="button">routed</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>نسيت encapsulation؟</b></p><button type="button">الراوتر ميعرفش الـ VLAN</button><button type="button">يشتغل عادي</button><button type="button">السويتش يقفل</button><p class="why" hidden>✅ </p></div></div>
+<nav class="pages"><a href="h-04.html">السابقة</a><a href="h-06.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["router on a stick؟","كابل trunk واحد و sub-interfaces"],["أمر ربط الـ VLAN؟","encapsulation dot1Q"],["gateway الجهاز؟","IP الـ sub-interface"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

@@ -222,3 +222,29 @@ wildcard /27 | 0.0.0.31 | 0.0.0.32 | 0.0.0.224
   task: 'عندك 192.168.10.0/24. المطلوب بـ VLSM: قسم Sales فيه 60 جهاز، و IT فيه 28، و HR فيه 12، ولينك بين راوترين. اكتب لكل واحدة: network و mask وأول وآخر جهاز و broadcast.',
   answer: 'Sales: 192.168.10.0/26، من .1 لـ .62، bc .63. IT: 192.168.10.64/27، من .65 لـ .94، bc .95. HR: 192.168.10.96/28، من .97 لـ .110، bc .111. اللينك: 192.168.10.112/30، .113 و .114، bc .115.',
 });
+
+module.exports.push({
+  id: 'exam-10', title: 'امتحان 10: Routing', after: 'h-09', q: q(`
+هدف برة الشبكة: الجهاز يعمل ARP لـ | default gateway | الهدف | DNS
+أمر static route صح | ip route 10.2.0.0 255.255.0.0 10.1.1.2 | route ip 10.2.0.0 10.1.1.2 | ip route 10.1.1.2 10.2.0.0
+default route | 0.0.0.0 0.0.0.0 | 255.255.255.255 0.0.0.0 | 0.0.0.0 255.255.255.255
+راوتر من غير route للهدف | يرمي | يعمل flood | يعمل ARP للهدف
+أدق route | أطول prefix | أقدم route | أقل رقم IP
+AD static | 1 | 0 | 90
+AD OSPF | 110 | 90 | 120
+AD EIGRP | 90 | 110 | 1
+floating static احتياطي لـ OSPF | AD 115 | AD 1 | AD 100
+بيتغير في كل hop | MAC addresses | destination IP | source IP
+الراوتر بينقص | TTL | FCS | port number
+L route | /32 لعنوان الراوتر | شبكة متوصلة | route من LDP
+router on a stick محتاج | trunk | access port | routed port على السويتش
+أمر sub-interface | encapsulation dot1Q 10 | switchport access vlan 10 | vlan 10 native
+تشغيل routing على L3 switch | ip routing | no switchport | router on
+routed port | no switchport | switchport mode trunk | interface vlan
+SVI up محتاجة | port شغال في الـ VLAN | كابل serial | default route
+traceroute بيستخدم | TTL | TOS | checksum
+tracert في Windows | ICMP | UDP | TCP
+عيب summarization | sub-optimal routing | جدول أكبر | bandwidth أكتر`),
+  task: 'R1 و R2 متوصلين بـ 192.168.12.0/24 (R1 = .1 و R2 = .2). ورا R1 شبكة 192.168.1.0/24، وورا R2 شبكة 192.168.2.0/24. اكتب الـ static routes على الراوترين. وبعدين اكتب على R1 طريق احتياطي لـ 192.168.2.0/24 عن طريق 192.168.13.3 بحيث يشتغل بس لو الأساسي وقع.',
+  answer: 'على R1: ip route 192.168.2.0 255.255.255.0 192.168.12.2. على R2: ip route 192.168.1.0 255.255.255.0 192.168.12.1. الاحتياطي على R1: ip route 192.168.2.0 255.255.255.0 192.168.13.3 2 (أي AD أكبر من 1، لأن الأساسي static).',
+});

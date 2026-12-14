@@ -12,15 +12,6 @@
  [
   "الوحدة 4: IP Connectivity",
   [
-   "Floating static route",
-   "How to configure router on a stick",
-   "Intervlan routing",
-   "Introduction to administrative distance",
-   "Introduction to route summarization",
-   "Ip routing explained",
-   "Static route on cisco ios router",
-   "Traceroute",
-   "What is a default gateway",
    "Basic ospf configuration",
    "How to configure ospf default route",
    "Introduction to ospf",

@@ -105,7 +105,7 @@ ${extra}<script src="terms.js"></script>
 `;
 
 // English text, keyed by page or exam id; pages without it stay Arabic only
-const en = Object.assign({}, require('./en-h.js')(helpers));
+const en = Object.assign({}, ...['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'].filter(x => fs.existsSync(out('en-' + x + '.js'))).map(x => require('./en-' + x + '.js')({ ...helpers, stack, wrap })));
 for (const p of pages) if (en[p.id]) for (const [id] of p.secs) if (!en[p.id].secs[id]) throw new Error('no English for ' + p.id + '#' + id);
 const two = (tag, a, b) => b ? `<${tag} class="ar">${a}</${tag}><${tag} class="en" dir="ltr">${b}</${tag}>` : a;
 const quizHtml = list => list.map(([q, o, why]) => `<div class="quiz"><p><b>${q}</b></p>${o.map(x => `<button type="button">${x}</button>`).join('')}<p class="why" hidden>✅ ${why}</p></div>`).join('');

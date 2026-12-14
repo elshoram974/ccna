@@ -122,3 +122,27 @@ late collisions غالبًا | duplex mismatch | IP مكرر | DNS`),
   task: 'شركة: 2 switches متوصلين ببعض، على كل واحد 5 أجهزة، وراوتر متوصل بواحد منهم. من غير VLANs: كام collision domain وكام broadcast domain (اعتبر جنب الراوتر التاني مش متوصل)؟',
   answer: 'Collision: 5 + 5 أجهزة + 1 الخط بين السويتشين + 1 خط الراوتر = 12. Broadcast: 1.',
 });
+
+module.exports.push({
+  id: 'exam-6', title: 'امتحان 6: VLANs و Trunks', after: 'v-11', q: q(`
+VLAN هي | broadcast domain | collision domain | routing protocol
+الـ VLANs متخزنة في | vlan.dat | startup-config | ROM
+VLAN الافتراضية | 1 | 10 | 4094
+VTP client | ميقدرش يعمل VLAN | يعمل VLAN محلي | مبيتزامنش
+أخطر حاجة في VTP | revision أعلى يمسح الـ VLANs | يبطّأ الشبكة | يقفل الـ ports
+transparent | يمرر الإعلانات ومايتزامنش | يرمي الإعلانات | يمسح VLANs
+802.1Q | يضيف tag | يشفر الفريم | يعمل NAT
+dynamic auto مع dynamic auto | access | trunk | error
+dynamic desirable مع auto | trunk | access | مقفول
+يقفل DTP على trunk | switchport nonegotiate | switchport mode trunk | no vtp
+native VLAN | من غير tag | مشفرة | للصوت بس
+voice VLAN | switchport voice vlan 101 | switchport mode voice | vtp voice
+PAgP | خاص بـ Cisco | معيار IEEE | manual
+LACP passive مع passive | مفيش channel | channel شغال | trunk
+تعديلات الـ channel على | Port-channel | كل port لوحده | VLAN 1
+قبل L3 channel | no switchport | switchport mode trunk | vtp off
+(SU) معناها | Layer2 وشغال | suspended | Layer3 واقف
+trunk شغال و VLAN مش معدية | allowed VLANs | duplex | DNS`),
+  task: 'سويتشين. اعمل VLAN 10 و 20، وقسّم ports، واعمل LACP بلينكين بينهم trunk مسموح فيه 10 و 20 بس، و native 99. جرّبها في Packet Tracer.',
+  answer: 'vlan 10 > vlan 20 > vlan 99 > interface fa0/1 > switchport mode access > switchport access vlan 10 > interface range gi0/1 - 2 > channel-group 1 mode active > interface port-channel 1 > switchport trunk encapsulation dot1q (لو الموديل محتاجها) > switchport mode trunk > switchport trunk native vlan 99 > switchport trunk allowed vlan 10,20',
+});

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>امتحان 6: VLANs و Trunks</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="exam-6">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>امتحان 6: VLANs و Trunks</h1>
+<div class="box nohl"><p id="best"></p><div id="exam"></div></div>
+<div class="box nohl"><h2>💻 سؤال عملي</h2><p>سويتشين. اعمل VLAN 10 و 20، وقسّم ports، واعمل LACP بلينكين بينهم trunk مسموح فيه 10 و 20 بس، و native 99. جرّبها في Packet Tracer.</p><details><summary>اعرض الحل بعد ما تحاول</summary><p>vlan 10 &gt; vlan 20 &gt; vlan 99 &gt; interface fa0/1 &gt; switchport mode access &gt; switchport access vlan 10 &gt; interface range gi0/1 - 2 &gt; channel-group 1 mode active &gt; interface port-channel 1 &gt; switchport trunk encapsulation dot1q (لو الموديل محتاجها) &gt; switchport mode trunk &gt; switchport trunk native vlan 99 &gt; switchport trunk allowed vlan 10,20</p></details></div>
+<nav class="pages"><a href="index.html">الفهرس</a></nav>
+</main>
+<script>window.EXAM=[["VLAN هي",["broadcast domain","collision domain","routing protocol"]],["الـ VLANs متخزنة في",["vlan.dat","startup-config","ROM"]],["VLAN الافتراضية",["1","10","4094"]],["VTP client",["ميقدرش يعمل VLAN","يعمل VLAN محلي","مبيتزامنش"]],["أخطر حاجة في VTP",["revision أعلى يمسح الـ VLANs","يبطّأ الشبكة","يقفل الـ ports"]],["transparent",["يمرر الإعلانات ومايتزامنش","يرمي الإعلانات","يمسح VLANs"]],["802.1Q",["يضيف tag","يشفر الفريم","يعمل NAT"]],["dynamic auto مع dynamic auto",["access","trunk","error"]],["dynamic desirable مع auto",["trunk","access","مقفول"]],["يقفل DTP على trunk",["switchport nonegotiate","switchport mode trunk","no vtp"]],["native VLAN",["من غير tag","مشفرة","للصوت بس"]],["voice VLAN",["switchport voice vlan 101","switchport mode voice","vtp voice"]],["PAgP",["خاص بـ Cisco","معيار IEEE","manual"]],["LACP passive مع passive",["مفيش channel","channel شغال","trunk"]],["تعديلات الـ channel على",["Port-channel","كل port لوحده","VLAN 1"]],["قبل L3 channel",["no switchport","switchport mode trunk","vtp off"]],["(SU) معناها",["Layer2 وشغال","suspended","Layer3 واقف"]],["trunk شغال و VLAN مش معدية",["allowed VLANs","duplex","DNS"]]]</script>
+<script src="study.js"></script>
+</body>
+</html>

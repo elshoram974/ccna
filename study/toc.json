@@ -1,0 +1,186 @@
+[
+ [
+  "الوحدة 1: Introduction",
+  [
+   "How to study cisco and networking",
+   "How to study for cisco ccna r_s",
+   "How to take networking notes",
+   "Recommended lab equipment for cisco ccna",
+   "What is networking"
+  ]
+ ],
+ [
+  "الوحدة 3: Spanning-Tree",
+  [
+   "Introduction to spanning-tree",
+   "Per vlan spanning tree (pvst)",
+   "Spanning tree port states",
+   "Spanning-tree root bridge configuration",
+   "Spanning-tree cost calculation",
+   "Cisco portfast configuration",
+   "Rapid spanning-tree (rstp)",
+   "Rapid spanning-tree configuration",
+   "Spanning-tree bpduguard"
+  ]
+ ],
+ [
+  "الوحدة 3: Wireless",
+  [
+   "Cisco wireless ap modes",
+   "Cisco wireless lan controller (wlc) basic configuration",
+   "Cisco wireless network architectures",
+   "Cisco wlc deployment models",
+   "Cisco wlc wpa2 psk authentication",
+   "Introduction to wireless lan",
+   "Introduction to wireless networks",
+   "Introduction to wireless security",
+   "Wi-fi protected access (wpa)",
+   "Wireless authentication methods",
+   "Wireless encryption and integrity",
+   "Wireless lan 802.11 service sets"
+  ]
+ ],
+ [
+  "الوحدة 4: IP Connectivity",
+  [
+   "Cisco ios router basic configuration",
+   "Introduction to metro ethernet",
+   "Introduction to routers and routing",
+   "Introduction to wans (wide area network)",
+   "Basics of binary numbers",
+   "Classless interdomain routing (cidr)",
+   "Create a subnetting cheat sheet",
+   "Hexadecimal to decimal and binary",
+   "Route summarization",
+   "Subnetting in binary",
+   "Subnetting in decimal (fast way)",
+   "Variable length subnet mask (vlsm)",
+   "What is subnetting_",
+   "Create a subnetting cheat sheet",
+   "Floating static route",
+   "How to configure router on a stick",
+   "Intervlan routing",
+   "Introduction to administrative distance",
+   "Introduction to route summarization",
+   "Ip routing explained",
+   "Static route on cisco ios router",
+   "Traceroute",
+   "What is a default gateway",
+   "Basic ospf configuration",
+   "How to configure ospf default route",
+   "Introduction to ospf",
+   "Ospf dr_bdr election explained",
+   "Ospf hello and dead interval",
+   "Ospf multi-area configuration",
+   "Ospf packets and neighbor discovery",
+   "Ospf passive interface",
+   "Ospf reference bandwidth",
+   "Ospf router id",
+   "Troubleshooting ospf neighbor adjacency",
+   "Introduction to gateway redundancy"
+  ]
+ ],
+ [
+  "الوحدة 5: IP Services",
+  [
+   "Cisco ios dhcp relay agent",
+   "Dhcp client on cisco ios",
+   "How to configure dhcp server on cisco ios",
+   "Introduction to dhcp",
+   "How to configure snmpv2 on cisco ios router",
+   "How to configure snmpv3 on cisco ios router",
+   "Introduction to snmp",
+   "Cisco ios dynamic nat configuration",
+   "How to configure pat on cisco ios router",
+   "Introduction to nat and pat",
+   "Static nat on cisco ios",
+   "Troubleshooting nat _ pat",
+   "Introduction to qos (quality of service)",
+   "Ip precedence and dscp values",
+   "Qos classification on cisco ios router",
+   "Qos marking on cisco ios router",
+   "Qos traffic policing explained",
+   "Qos traffic shaping explained",
+   "Qos trust boundary on cisco switches",
+   "Wred (weighted random early detection)"
+  ]
+ ],
+ [
+  "الوحدة 6: IPv6",
+  [
+   "Cisco dhcpv6 server configuration",
+   "How to configure ipv6 static route",
+   "How to find ipv6 prefix",
+   "Introduction to ipv6",
+   "Ipv6 address assignment example",
+   "Ipv6 address types",
+   "Ipv6 eui-64 explained",
+   "Ipv6 neighbor discovery protocol",
+   "Ipv6 solicited node multicast address",
+   "Ipv6 summarization example",
+   "Shortening ipv6 addresses",
+   "Stateless autoconfiguration for ipv6"
+  ]
+ ],
+ [
+  "الوحدة 7: Security Fundamentals",
+  [
+   "Cisco ios time based access-list",
+   "Extended access-list example on cisco router",
+   "Introduction to cisco ios access-lists",
+   "Standard access-list example on cisco router",
+   "Wildcard bits explained",
+   "Aaa and 802.1x authentication",
+   "Aaa authentication on cisco ios",
+   "Aaa configuration on cisco switch",
+   "Arp poisoning",
+   "Dai (dynamic arp inspection)",
+   "Dhcp snooping",
+   "How to configure port-security on cisco switch",
+   "Introduction to firewalls",
+   "Introduction to vpns"
+  ]
+ ],
+ [
+  "الوحدة 8: Network Management",
+  [
+   "Cisco ios filesystem",
+   "Cisco ios router password recovery",
+   "Cisco ios syslog messages",
+   "Cisco ios telnet server and client",
+   "Cisco network time protocol (ntp)",
+   "Configuration register on cisco ios",
+   "How to configure ssh on cisco ios",
+   "How to upgrade cisco ios image",
+   "Introduction to cdp (cisco discovery protocol)",
+   "Link layer discovery protocol (lldp)"
+  ]
+ ],
+ [
+  "الوحدة 9: Network Design",
+  [
+   "Cisco campus network design basics",
+   "Spine and leaf architecture"
+  ]
+ ],
+ [
+  "الوحدة 10: Automation and Programmability",
+  [
+   "Configuration management tools and version control systems",
+   "Data models and structures",
+   "Device programmability",
+   "Introduction to rest api",
+   "Introduction to sd-access",
+   "Introduction to sdn (software defined networking)",
+   "Introduction to sdn opendaylight"
+  ]
+ ],
+ [
+  "الوحدة 11: Cloud Computing",
+  [
+   "Cloud connectivity",
+   "Compute virtualization (containers and virtual machines)",
+   "Introduction to cloud computing"
+  ]
+ ]
+]

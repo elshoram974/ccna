@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 9: مقدمة الـ VLANs</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="v-01">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 9: مقدمة الـ VLANs</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="problem" id="problem"><h2>المشكلة</h2><p>شركة كل قسم فيها على سويتش. المشاكل:</p><ul><li>أي <bdi><code>broadcast</code></bdi> أو <bdi><code>unknown unicast</code></bdi> بيلف <b>الشبكة كلها</b>.</li><li>لو سويتش في النص وقع، اللي وراه يتعزلوا.</li><li>الكل بيعدي على نفس الطريق: أداء أقل.</li><li>الأمان ضعيف، والـ <bdi><code>MAC</code></bdi> سهل يتزور.</li></ul></section>
+<section data-sec="vlan" id="vlan"><h2>الحل</h2><p><bdi><code>VLAN</code></bdi> = سويتش افتراضي جوه السويتش. <b>كل VLAN = broadcast domain لوحده</b>.</p><table><tr><th>Physical topology</th><th>Logical topology</th></tr><tr><td>الكابلات متوصلة إزاي</td><td>إحنا قسمناها إزاي</td></tr></table><ul><li>الـ broadcast يفضل جوه الـ VLAN.</li><li>أجهزة VLANs مختلفة <b>مبتتكلمش إلا بـ router</b>.</li><li>أعضاء الـ VLAN ممكن يبقوا في أدوار مختلفة.</li></ul><figure><svg viewBox="0 0 360 168" width="360" role="img"><rect x="30" y="0" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="27" text-anchor="middle" direction="ltr">VLAN 10 Research</text><path d="M180 46v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="62" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="89" text-anchor="middle" direction="ltr">Router (needed between VLANs)</text><path d="M180 108v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="124" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="151" text-anchor="middle" direction="ltr">VLAN 20 Sales</text></svg><figcaption>بين VLAN و VLAN لازم routing</figcaption></figure></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>3 VLANs = كام broadcast domain؟</b></p><button type="button">3</button><button type="button">1</button><button type="button">بعدد الأجهزة</button><p class="why" hidden>✅ </p></div></div>
+<nav class="pages"><a href="u3-08b.html">السابقة</a><a href="v-02.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["VLAN؟","broadcast domain منطقي على السويتش"],["VLAN 10 تكلم VLAN 20 بإيه؟","Router"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

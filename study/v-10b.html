@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 18 — حصة 2: التأكد و Load Balancing</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="v-10b">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 18 — حصة 2: التأكد و Load Balancing</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="ver" id="ver"><h2>التأكد</h2><pre dir="ltr">SW1# show etherchannel summary
+Flags: P - bundled, S - Layer2, R - Layer3, U - in use
+Group  Port-channel  Protocol    Ports
+1      Po1(SU)       LACP        Gi0/1(P) Gi0/2(P)
+
+SW1# show etherchannel 1 port-channel
+SW1# show interfaces gi0/1 etherchannel
+SW1# show interfaces port-channel 1</pre><p><bdi><code>Po1(SU)</code></bdi> = Layer 2 وشغال. <bdi><code>(P)</code></bdi> = العضو داخل. لو manual، عمود البروتوكول <bdi><code>-</code></bdi>.</p></section>
+<section data-sec="lb" id="lb"><h2>Load Balancing</h2><pre dir="ltr">SW1# show etherchannel load-balance
+  src-mac
+
+SW2(config)# port-channel load-balance ?
+  src-mac dst-mac src-dst-mac src-ip dst-ip src-dst-ip</pre><p>بـ <bdi><code>src-mac</code></bdi>، كل ترافيك نفس المصدر على لينك واحد. SW2 وراه <b>راوتر واحد</b> (MAC واحد): لينك هيفضل فاضي. الحل:</p><pre dir="ltr">SW2(config)# port-channel load-balance dst-mac</pre></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>الافتراضي في المثال؟</b></p><button type="button">src-mac</button><button type="button">dst-ip</button><button type="button">round robin</button><p class="why" hidden>✅ </p></div></div>
+<nav class="pages"><a href="v-10a.html">السابقة</a><a href="v-11.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["(P) و (SU)؟","bundled / Layer2 شغال"],["راوتر واحد ورا السويتش؟","dst-mac"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

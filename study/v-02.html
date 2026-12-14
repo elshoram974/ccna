@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 10: إعداد VLAN على السويتش</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="v-02">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 10: إعداد VLAN على السويتش</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="def" id="def"><h2>الوضع الافتراضي</h2><pre dir="ltr">SW1# show vlan
+1    default              active     Fa0/1, Fa0/2, ... Gi0/2
+1002 fddi-default         act/unsup
+1003 token-ring-default   act/unsup
+1004 fddinet-default      act/unsup
+1005 trnet-default        act/unsup</pre><p>كل الـ ports في <bdi><code>VLAN 1</code></bdi>. معلومات الـ VLANs متخزنة في <bdi><code>vlan.dat</code></bdi> على الـ flash، مش في startup-config.</p></section>
+<section data-sec="make" id="make"><h2>إنشاء وتعيين</h2><pre dir="ltr">SW1(config)# vlan 50
+SW1(config-vlan)# name Computers
+SW1(config-vlan)# exit
+SW1(config)# interface fa0/1
+SW1(config-if)# switchport mode access
+SW1(config-if)# switchport access vlan 50</pre><p><bdi><code>name</code></bdi> اختياري. كرر لـ <bdi><code>fa0/2</code></bdi>، وبعدين <bdi><code>ping</code></bdi> بين الجهازين.</p></section>
+<section data-sec="ver" id="ver"><h2>التأكد</h2><pre dir="ltr">SW1# show vlan
+50   Computers  active  Fa0/1, Fa0/2
+
+SW1# show interfaces fa0/1 switchport
+Administrative Mode: static access
+Operational Mode: static access
+Negotiation of Trunking: Off
+Access Mode VLAN: 50 (Computers)</pre><p class="tip"><bdi><code>Administrative</code></bdi> = اللي إنت ضبطته. <bdi><code>Operational</code></bdi> = اللي شغال فعلًا.</p></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>VLAN الافتراضية؟</b></p><button type="button">1</button><button type="button">0</button><button type="button">1002</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>يمسح كل الـ VLANs؟</b></p><button type="button">delete flash:vlan.dat</button><button type="button">write erase</button><button type="button">no vlan 1</button><p class="why" hidden>✅ </p></div></div>
+<nav class="pages"><a href="v-01.html">السابقة</a><a href="v-03a.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["VLANs متخزنة فين؟","vlan.dat"],["أمر وضع port في VLAN 50؟","switchport access vlan 50"],["يعرض الـ ports لكل VLAN؟","show vlan"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

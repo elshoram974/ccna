@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 15: Native VLAN</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="v-07">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<h1>الدرس 15: Native VLAN</h1>
+<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="what" id="what"><h2>يعني إيه</h2><p>الـ <bdi><code>Native VLAN</code></bdi> على trunk <bdi><code>802.1Q</code></bdi> بتتبعت <b>من غير tag</b>. ولو فريم وصل من غير tag، السويتش يحسبه منها. الافتراضي <bdi><code>VLAN 1</code></bdi>، ولازم <b>تتطابق على الطرفين</b>.</p><p>بروتوكولات إدارة زي <bdi><code>CDP</code></bdi> بتعدي عليها.</p></section>
+<section data-sec="cfg" id="cfg"><h2>تغييرها</h2><p>للأمان غيّرها من 1:</p><pre dir="ltr">SW1(config)# interface fa0/24
+SW1(config-if)# switchport trunk native vlan 10
+SW1# show interfaces fa0/24 trunk
+... Native vlan 10</pre><p>ولو عايزها هي كمان تتعلّم بـ tag:</p><pre dir="ltr">SW1(config)# vlan dot1q tag native</pre></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>فريم من غير tag وصل على trunk؟</b></p><button type="button">يتحسب على native VLAN</button><button type="button">يترمي دايمًا</button><button type="button">يتحسب VLAN 1002</button><p class="why" hidden>✅ </p></div></div>
+<nav class="pages"><a href="v-06.html">السابقة</a><a href="v-08.html">التالية</a></nav>
+</main>
+<script>window.CARDS=[["Native VLAN؟","من غير tag"],["الافتراضية؟","1"],["يغيرها؟","switchport trunk native vlan 10"]]</script>
+<script src="study.js"></script>
+</body>
+</html>

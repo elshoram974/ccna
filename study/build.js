@@ -80,8 +80,9 @@ const pages = [
   },
 ];
 
-pages.push(...require('./content-a.js')(helpers), ...require('./content-b.js')(helpers), ...require('./content-c.js')(helpers));
-const units = { '01-1': 'الوحدة 2: Network Fundamentals', 'u3-01': 'الوحدة 3: Network Access (LAN)' };
+pages.push(...require('./content-a.js')(helpers), ...require('./content-b.js')(helpers), ...require('./content-c.js')(helpers), ...require('./content-d.js')(helpers));
+const units = { '01-1': 'الوحدة 2: Network Fundamentals', 'u3-01': 'الوحدة 3: Network Access (LAN)', 'v-01': 'الوحدة 3: VLANs و Trunks' };
+const pending = require('./toc.json').map(([title, list]) => `<details class="box"><summary>${title} (${list.length}) — لسه</summary><ul dir="ltr">${list.map(n => `<li>${n.replace(/&/g, '&amp;')}</li>`).join('')}</ul></details>`).join('\n');
 const exams = require('./content-exams.js');
 
 const shell = (page, title, body, extra = '') => `<!doctype html>
@@ -124,6 +125,8 @@ const row = p => `<div class="box"><a class="lesson" href="${p.id}.html"><span>$
 const examRow = e => `<div class="box" style="border-color:#e8a317"><a class="lesson" href="${e.id}.html"><span>📝 ${e.title}</span><span data-best="${e.id}"></span></a></div>`;
 fs.writeFileSync(out('index.html'), shell('index', 'مذاكرة CCNA', `<h1>مذاكرة CCNA</h1>
 ${pages.map(p => (units[p.id] ? `<h2 dir="auto">${units[p.id]}</h2>` : '') + row(p) + exams.filter(e => e.after === p.id).map(examRow).join('')).join('\n')}
+<h2>باقي الكورس</h2>
+<div class="nohl">${pending}</div>
 <div class="box"><p><a href="../index.html">النسخة القديمة من الدروس</a></p></div>
 <div class="box nohl" id="notebook"><h2>📒 مذكرتي: التظليل والملاحظات</h2></div>`));
 console.log('built', pages.length, 'pages', exams.length, 'exams');

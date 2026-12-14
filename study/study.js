@@ -171,6 +171,53 @@
     showBest(); start();
   }
 
+  // remember where the reader stopped
+  if (page !== 'index') { db.last = page; save(); }
+
+  // index: progress marks, resume button, search
+  function marks() {
+    $$('[data-best]').forEach(s => { const v = (db.best || {})[s.dataset.best]; s.textContent = v === undefined ? '' : 'أحسن: ' + v; s.parentElement.classList.toggle('done', v !== undefined); });
+    $$('[data-count]').forEach(a => {
+      const n = Object.keys(db.done).filter(k => db.done[k] && k.startsWith(a.dataset.count + '#')).length, total = +a.dataset.total;
+      a.classList.toggle('done', n >= total);
+      a.classList.toggle('part', n > 0 && n < total);
+      $('small', a).textContent = n > 0 && n < total ? n + ' / ' + total : '';
+    });
+    $$('[data-unit]').forEach(s => {
+      const all = $$('[data-count]', s.closest('details'));
+      s.textContent = 'خلصت ' + all.filter(a => a.classList.contains('done')).length + ' من ' + all.length;
+    });
+    const all = $$('[data-count]'), n = all.filter(a => a.classList.contains('done')).length;
+    if (!all.length) return;
+    $('#overall').textContent = 'خلصت ' + n + ' من ' + all.length + ' صفحة';
+    $('.meter div').style.width = n / all.length * 100 + '%';
+  }
+  if (page === 'index') {
+    const last = db.last && $$('a.row').find(a => a.getAttribute('href') === db.last + '.html');
+    if (last) {
+      $('#resume').href = last.href;
+      $('#resume').textContent = '▶ كمّل: ' + $('span', last).textContent;
+      last.classList.add('here');
+    }
+    const target = (location.hash && $(location.hash)) || (last && last.closest('details'));
+    if (target) { target.open = true; if (location.hash) target.scrollIntoView(); }
+    const units = $$('details.unit');
+    let before = null;
+    $('#search').addEventListener('input', ev => {
+      const q = ev.target.value.trim().toLowerCase();
+      if (q && !before) before = units.map(u => u.open);
+      units.forEach((u, i) => {
+        let found = 0;
+        $$('.row', u).forEach(r => { const hit = !q || r.textContent.toLowerCase().includes(q); r.hidden = !hit; if (hit) found++; });
+        $$('h3', u).forEach(h => h.hidden = !!q);
+        u.hidden = !!q && !found;
+        if (q) u.open = found > 0; else if (before) u.open = before[i];
+      });
+      if (!q) before = null;
+      $('#nothing').hidden = units.some(u => !u.hidden);
+    });
+  }
+
   // notebook and backup on the index page
   const nb = $('#notebook');
   if (nb) {
@@ -181,11 +228,7 @@
       for (const [p, byBlock] of Object.entries(db.hl)) for (const hs of Object.values(byBlock)) for (const h of hs) add(p, h[3], h[2]);
       for (const [id, n] of Object.entries(db.notes)) add(id, '📝 ' + n.title + ': ' + n.text, '');
       if (!list.children.length) list.append(el('p', {}, 'لسه فاضية. ظلّل كلام أو اكتب ملاحظة جوه أي حصة.'));
-      $$('[data-best]').forEach(s => { const v = (db.best || {})[s.dataset.best]; s.textContent = v === undefined ? '' : 'أحسن: ' + v; });
-      $$('[data-count]').forEach(s => {
-        const n = Object.keys(db.done).filter(k => db.done[k] && k.startsWith(s.dataset.count + '#')).length;
-        s.textContent = n + ' / ' + s.dataset.total;
-      });
+      marks();
     };
     const out = el('button', { type: 'button' }, 'نزّل نسخة من مذكرتي');
     out.onclick = () => { const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify(db)], { type: 'application/json' })), download: 'ccna-study-backup.json' }); a.click(); };

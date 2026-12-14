@@ -10,8 +10,8 @@
 <body data-page="u3-08a">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<h1>الدرس 8 — حصة 1: أعطال Speed و Duplex</h1>
-<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>Network Access (LAN)</bdi></p><h1>الدرس 8 — حصة 1: أعطال Speed و Duplex</h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
 <section data-sec="start" id="start"><h2>أول خطوة</h2><p>ping فاشل بين جهازين على سويتش؟ ابدأ بالـ interfaces.</p><pre dir="ltr">SW1# show ip interface brief
 SW1# show interfaces fa0/1
 FastEthernet0/1 is down, line protocol is down (notconnect)
@@ -24,7 +24,7 @@ SW1(config-if)# speed auto
 <section data-sec="cnt" id="cnt"><h2>عدادات تبص عليها</h2><table><tr><th>العداد</th><th>غالبًا</th></tr><tr><td><bdi><code>CRC</code></bdi> / <bdi><code>input errors</code></bdi></td><td>كابل وحش أو تشويش</td></tr><tr><td><bdi><code>collisions</code></bdi> / <bdi><code>late collision</code></bdi></td><td>مشكلة duplex</td></tr><tr><td><bdi><code>runts</code></bdi> / <bdi><code>giants</code></bdi></td><td>فريمات أصغر أو أكبر من الطبيعي</td></tr></table></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
 <div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>status: administratively down، الحل؟</b></p><button type="button">no shutdown</button><button type="button">duplex auto</button><button type="button">غير الكابل</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>CRC بيزيد؟</b></p><button type="button">كابل أو تشويش</button><button type="button">DNS</button><button type="button">VLAN</button><p class="why" hidden>✅ </p></div></div>
-<nav class="pages"><a href="u3-07.html">السابقة</a><a href="u3-08b.html">التالية</a></nav>
+<nav class="pages"><a class="prev" href="u3-07.html"><small>→ السابق</small><span>الدرس 7: أشكال الشبكات</span></a><a class="next" href="u3-08b.html"><small>التالي ←</small><span>الدرس 8 — حصة 2: err-disabled و Encapsulation</span></a></nav>
 </main>
 <script>window.CARDS=[["down/down؟","طبقة 1"],["up/down؟","طبقة 2"],["late collision؟","duplex mismatch غالبًا"],["يظبط السرعة تلقائي؟","speed auto"]]</script>
 <script src="study.js"></script>

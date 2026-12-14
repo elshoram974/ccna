@@ -10,10 +10,10 @@
 <body data-page="exam-8">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<h1>امتحان 8: Wireless</h1>
+<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>Wireless</bdi></p><h1>امتحان 8: Wireless</h1>
 <div class="box nohl"><p id="best"></p><div id="exam"></div></div>
 <div class="box nohl"><h2>💻 سؤال عملي</h2><p>شركة عايزة شبكتين: Staff على VLAN 20 و Guest على VLAN 30، وWLC واحد IP 192.168.10.100 على VLAN 10. حدد: نوع port السويتش للـ WLC وللـ AP، وكام SSID وكام dynamic interface، ونوع الأمان المناسب لكل شبكة.</p><details><summary>اعرض الحل بعد ما تحاول</summary><p>port الـ WLC: trunk فيه 10 و 20 و 30. port الـ AP: access في VLAN 10 مع portfast. 2 SSID و 2 dynamic interface (20 و 30). Staff: WPA2 أو WPA3 Enterprise (802.1X + RADIUS). Guest: PSK أو open مع web authentication، على VLAN محدودة.</p></details></div>
-<nav class="pages"><a href="index.html">الفهرس</a></nav>
+<nav class="pages"><a class="prev" href="w-12.html"><small>→ السابق</small><span>الدرس 40: WPA2-PSK على الـ WLC</span></a><a class="next" href="g-01.html"><small>التالي ←</small><span>الدرس 41: الراوتر والـ Routing</span></a></nav>
 </main>
 <script>window.EXAM=[["Wi-Fi بيستخدم",["CSMA/CA","CSMA/CD","Token passing"]],["قنوات 2.4 غير المتداخلة",["1 و 6 و 11","1 و 2 و 3","2 و 7 و 12"]],["أقصى سرعة 802.11b",["11 Mbit","54 Mbit","600 Mbit"]],["معيار Wi-Fi من IEEE",["802.11","802.3","802.1Q"]],["BSSID هو",["MAC راديو الـ AP","اسم الشبكة","IP الـ AP"]],["شبكة ad hoc",["IBSS","BSS","ESS"]],["كذا AP بنفس SSID",["ESS","IBSS","BSA"]],["في split-MAC التشفير في",["AP","WLC","RADIUS"]],["CAPWAP control port",["UDP 5246","TCP 443","UDP 67"]],["lightweight AP يتوصل بـ",["access port","trunk port","console"]],["وضع AP لفرع بعيد",["FlexConnect","Local","Sniffer"]],["أقصى APs لـ Embedded WLC",["200","6000","100"]],["الـ supplicant هو",["جهاز المستخدم","RADIUS","الـ WLC"]],["شهادة على السيرفر والأجهزة",["EAP-TLS","PEAP","LEAP"]],["WPA2 بيشفر بـ",["AES-CCMP","RC4","DES"]],["TKIP مبني على",["RC4","AES","3DES"]],["WPA3 Personal authentication",["SAE","open","WEP shared key"]],["MIC وظيفته",["يكشف التعديل","يشفر","يوزع IP"]],["إخفاء SSID",["مش حماية حقيقية","أقوى حماية","بيشفر البيانات"]],["dynamic interface على WLC",["يربط WLAN بـ VLAN","للدخول بـ SSH","يوصل الـ APs"]]]</script>
 <script src="study.js"></script>

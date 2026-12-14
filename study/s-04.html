@@ -10,8 +10,8 @@
 <body data-page="s-04">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<h1>الدرس 23: اختيار الـ Root Bridge</h1>
-<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>Spanning-Tree</bdi></p><h1>الدرس 23: اختيار الـ Root Bridge</h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
 <section data-sec="check" id="check"><h2>مين الـ root دلوقتي</h2><pre dir="ltr">SW1# show spanning-tree bridge detail
 VLAN0010
   Bridge ID  Priority 32778  (priority 32768 sys-id-ext 10)
@@ -23,7 +23,7 @@ spanning-tree vlan 10 priority 24576</pre><p class="tip"><bdi><code>root primary
 SW3(config)# spanning-tree vlan 30 priority 0</pre><ul><li>من <bdi><code>0</code></bdi> لـ <bdi><code>61440</code></bdi>.</li><li>لازم مضاعفات <b>4096</b>.</li><li><bdi><code>priority 0</code></bdi> في VLAN 20 هتظهر <bdi><code>20</code></bdi>، عشان بيتجمع عليها رقم الـ VLAN.</li><li>تقدر تكتب range: <bdi><code>spanning-tree vlan 10-30 priority 4096</code></bdi>.</li></ul></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
 <div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>قيمة priority صح؟</b></p><button type="button">8192</button><button type="button">5000</button><button type="button">65535</button><p class="why" hidden>✅ مضاعفات 4096.</p></div><div class="quiz"><p><b>priority 0 على VLAN 30 تظهر؟</b></p><button type="button">30</button><button type="button">0</button><button type="button">32798</button><p class="why" hidden>✅ 0 + 30.</p></div><div class="quiz"><p><b>تخلي SW1 root لـ VLAN 10؟</b></p><button type="button">spanning-tree vlan 10 root primary</button><button type="button">spanning-tree root vlan 10</button><button type="button">vlan 10 root SW1</button><p class="why" hidden>✅ </p></div></div>
-<nav class="pages"><a href="s-03.html">السابقة</a><a href="s-05.html">التالية</a></nav>
+<nav class="pages"><a class="prev" href="s-03.html"><small>→ السابق</small><span>الدرس 22: حالات الـ Port</span></a><a class="next" href="s-05.html"><small>التالي ←</small><span>الدرس 24: حساب الـ Cost</span></a></nav>
 </main>
 <script>window.CARDS=[["root primary بيحط؟","24576 غالبًا"],["root secondary؟","28672"],["priority مضاعفات؟","4096"],["أقل وأعلى priority؟","0 و 61440"]]</script>
 <script src="study.js"></script>

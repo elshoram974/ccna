@@ -10,8 +10,8 @@
 <body data-page="11-3">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<h1>الدرس 11 — حصة 3: SSH و AAA وتحصين الجهاز</h1>
-<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<p class="crumb nohl"><a href="index.html#u2">📚 الفهرس</a> ‹ الوحدة 2</p><h1>الدرس 11 — حصة 3: SSH و AAA وتحصين الجهاز</h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
 <section data-sec="vty" id="vty"><h2>VTY و SSH</h2><p>الإدارة عن بعد على خطوط <bdi><code>VTY</code></bdi> (غالبًا 16: من 0 لـ 15). من غير باسورد أو مصادقة، الجهاز <b>بيرفض</b> الاتصال.</p><pre dir="ltr">Switch(config)# hostname SW1
 SW1(config)# ip domain-name mynetwork.com
 SW1(config)# username admin secret StrongPass123
@@ -27,7 +27,7 @@ Switch(config-server-tacacs)# key MySecretKey123</pre></section>
 <section data-sec="harden" id="harden"><h2>قائمة التحصين</h2><ol><li><bdi><code>enable algorithm-type sha256 secret <pass></code></bdi></li><li><bdi><code>username <user> algorithm-type sha256 secret <pass></code></bdi></li><li><bdi><code>line con 0</code></bdi> ثم <bdi><code>login local</code></bdi></li><li><bdi><code>line vty 0 15</code></bdi> ثم <bdi><code>transport input ssh</code></bdi> و <bdi><code>login local</code></bdi></li><li><bdi><code>service password-encryption</code></bdi></li></ol><p>وأهم حاجة باسورد طويلة: حروف كبيرة وصغيرة وأرقام ورموز.</p></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
 <div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>تسمح بـ SSH بس؟</b></p><button type="button">transport input ssh</button><button type="button">login local</button><button type="button">ip ssh version 2</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>بيشفر المحتوى كله؟</b></p><button type="button">TACACS+</button><button type="button">RADIUS</button><button type="button">Telnet</button><p class="why" hidden>✅ </p></div></div>
-<nav class="pages"><a href="11-2.html">السابقة</a><a href="u3-01.html">التالية</a></nav>
+<nav class="pages"><a class="prev" href="11-2.html"><small>→ السابق</small><span>الدرس 11 — حصة 2: حماية Enable وأنواع التشفير</span></a><a class="next" href="exam-4.html"><small>التالي ←</small><span>📝 امتحان 4: الدروس 10 و 11</span></a></nav>
 </main>
 <script>window.CARDS=[["Telnet و SSH ports؟","23 و 22"],["AAA؟","Authentication, Authorization, Accounting"],["TACACS+ نقل وتشفير؟","TCP 49 والمحتوى كله"],["RADIUS نقل وتشفير؟","UDP 1812/1813 والباسورد بس"]]</script>
 <script src="study.js"></script>

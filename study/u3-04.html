@@ -10,14 +10,14 @@
 <body data-page="u3-04">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<h1>الدرس 4: Broadcast Domain</h1>
-<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>Network Access (LAN)</bdi></p><h1>الدرس 4: Broadcast Domain</h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
 <section data-sec="bc" id="bc"><h2>Broadcast</h2><p>حاجة الكل بيستقبلها. السويتش يطلعها من <b>كل الـ ports إلا اللي جت منه</b>. مثال: <bdi><code>ARP Request</code></bdi> والـ destination فيه <bdi><code>FF:FF:FF:FF:FF:FF</code></bdi>.</p><p>والسويتش بيعمل flood كمان لو لسه مش عارف الـ MAC المطلوب.</p></section>
 <section data-sec="dom" id="dom"><h2>Broadcast Domain</h2><p>مجموعة الأجهزة اللي بتستقبل broadcast بعضها.</p><table><tr><th>الجهاز</th><th>بيمرر broadcast؟</th></tr><tr><td>Hub / Switch</td><td>أيوه</td></tr><tr><td><b>Router</b></td><td><b>لأ</b>، بيقسم الـ domain</td></tr><tr><td><bdi><code>VLAN</code></bdi> على switch</td><td>كل VLAN domain لوحدها</td></tr></table><p>مثلًا: ports 1-9 في VLAN و 10-19 في VLAN تانية، ميتكلموش مع بعض من غير routing. افتراضيًا كل الـ ports في <bdi><code>VLAN 1</code></bdi>.</p></section>
 <section data-sec="why" id="why"><h2>ليه نصغّرها؟</h2><p>الـ broadcast بيضيّع bandwidth، وكل جهاز لازم يشغل الـ CPU يبص فيه حتى لو مش ليه. من 1 لـ 1000 جهاز في domain عادي دلوقتي، بس جهاز واحد بيبعت كتير يأثر على الكل.</p></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
 <div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>Router بـ 3 interfaces مستخدمة، كام broadcast domain؟</b></p><button type="button">3</button><button type="button">1</button><button type="button">0</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>Switch من غير VLANs، كام broadcast domain؟</b></p><button type="button">1</button><button type="button">بعدد الـ ports</button><button type="button">2</button><p class="why" hidden>✅ </p></div></div>
-<nav class="pages"><a href="u3-03.html">السابقة</a><a href="u3-05.html">التالية</a></nav>
+<nav class="pages"><a class="prev" href="u3-03.html"><small>→ السابق</small><span>الدرس 3: Collision Domain</span></a><a class="next" href="u3-05.html"><small>التالي ←</small><span>الدرس 5: السويتش بيتعلم MAC إزاي</span></a></nav>
 </main>
 <script>window.CARDS=[["مين بيقسم broadcast domain؟","Router و VLAN"],["السويتش بيعمل إيه في broadcast؟","flood لكل الـ ports إلا المصدر"],["VLAN الافتراضية؟","1"]]</script>
 <script src="study.js"></script>

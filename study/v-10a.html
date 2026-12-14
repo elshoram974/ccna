@@ -10,8 +10,8 @@
 <body data-page="v-10a">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<h1>الدرس 18 — حصة 1: EtherChannel</h1>
-<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>VLANs و Trunks</bdi></p><h1>الدرس 18 — حصة 1: EtherChannel</h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
 <section data-sec="why" id="why"><h2>الفكرة</h2><p>لينك 1G بين سويتشين وإنت محتاج 1.4G. لو حطيت لينكين عاديين، <bdi><code>spanning-tree</code></bdi> هيقفل واحد. <bdi><code>EtherChannel</code></bdi> يدمجهم في <b>لينك منطقي واحد</b> (<bdi><code>Port-channel</code></bdi>).</p><ul><li>load balancing واحتياط.</li><li>الـ flow الواحد مبيعديش سرعة لينك واحد (حارات زيادة، مش سرعة أعلى).</li><li>لحد 16 port في المجموعة (<bdi><code>LACP</code></bdi>)، 8 شغالين.</li></ul><p><b>لازم يتطابقوا:</b> speed، duplex، وضع (access/trunk)، native و allowed VLANs.</p></section>
 <section data-sec="modes" id="modes"><h2>3 طرق</h2><table><tr><th>البروتوكول</th><th>الأوضاع</th><th>يتكوّن لو</th></tr><tr><td><bdi><code>PAgP</code></bdi> (Cisco)</td><td>desirable / auto</td><td>واحد على الأقل desirable</td></tr><tr><td><bdi><code>LACP</code></bdi> (IEEE)</td><td>active / passive</td><td>واحد على الأقل active</td></tr><tr><td>Manual</td><td>on</td><td>on مع on</td></tr></table></section>
 <section data-sec="cfg" id="cfg"><h2>الإعداد</h2><pre dir="ltr">! PAgP
@@ -29,7 +29,7 @@ SW1(config-if)# switchport trunk encapsulation dot1q
 SW1(config-if)# switchport mode trunk</pre></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
 <div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>سويتش Cisco مع سويتش شركة تانية؟</b></p><button type="button">LACP</button><button type="button">PAgP</button><button type="button">DTP</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>STP بيشوف الـ channel؟</b></p><button type="button">لينك واحد</button><button type="button">لينكين</button><button type="button">مش بيشوفه</button><p class="why" hidden>✅ </p></div></div>
-<nav class="pages"><a href="v-09.html">السابقة</a><a href="v-10b.html">التالية</a></nav>
+<nav class="pages"><a class="prev" href="v-09.html"><small>→ السابق</small><span>الدرس 17: حل مشاكل VLANs و Trunks</span></a><a class="next" href="v-10b.html"><small>التالي ←</small><span>الدرس 18 — حصة 2: التأكد و Load Balancing</span></a></nav>
 </main>
 <script>window.CARDS=[["passive مع passive؟","مفيش channel"],["auto مع auto؟","مفيش channel"],["المعيار المفتوح؟","LACP"],["تعدّل فين؟","Port-channel"]]</script>
 <script src="study.js"></script>

@@ -10,14 +10,14 @@
 <body data-page="u3-03">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<h1>الدرس 3: Collision Domain</h1>
-<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>Network Access (LAN)</bdi></p><h1>الدرس 3: Collision Domain</h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
 <section data-sec="what" id="what"><h2>يعني إيه</h2><p><b>Collision domain</b> = المنطقة اللي لو جهازين فيها بعتوا مع بعض يتخبطوا.</p></section>
 <section data-sec="hist" id="hist"><h2>التطور</h2><table><tr><th>الجهاز</th><th>بيعمل إيه</th><th>Collision domains</th></tr><tr><td>كابل coax (<bdi><code>10BASE2</code></bdi>)</td><td>كل الأجهزة على سلك واحد</td><td>واحد</td></tr><tr><td><bdi><code>Hub</code></bdi> (<bdi><code>10BASE-T</code></bdi>، star)</td><td>يكرر الإشارة على الكل</td><td>واحد للكل</td></tr><tr><td><bdi><code>Bridge</code></bdi></td><td>يتعلم MAC ويخزن الفريم</td><td>يقسمهم لاتنين</td></tr><tr><td><bdi><code>Switch</code></bdi></td><td>bridge أسرع وبـ ports كتير</td><td><b>واحد لكل port</b></td></tr><tr><td><bdi><code>Router</code></bdi></td><td>مبينقلش frames بين الـ interfaces</td><td>بيقسم برضه</td></tr></table></section>
 <section data-sec="why" id="why"><h2>ليه لسه مهم؟</h2><p>لو وصلت <bdi><code>hub</code></bdi> بالسويتش، المنطقة دي فيها تصادم، والـ port ده لازم يبقى <b>half duplex</b> بـ <bdi><code>CSMA/CD</code></bdi>. وكمان كارت شبكة أو port بايظ ممكن يعمل collisions.</p><p class="tip">امتحان: عدد الـ collision domains = عدد الـ ports المستخدمة على السويتشات والراوترات. كل اللي على hub = واحد.</p></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
 <div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>Hub عليه 3 أجهزة متوصل بـ port في switch، المنطقة دي كام domain؟</b></p><button type="button">1</button><button type="button">3</button><button type="button">4</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>port متوصل بـ hub يشتغل؟</b></p><button type="button">Half duplex</button><button type="button">Full duplex</button><button type="button">مقفول</button><p class="why" hidden>✅ </p></div></div>
-<nav class="pages"><a href="u3-02b.html">السابقة</a><a href="u3-04.html">التالية</a></nav>
+<nav class="pages"><a class="prev" href="u3-02b.html"><small>→ السابق</small><span>الدرس 2 — حصة 2: Duplex و Frame و MAC</span></a><a class="next" href="u3-04.html"><small>التالي ←</small><span>الدرس 4: Broadcast Domain</span></a></nav>
 </main>
 <script>window.CARDS=[["Switch بـ 8 أجهزة؟","8 collision domains"],["Hub بـ 8 أجهزة؟","واحد"],["مين سلف السويتش؟","Bridge"]]</script>
 <script src="study.js"></script>

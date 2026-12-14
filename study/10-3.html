@@ -10,8 +10,8 @@
 <body data-page="10-3">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<h1>الدرس 10 — حصة 3: المساعدة والاختصارات والفلترة</h1>
-<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<p class="crumb nohl"><a href="index.html#u2">📚 الفهرس</a> ‹ الوحدة 2</p><h1>الدرس 10 — حصة 3: المساعدة والاختصارات والفلترة</h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
 <section data-sec="help" id="help"><h2>? و Tab</h2><ul><li><bdi><code>?</code></bdi> لوحدها: كل أوامر الوضع.</li><li><bdi><code>c?</code></bdi> من غير مسافة: الأوامر اللي بتبدأ بـ c.</li><li><bdi><code>clock ?</code></bdi> بمسافة: الكلمة اللي بعدها.</li><li><bdi><code>Tab</code></bdi> يكمّل الكلمة لو الحروف كفاية: <bdi><code>conf</code></bdi> ثم Tab.</li></ul><pre dir="ltr">Switch# clock ?
   set  Set the time and date
 Switch# clock set ?
@@ -29,7 +29,7 @@ Switch(config)# do ping 10.1.1.1
 <section data-sec="pipe" id="pipe"><h2>الفلترة بـ |</h2><table><tr><th>الفلتر</th><th>يعرض</th><th>مثال</th></tr><tr><td><bdi><code>include</code></bdi></td><td>السطور اللي فيها الكلمة</td><td><bdi><code>show ip int br | include up</code></bdi></td></tr><tr><td><bdi><code>exclude</code></bdi></td><td>كل حاجة غيرها</td><td><bdi><code>show ip int br | exclude unassigned</code></bdi></td></tr><tr><td><bdi><code>begin</code></bdi></td><td>من أول سطر مطابق</td><td><bdi><code>show run | begin line vty</code></bdi></td></tr><tr><td><bdi><code>section</code></bdi></td><td>البلوك كله</td><td><bdi><code>show run | section line</code></bdi></td></tr></table><p>وكمان <bdi><code>append</code></bdi> و <bdi><code>redirect</code></bdi> يحفظوا الناتج.</p></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
 <div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>^ بتشاور على؟</b></p><button type="button">مكان الغلط</button><button type="button">آخر الأمر</button><button type="button">نجاح</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>تخبي البورتات من غير IP؟</b></p><button type="button">| exclude unassigned</button><button type="button">| include unassigned</button><button type="button">| begin ip</button><p class="why" hidden>✅ </p></div></div>
-<nav class="pages"><a href="10-2.html">السابقة</a><a href="11-1.html">التالية</a></nav>
+<nav class="pages"><a class="prev" href="10-2.html"><small>→ السابق</small><span>الدرس 10 — حصة 2: الذاكرة والحفظ</span></a><a class="next" href="11-1.html"><small>التالي ←</small><span>الدرس 11 — حصة 1: حماية Console</span></a></nav>
 </main>
 <script>window.CARDS=[["c? و clock ?","أوامر بحرف c / اللي بعد clock"],["% Incomplete؟","ناقص معاملات"],["Ctrl+Shift+6؟","يوقف العملية"],["do؟","أوامر # من وضع config"],["| section؟","البلوك كله"]]</script>
 <script src="study.js"></script>

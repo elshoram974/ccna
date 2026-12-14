@@ -10,15 +10,15 @@
 <body data-page="w-10">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<h1>الدرس 38: التشفير والسلامة</h1>
-<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>Wireless</bdi></p><h1>الدرس 38: التشفير والسلامة</h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
 <section data-sec="sum" id="sum"><h2>الصورة الكاملة</h2><table><tr><th>البروتوكول</th><th>التشفير</th><th>السلامة</th><th>تبع</th></tr><tr><td><bdi><code>WEP</code></bdi></td><td><bdi><code>RC4</code></bdi></td><td>ضعيفة</td><td>الأصلي</td></tr><tr><td><bdi><code>TKIP</code></bdi></td><td><bdi><code>RC4</code></bdi></td><td><bdi><code>Michael</code></bdi> MIC</td><td><bdi><code>WPA</code></bdi></td></tr><tr><td><bdi><code>CCMP</code></bdi></td><td><bdi><code>AES</code></bdi> counter mode</td><td><bdi><code>CBC-MAC</code></bdi></td><td><bdi><code>WPA2</code></bdi></td></tr><tr><td><bdi><code>GCMP</code></bdi></td><td><bdi><code>AES</code></bdi> counter mode</td><td><bdi><code>GMAC</code></bdi></td><td><bdi><code>WPA3</code></bdi></td></tr></table></section>
 <section data-sec="tkip" id="tkip"><h2>TKIP</h2><p>حل <b>مؤقت</b> عشان الأجهزة القديمة اللي الـ hardware بتاعها <bdi><code>RC4</code></bdi> بس.</p><ul><li><bdi><code>MIC</code></bdi> اسمها <bdi><code>Michael</code></bdi>.</li><li><bdi><code>sequence counter</code></bdi> و <bdi><code>timestamp</code></bdi> ضد <bdi><code>replay attack</code></bdi> (إعادة إرسال فريم قديم).</li><li>مفتاح مختلف لكل فريم (<bdi><code>key mixing</code></bdi>).</li><li><bdi><code>IV</code></bdi> بقى 48 bit بدل 24.</li><li>الـ MIC فيها MAC المرسل.</li></ul><p class="tip"><bdi><code>TKIP</code></bdi> دلوقتي ضعيف ومتقاعد من <bdi><code>802.11-2012</code></bdi>.</p></section>
 <section data-sec="ccmp" id="ccmp"><h2>CCMP</h2><p><bdi><code>AES</code></bdi> أقوى تشفير منتشر. <bdi><code>CCMP</code></bdi> = <bdi><code>AES</code></bdi> counter mode للتشفير + <bdi><code>CBC-MAC</code></bdi> للسلامة. محتاج hardware يدعم <bdi><code>AES</code></bdi>.</p></section>
 <section data-sec="gcmp" id="gcmp"><h2>GCMP</h2><p>أسرع من <bdi><code>CCMP</code></bdi> لأنه بيشتغل بالتوازي. ظهر مع سرعات <bdi><code>802.11ad</code></bdi>. بيدعم <bdi><code>AES</code></bdi> 128 أو 256.</p></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
 <div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>WPA2 بيستخدم؟</b></p><button type="button">CCMP</button><button type="button">TKIP بس</button><button type="button">WEP</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>أنهي مبني على RC4؟</b></p><button type="button">TKIP</button><button type="button">CCMP</button><button type="button">GCMP</button><p class="why" hidden>✅ </p></div></div>
-<nav class="pages"><a href="w-09.html">السابقة</a><a href="w-11.html">التالية</a></nav>
+<nav class="pages"><a class="prev" href="w-09.html"><small>→ السابق</small><span>الدرس 37: طرق الـ Authentication</span></a><a class="next" href="w-11.html"><small>التالي ←</small><span>الدرس 39: WPA و WPA2 و WPA3</span></a></nav>
 </main>
 <script>window.CARDS=[["TKIP بيستخدم؟","RC4"],["CCMP بيستخدم؟","AES + CBC-MAC"],["GCMP السلامة؟","GMAC"],["replay attack؟","إعادة إرسال فريم قديم"]]</script>
 <script src="study.js"></script>

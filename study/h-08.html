@@ -10,8 +10,8 @@
 <body data-page="h-08">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<h1>الدرس 61: Administrative Distance</h1>
-<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<p class="crumb nohl"><a href="index.html#u4">📚 الفهرس</a> ‹ الوحدة 4 ‹ <bdi>Routing</bdi></p><h1>الدرس 61: Administrative Distance</h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
 <section data-sec="q" id="q"><h2>السؤال</h2><p><bdi><code>OSPF</code></bdi> و <bdi><code>EIGRP</code></bdi> بيدوا طريقين <b>لنفس الشبكة</b>. نصدق مين؟ الأقل <bdi><code>AD</code></bdi>.</p></section>
 <section data-sec="tbl" id="tbl"><h2>الجدول (احفظه)</h2><table><tr><th>المصدر</th><th>AD</th></tr><tr><td><bdi><code>Connected</code></bdi></td><td>0</td></tr><tr><td><bdi><code>Static</code></bdi></td><td>1</td></tr><tr><td><bdi><code>EIGRP</code></bdi></td><td>90</td></tr><tr><td><bdi><code>OSPF</code></bdi></td><td>110</td></tr><tr><td><bdi><code>RIP</code></bdi></td><td>120</td></tr></table><p class="tip"><b>الأقل يكسب.</b></p></section>
 <section data-sec="br" id="br"><h2>الأقواس</h2><pre dir="ltr">R 2.2.2.0 [120/1] via 192.168.12.2
@@ -19,7 +19,7 @@ S 3.3.3.0 [1/0]   via 192.168.13.3</pre><p><bdi><code>[AD/metric]</code></bdi>. 
 <section data-sec="order" id="order"><h2>ترتيب القرار</h2><ol><li><b>أطول prefix</b> وقت تمرير الـ packet.</li><li>لنفس الشبكة بنفس الـ mask: <b>أقل AD</b>.</li><li>لنفس البروتوكول: <b>أقل metric</b>.</li></ol><p>✏️ <b>جرّب:</b> <bdi><code>10.0.0.0/24</code></bdi> من <bdi><code>RIP</code></bdi> و <bdi><code>10.0.0.0/16</code></bdi> من <bdi><code>EIGRP</code></bdi>. الهدف <bdi><code>10.0.0.5</code></bdi>؟</p><details><summary>الحل</summary><p>طريق <bdi><code>RIP</code></bdi>، لأن <bdi><code>/24</code></bdi> أطول. الـ AD بيقارن نفس الـ prefix بس.</p></details></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
 <div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>OSPF و EIGRP لنفس الشبكة؟</b></p><button type="button">EIGRP</button><button type="button">OSPF</button><button type="button">الاتنين</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>أقل AD بعد connected؟</b></p><button type="button">static</button><button type="button">EIGRP</button><button type="button">OSPF</button><p class="why" hidden>✅ </p></div></div>
-<nav class="pages"><a href="h-07.html">السابقة</a><a href="h-09.html">التالية</a></nav>
+<nav class="pages"><a class="prev" href="h-07.html"><small>→ السابق</small><span>الدرس 60: Traceroute</span></a><a class="next" href="h-09.html"><small>التالي ←</small><span>الدرس 62: مزايا وعيوب Route Summarization</span></a></nav>
 </main>
 <script>window.CARDS=[["AD connected؟","0"],["AD static؟","1"],["AD EIGRP / OSPF / RIP؟","90 / 110 / 120"],["[120/1]؟","AD / metric"]]</script>
 <script src="study.js"></script>

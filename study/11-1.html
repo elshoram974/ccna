@@ -10,8 +10,8 @@
 <body data-page="11-1">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<h1>الدرس 11 — حصة 1: حماية Console</h1>
-<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<p class="crumb nohl"><a href="index.html#u2">📚 الفهرس</a> ‹ الوحدة 2</p><h1>الدرس 11 — حصة 1: حماية Console</h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
 <section data-sec="why" id="why"><h2>المشكلة</h2><p>الجهاز من المصنع: اللي يوصّل الكابل ويضغط Enter يلاقي <bdi><code>Switch></code></bdi> من غير أي باسورد.</p><figure><img src="../images/web/cisco_console_cable.jpg" alt="كابل Console" loading="lazy"><figcaption>كابل Console</figcaption></figure></section>
 <section data-sec="pw" id="pw"><h2>طريقة 1: باسورد واحدة</h2><pre dir="ltr">Switch(config)# line console 0
 Switch(config-line)# password cisco
@@ -21,7 +21,7 @@ Switch(config)# line console 0
 Switch(config-line)# login local</pre><table><tr><th>الأمر</th><th>بيتأكد من</th></tr><tr><td><bdi><code>login</code></bdi></td><td>باسورد الـ line</td></tr><tr><td><bdi><code>login local</code></bdi></td><td><bdi><code>username</code></bdi> المحفوظين على الجهاز</td></tr></table><p class="tip">اعمل الـ <bdi><code>username</code></bdi> <b>قبل</b> <bdi><code>login local</code></bdi>، وإلا ممكن تتقفل برا الجهاز.</p><p><bdi><code>cisco</code></bdi> مثال للتمرين بس. في الشغل باسورد قوية.</p></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
 <div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>كتبت password ونسيت login؟</b></p><button type="button">مش هيسأل عن باسورد</button><button type="button">هيسأل عادي</button><button type="button">الجهاز يتقفل</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>محتاج username و password؟</b></p><button type="button">login local</button><button type="button">login</button><button type="button">enable</button><p class="why" hidden>✅ </p></div></div>
-<nav class="pages"><a href="10-3.html">السابقة</a><a href="11-2.html">التالية</a></nav>
+<nav class="pages"><a class="prev" href="10-3.html"><small>→ السابق</small><span>الدرس 10 — حصة 3: المساعدة والاختصارات والفلترة</span></a><a class="next" href="11-2.html"><small>التالي ←</small><span>الدرس 11 — حصة 2: حماية Enable وأنواع التشفير</span></a></nav>
 </main>
 <script>window.CARDS=[["login؟","باسورد الخط"],["login local؟","username من الجهاز"],["أمر الدخول على الكونسول؟","line console 0"]]</script>
 <script src="study.js"></script>

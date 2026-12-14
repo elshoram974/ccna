@@ -10,8 +10,8 @@
 <body data-page="h-03">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<h1>الدرس 56: Floating Static Route</h1>
-<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<p class="crumb nohl"><a href="index.html#u4">📚 الفهرس</a> ‹ الوحدة 4 ‹ <bdi>Routing</bdi></p><h1>الدرس 56: Floating Static Route</h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
 <section data-sec="idea" id="idea"><h2>الفكرة</h2><p><bdi><code>static route</code></bdi> الـ <bdi><code>AD</code></bdi> بتاعه <bdi><code>1</code></bdi>، فبيكسب أي routing protocol. لو عايزه <b>احتياطي</b> بس، ارفع الـ <bdi><code>AD</code></bdi>. اسمه <bdi><code>floating static route</code></bdi>.</p><table><tr><th>الطريق</th><th>عن طريق</th><th>AD</th></tr><tr><td>الأساسي (<bdi><code>RIP</code></bdi>)</td><td><bdi><code>R2</code></bdi></td><td>120</td></tr><tr><td>الاحتياطي (static)</td><td><bdi><code>R3</code></bdi></td><td>121</td></tr></table></section>
 <section data-sec="cfg" id="cfg"><h2>الإعداد</h2><pre dir="ltr">R1(config)# ip route 192.168.23.0 255.255.255.0 192.168.13.3 121</pre><p>الرقم اللي في الآخر هو الـ <bdi><code>AD</code></bdi>.</p></section>
 <section data-sec="see" id="see"><h2>شكله في الجدول</h2><pre dir="ltr">! الأساسي شغال
@@ -22,7 +22,7 @@ S 192.168.23.0/24 [121/0] via 192.168.13.3</pre><p class="tip">طول ما ال�
 <section data-sec="ex" id="ex"><h2>تمرين</h2><p>✏️ <b>جرّب:</b> الأساسي <bdi><code>OSPF</code></bdi>. اكتب احتياطي لـ <bdi><code>10.5.0.0/16</code></bdi> عن طريق <bdi><code>10.0.0.9</code></bdi>.</p><details><summary>الحل</summary><p>أي <bdi><code>AD</code></bdi> أكبر من <bdi><code>110</code></bdi>، مثلًا: <bdi><code>ip route 10.5.0.0 255.255.0.0 10.0.0.9 111</code></bdi></p></details></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
 <div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>static بـ AD 1 مع RIP لنفس الشبكة؟</b></p><button type="button">static يكسب</button><button type="button">RIP يكسب</button><button type="button">الاتنين</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>الأساسي EIGRP، احتياطي AD؟</b></p><button type="button">95</button><button type="button">1</button><button type="button">80</button><p class="why" hidden>✅ أكبر من 90.</p></div></div>
-<nav class="pages"><a href="h-02.html">السابقة</a><a href="h-04.html">التالية</a></nav>
+<nav class="pages"><a class="prev" href="h-02.html"><small>→ السابق</small><span>الدرس 55: Static Route</span></a><a class="next" href="h-04.html"><small>التالي ←</small><span>الدرس 57: رحلة الـ Packet خطوة خطوة</span></a></nav>
 </main>
 <script>window.CARDS=[["floating static؟","static احتياطي بـ AD عالي"],["AD احتياطي لـ RIP؟","أكبر من 120"],["AD احتياطي لـ OSPF؟","أكبر من 110"]]</script>
 <script src="study.js"></script>

@@ -10,8 +10,8 @@
 <body data-page="g-12">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<h1>الدرس 52: Route Summarization</h1>
-<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<p class="crumb nohl"><a href="index.html#u4">📚 الفهرس</a> ‹ الوحدة 4 ‹ <bdi>الأساسيات و Subnetting</bdi></p><h1>الدرس 52: Route Summarization</h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
 <section data-sec="what" id="what"><h2>الفكرة</h2><p>بدل ما الراوتر يعلن 4 شبكات، يعلن <b>سطر واحد</b> يغطيهم: جدول أصغر.</p></section>
 <section data-sec="bin" id="bin"><h2>بالـ binary</h2><p>دوّر على الـ bits <b>المشتركة</b> من الشمال.</p><pre dir="ltr">192.168.0.0   11000000.10101000.000000|00.00000000
 192.168.1.0   11000000.10101000.000000|01.00000000
@@ -21,7 +21,7 @@
 <section data-sec="hw" id="hw"><h2>واجب</h2><p>✏️ <b>جرّب:</b> لخّص <bdi><code>10.1.8.0/24</code></bdi> لـ <bdi><code>10.1.15.0/24</code></bdi>.</p><details><summary>الحل</summary><p>8 شبكات، و 8 مضاعف لـ 8: <bdi><code>10.1.8.0/21</code></bdi>.</p></details></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
 <div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>ملخص 192.168.0.0 و 1.0 (/24)؟</b></p><button type="button">192.168.0.0/23</button><button type="button">192.168.0.0/22</button><button type="button">192.168.0.0/25</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>ملخص 172.16 لـ 172.23 (/16)؟</b></p><button type="button">172.16.0.0/13</button><button type="button">172.16.0.0/12</button><button type="button">172.16.0.0/14</button><p class="why" hidden>✅ </p></div></div>
-<nav class="pages"><a href="g-11.html">السابقة</a><a href="g-13.html">التالية</a></nav>
+<nav class="pages"><a class="prev" href="g-11.html"><small>→ السابق</small><span>الدرس 51: VLSM</span></a><a class="next" href="g-13.html"><small>التالي ←</small><span>الدرس 53: ورقة الـ Subnetting</span></a></nav>
 </main>
 <script>window.CARDS=[["فايدة summarization؟","routing table أصغر"],["4 شبكات /24 = ؟","/22"],["شرط الحيلة؟","العدد قوة 2 والبداية مضاعف له"]]</script>
 <script src="study.js"></script>

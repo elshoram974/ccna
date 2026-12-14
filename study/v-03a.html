@@ -10,15 +10,15 @@
 <body data-page="v-03a">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<h1>الدرس 11 — حصة 1: VTP</h1>
-<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>VLANs و Trunks</bdi></p><h1>الدرس 11 — حصة 1: VTP</h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
 <section data-sec="what" id="what"><h2>ليه VTP</h2><p>20 سويتش و 50 VLAN؟ <bdi><code>VTP</code></bdi> (<bdi><code>VLAN Trunking Protocol</code></bdi>) تعمل الـ VLAN على سويتش واحد والباقي يتزامن.</p><ol><li>تعدّل VLAN على <bdi><code>server</code></bdi>.</li><li>رقم <bdi><code>revision</code></bdi> يزيد.</li><li>إعلان يتبعت على الـ trunks.</li><li>اللي عنده رقم أقل يتزامن.</li></ol></section>
 <section data-sec="modes" id="modes"><h2>الأوضاع</h2><table><tr><th></th><th>Server</th><th>Client</th><th>Transparent</th></tr><tr><td>يعمل ويمسح VLANs</td><td>أيوه</td><td>لأ</td><td>محليًا بس</td></tr><tr><td>يتزامن</td><td>أيوه</td><td>أيوه</td><td>لأ</td></tr><tr><td>يمرر الإعلانات</td><td>أيوه</td><td>أيوه</td><td>أيوه</td></tr></table><p>الافتراضي <bdi><code>server</code></bdi>. الـ <bdi><code>transparent</code></bdi> بيخزن الـ VLANs في <bdi><code>running-config</code></bdi>، والباقي في <bdi><code>vlan.dat</code></bdi>.</p></section>
 <section data-sec="risk" id="risk"><h2>⚠️ الخطر</h2><p>أي سويتش برقم revision <b>أعلى</b> يكسب، حتى لو <bdi><code>client</code></bdi>.</p><ol><li>تاخد سويتش المعمل وتلعب فيه، الرقم يعلى.</li><li>تمسح الـ VLANs منه.</li><li>توصّله بشبكة الشغل.</li><li>كل الـ VLANs في الشركة <b>تتمسح</b>، والـ ports تفضل معلقة (مش بترجع VLAN 1).</li></ol></section>
 <section data-sec="prune" id="prune"><h2>VTP Pruning</h2><p>broadcast بتاع VLAN 10 بيعدي كل الـ trunks حتى لو السويتش اللي هناك معندوش أجهزة VLAN 10. الـ <bdi><code>pruning</code></bdi> يمنع ده.</p></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
 <div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>Client يقدر يعمل VLAN؟</b></p><button type="button">لأ</button><button type="button">أيوه</button><button type="button">محليًا بس</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>الوضع الافتراضي؟</b></p><button type="button">server</button><button type="button">client</button><button type="button">transparent</button><p class="why" hidden>✅ </p></div></div>
-<nav class="pages"><a href="v-02.html">السابقة</a><a href="v-03b.html">التالية</a></nav>
+<nav class="pages"><a class="prev" href="v-02.html"><small>→ السابق</small><span>الدرس 10: إعداد VLAN على السويتش</span></a><a class="next" href="v-03b.html"><small>التالي ←</small><span>الدرس 11 — حصة 2: تجربة VTP</span></a></nav>
 </main>
 <script>window.CARDS=[["VTP بيعمل إيه؟","يزامن الـ VLANs"],["مين يكسب؟","أعلى revision"],["Transparent؟","يمرر ومايتزامنش"],["Pruning؟","يمنع broadcast على trunk مش محتاجه"]]</script>
 <script src="study.js"></script>

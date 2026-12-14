@@ -10,8 +10,8 @@
 <body data-page="s-08">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<h1>الدرس 27: إعداد Rapid PVST</h1>
-<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>Spanning-Tree</bdi></p><h1>الدرس 27: إعداد Rapid PVST</h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
 <section data-sec="cfg" id="cfg"><h2>الإعداد</h2><pre dir="ltr">SW1(config)# spanning-tree mode rapid-pvst
 SW2(config)# spanning-tree mode rapid-pvst
 SW3(config)# spanning-tree mode rapid-pvst</pre><p>أمر واحد. <bdi><code>rapid-pvst</code></bdi> يعني شجرة <bdi><code>rapid</code></bdi> لكل VLAN.</p></section>
@@ -40,7 +40,7 @@ SW2# show spanning-tree | begin Interface
 Fa0/2   Desg FWD 19   128.4   P2p Edge</pre><p class="tip">لو <bdi><code>edge port</code></bdi> استقبل <bdi><code>BPDU</code></bdi>، بيفقد صفة الـ edge ويتعامل عادي.</p></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
 <div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>show spanning-tree في rapid-pvst يكتب protocol؟</b></p><button type="button">rstp</button><button type="button">ieee</button><button type="button">pvst</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>علامة إن فيه hub؟</b></p><button type="button">النوع Shr</button><button type="button">النوع P2p Edge</button><button type="button">Peer(STP)</button><p class="why" hidden>✅ half duplex.</p></div></div>
-<nav class="pages"><a href="s-07b.html">السابقة</a><a href="s-09.html">التالية</a></nav>
+<nav class="pages"><a class="prev" href="s-07b.html"><small>→ السابق</small><span>الدرس 26 — حصة 2: السرعة جاية منين</span></a><a class="next" href="s-09.html"><small>التالي ←</small><span>الدرس 28: BPDU Guard</span></a></nav>
 </main>
 <script>window.CARDS=[["أمر تشغيل RSTP؟","spanning-tree mode rapid-pvst"],["Peer(STP)؟","الجار شغال بالقديم"],["Back BLK؟","backup port مقفول"],["من غير portfast في RSTP؟","الـ port يتأخر لحد ما المؤقت يخلص"]]</script>
 <script src="study.js"></script>

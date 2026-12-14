@@ -10,14 +10,14 @@
 <body data-page="g-03a">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<h1>الدرس 43 — حصة 1: الـ WAN والمصطلحات</h1>
-<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<p class="crumb nohl"><a href="index.html#u4">📚 الفهرس</a> ‹ الوحدة 4 ‹ <bdi>الأساسيات و Subnetting</bdi></p><h1>الدرس 43 — حصة 1: الـ WAN والمصطلحات</h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
 <section data-sec="what" id="what"><h2>LAN و WAN</h2><p><bdi><code>LAN</code></bdi> شبكتك إنت في مبنى أو campus. <bdi><code>WAN</code></bdi> بتربط أماكن بعيدة، وبتأجرها من شركة (<bdi><code>service provider</code></bdi>). أغلب تقنيات الـ WAN بتوصف الطبقة 1 و 2.</p></section>
 <section data-sec="terms" id="terms"><h2>المصطلحات</h2><table><tr><th>المصطلح</th><th>معناه</th></tr><tr><td><bdi><code>CPE</code></bdi></td><td>الأجهزة اللي عند العميل</td></tr><tr><td><bdi><code>Demarc</code></bdi></td><td>النقطة اللي مسؤولية الشركة بتنتهي عندها</td></tr><tr><td><bdi><code>DTE</code></bdi></td><td>جهاز العميل (راوتر)</td></tr><tr><td><bdi><code>DCE</code></bdi></td><td>اللي بيستقبل من DTE ويبعت على الخط (مودم)، ويدي الـ clock</td></tr><tr><td><bdi><code>CSU/DSU</code></bdi></td><td>يحوّل إشارة خط الشركة لإشارة الراوتر</td></tr><tr><td><bdi><code>Local loop</code></bdi></td><td>السلك من العميل للسنترال (<bdi><code>last mile</code></bdi>)</td></tr><tr><td><bdi><code>CO</code></bdi></td><td>السنترال</td></tr></table></section>
 <section data-sec="sw" id="sw"><h2>طرق التبديل</h2><table><tr><th>النوع</th><th>الفكرة</th><th>مثال</th></tr><tr><td><bdi><code>Circuit switching</code></bdi></td><td>دايرة محجوزة ليك طول المكالمة، حتى لو ساكت</td><td><bdi><code>PSTN</code></bdi>، <bdi><code>ISDN</code></bdi> (64 kbps للقناة)</td></tr><tr><td><bdi><code>Packet switching</code></bdi></td><td>البيانات packets بأحجام متغيرة، كل واحدة ممكن تمشي من طريق</td><td>الإنترنت</td></tr><tr><td><bdi><code>Cell switching</code></bdi></td><td>زي الـ packet بس حجم <b>ثابت</b> (53 byte)</td><td><bdi><code>ATM</code></bdi></td></tr></table><p class="tip"><bdi><code>Circuit</code></bdi> بيضيّع السعة وممكن مايبقاش فيه مكان لمكالمة جديدة. <bdi><code>Packet</code></bdi> بيستغلها أحسن.</p></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
 <div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>دايرة محجوزة بالكامل؟</b></p><button type="button">circuit switching</button><button type="button">packet switching</button><button type="button">cell switching</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>الراوتر في WAN serial غالبًا؟</b></p><button type="button">DTE</button><button type="button">DCE</button><button type="button">CO</button><p class="why" hidden>✅ </p></div></div>
-<nav class="pages"><a href="g-02.html">السابقة</a><a href="g-03b.html">التالية</a></nav>
+<nav class="pages"><a class="prev" href="g-02.html"><small>→ السابق</small><span>الدرس 42: إعداد الراوتر الأساسي</span></a><a class="next" href="g-03b.html"><small>التالي ←</small><span>الدرس 43 — حصة 2: تقنيات الـ WAN</span></a></nav>
 </main>
 <script>window.CARDS=[["demarc؟","حد المسؤولية بين العميل والشركة"],["local loop؟","السلك للسنترال"],["حجم خلية ATM؟","53 byte"],["مين بيدي clock؟","DCE"]]</script>
 <script src="study.js"></script>

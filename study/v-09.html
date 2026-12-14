@@ -10,8 +10,8 @@
 <body data-page="v-09">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<h1>الدرس 17: حل مشاكل VLANs و Trunks</h1>
-<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>VLANs و Trunks</bdi></p><h1>الدرس 17: حل مشاكل VLANs و Trunks</h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
 <section data-sec="order" id="order"><h2>رتّب فحصك</h2><ol><li>الـ interfaces: <bdi><code>show ip int brief</code></bdi>.</li><li>الـ VLAN: <bdi><code>show vlan</code></bdi>.</li><li>الوضع: <bdi><code>show interfaces fa0/3 switchport</code></bdi>.</li><li>الأمان: <bdi><code>show port-security</code></bdi>.</li><li>فلتر: <bdi><code>show vlan filter</code></bdi>.</li><li>الـ trunks: encapsulation و allowed VLANs.</li></ol></section>
 <section data-sec="p1" id="p1"><h2>1: VLAN غلط</h2><p>H1 في VLAN 1 و H2 في VLAN 2.</p><pre dir="ltr">SW1(config)# interface fa0/3
 SW1(config-if)# switchport access vlan 1</pre></section>
@@ -35,7 +35,7 @@ Vlans allowed on trunk: 20
 SW1(config-if)# switchport trunk allowed vlan all</pre><p class="tip">الـ trunk شغال <b>مش معناه</b> إن VLAN بتاعتك مسموحة. ولإضافة VLAN استخدم <bdi><code>allowed vlan add 10</code></bdi>، مش <bdi><code>allowed vlan 10</code></bdi> اللي بتمسح الباقي.</p></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
 <div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>trunk شغال و VLAN 10 مش معدية؟</b></p><button type="button">allowed vlan</button><button type="button">speed</button><button type="button">DNS</button><p class="why" hidden>✅ </p></div></div>
-<nav class="pages"><a href="v-08.html">السابقة</a><a href="v-10a.html">التالية</a></nav>
+<nav class="pages"><a class="prev" href="v-08.html"><small>→ السابق</small><span>الدرس 16: Voice VLAN</span></a><a class="next" href="v-10a.html"><small>التالي ←</small><span>الدرس 18 — حصة 1: EtherChannel</span></a></nav>
 </main>
 <script>window.CARDS=[["port up ومش في show vlan؟","trunk"],["VACL يتعرض بـ؟","show vlan filter"],["يضيف VLAN للـ trunk؟","switchport trunk allowed vlan add"]]</script>
 <script src="study.js"></script>

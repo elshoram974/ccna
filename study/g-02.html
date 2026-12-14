@@ -10,8 +10,8 @@
 <body data-page="g-02">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<h1>الدرس 42: إعداد الراوتر الأساسي</h1>
-<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<p class="crumb nohl"><a href="index.html#u4">📚 الفهرس</a> ‹ الوحدة 4 ‹ <bdi>الأساسيات و Subnetting</bdi></p><h1>الدرس 42: إعداد الراوتر الأساسي</h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
 <section data-sec="hw" id="hw"><h2>الراوتر من برة</h2><p>راوترات <bdi><code>ISR</code></bdi> (زي 1800 و 2800) بتقدم routing وخدمات زيادة (wireless، voice). فيها <bdi><code>console port</code></bdi> و <bdi><code>AUX</code></bdi> و <bdi><code>FastEthernet</code></bdi> وفتحات <bdi><code>WIC</code></bdi> تركّب فيها كروت (serial، DSL).</p><p>للدخول: كابل <bdi><code>console</code></bdi>، وبرنامج <bdi><code>PuTTY</code></bdi> على <bdi><code>Serial</code></bdi> بسرعة <bdi><code>9600</code></bdi>.</p></section>
 <section data-sec="boot" id="boot"><h2>التشغيل والمسح</h2><ol><li><bdi><code>ROMMON</code></bdi> يشتغل (زي الـ BIOS).</li><li>يفك ضغط <bdi><code>IOS</code></bdi> ويحمله.</li><li>لو مفيش <bdi><code>startup-config</code></bdi> يسأل عن <bdi><code>initial configuration dialog</code></bdi>: رد <bdi><code>no</code></bdi>.</li></ol><pre dir="ltr">Router&gt; enable
 Router# erase startup-config
@@ -34,7 +34,7 @@ Router(config-if)# ip address 192.168.12.1 255.255.255.0
 Router(config-if)# no shutdown</pre><p>في معمل <bdi><code>back-to-back</code></bdi> بين راوترين بكابل serial، الطرف <bdi><code>DCE</code></bdi> بس هو اللي يتحط عليه <bdi><code>clock rate</code></bdi>.</p></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
 <div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>port الراوتر الافتراضي؟</b></p><button type="button">shutdown</button><button type="button">شغال</button><button type="button">trunk</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>تعرف DCE ولا DTE؟</b></p><button type="button">show controllers</button><button type="button">show ip route</button><button type="button">show vlan</button><p class="why" hidden>✅ </p></div></div>
-<nav class="pages"><a href="g-01.html">السابقة</a><a href="g-03a.html">التالية</a></nav>
+<nav class="pages"><a class="prev" href="g-01.html"><small>→ السابق</small><span>الدرس 41: الراوتر والـ Routing</span></a><a class="next" href="g-03a.html"><small>التالي ←</small><span>الدرس 43 — حصة 1: الـ WAN والمصطلحات</span></a></nav>
 </main>
 <script>window.CARDS=[["سرعة الـ console؟","9600"],["administratively down؟","عليه shutdown"],["clock rate على أنهي طرف؟","DCE"],["ملخص الـ interfaces؟","show ip interface brief"]]</script>
 <script src="study.js"></script>

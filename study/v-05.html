@@ -10,8 +10,8 @@
 <body data-page="v-05">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<h1>الدرس 13: إعداد Trunk</h1>
-<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>VLANs و Trunks</bdi></p><h1>الدرس 13: إعداد Trunk</h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
 <section data-sec="cfg" id="cfg"><h2>الخطوات</h2><pre dir="ltr">SW1(config)# interface fa0/14
 SW1(config-if)# switchport mode trunk
 Command rejected: An interface whose trunk encapsulation is "Auto" can not be configured to "trunk" mode.
@@ -26,7 +26,7 @@ Forwarding and not pruned: 50</pre><p class="tip"><bdi><code>show vlan</code></b
 <section data-sec="modes" id="modes"><h2>النتيجة حسب الطرفين</h2><table><tr><th></th><th>trunk</th><th>access</th><th>dynamic auto</th><th>dynamic desirable</th></tr><tr><td><b>trunk</b></td><td>Trunk</td><td>⚠️ غلط</td><td>Trunk</td><td>Trunk</td></tr><tr><td><b>access</b></td><td>⚠️ غلط</td><td>Access</td><td>Access</td><td>Access</td></tr><tr><td><b>dynamic auto</b></td><td>Trunk</td><td>Access</td><td><b>Access</b></td><td>Trunk</td></tr><tr><td><b>dynamic desirable</b></td><td>Trunk</td><td>Access</td><td>Trunk</td><td>Trunk</td></tr></table><ul><li><bdi><code>auto</code></bdi>: مستني التاني يطلب.</li><li><bdi><code>desirable</code></bdi>: هو اللي بيطلب.</li><li>طرف access وطرف trunk: اتصال محدود، ورسايل spanning-tree وممكن يقفل.</li></ul></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
 <div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>dynamic auto من الناحيتين؟</b></p><button type="button">Access</button><button type="button">Trunk</button><button type="button">err-disabled</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>قبل mode trunk على بعض السويتشات؟</b></p><button type="button">switchport trunk encapsulation dot1q</button><button type="button">no shutdown</button><button type="button">vtp domain</button><p class="why" hidden>✅ </p></div></div>
-<nav class="pages"><a href="v-04.html">السابقة</a><a href="v-06.html">التالية</a></nav>
+<nav class="pages"><a class="prev" href="v-04.html"><small>→ السابق</small><span>الدرس 12: تغليف 802.1Q</span></a><a class="next" href="v-06.html"><small>التالي ←</small><span>الدرس 14: DTP</span></a></nav>
 </main>
 <script>window.CARDS=[["auto مع auto؟","access"],["desirable مع auto؟","trunk"],["يعرض الـ trunks؟","show interfaces trunk"]]</script>
 <script src="study.js"></script>

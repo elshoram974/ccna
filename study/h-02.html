@@ -10,8 +10,8 @@
 <body data-page="h-02">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<h1>الدرس 55: Static Route</h1>
-<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<p class="crumb nohl"><a href="index.html#u4">📚 الفهرس</a> ‹ الوحدة 4 ‹ <bdi>Routing</bdi></p><h1>الدرس 55: Static Route</h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
 <section data-sec="why" id="why"><h2>المشكلة</h2><p>الراوتر بيعرف الشبكات <b>المتوصلة فيه بس</b>. أي شبكة تانية: يرمي الـ packet. فبنقوله الطريق بإيدينا.</p><figure><svg viewBox="0 0 360 168" width="360" role="img"><rect x="30" y="0" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="27" text-anchor="middle" direction="ltr">HQ 192.168.12.1</text><path d="M180 46v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="62" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="89" text-anchor="middle" direction="ltr">Branch 192.168.12.2</text><path d="M180 108v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="124" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="151" text-anchor="middle" direction="ltr">شبكة 2.2.2.0/24</text></svg><figcaption></figcaption></figure></section>
 <section data-sec="cmd" id="cmd"><h2>الأمر</h2><pre dir="ltr">HQ# ping 2.2.2.2
 .....   Success rate is 0 percent
@@ -25,7 +25,7 @@ S  2.2.2.0 [1/0] via 192.168.12.2</pre><table><tr><th>الجزء</th><th>معن�
 <section data-sec="bad" id="bad"><h2>العيب</h2><p>مع راوترات كتير هتكتب routes كتير، ولو لينك وقع مفيش تحويل لوحده. هنا ييجي <bdi><code>dynamic routing</code></bdi>.</p><p>✏️ <b>جرّب:</b> اكتب على <bdi><code>Branch</code></bdi> route لشبكة <bdi><code>1.2.3.0/24</code></bdi> عن طريق <bdi><code>HQ</code></bdi>.</p><details><summary>الحل</summary><p><bdi><code>ip route 1.2.3.0 255.255.255.0 192.168.12.1</code></bdi></p></details></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
 <div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>راوتر مش لاقي أي route؟</b></p><button type="button">يرمي الـ packet</button><button type="button">يعمل flood</button><button type="button">يبعت لكل الجيران</button><p class="why" hidden>✅ غير السويتش.</p></div><div class="quiz"><p><b>10.1.1.5 مع /8 و /24 يغطوه؟</b></p><button type="button">/24</button><button type="button">/8</button><button type="button">الاتنين</button><p class="why" hidden>✅ </p></div></div>
-<nav class="pages"><a href="h-01.html">السابقة</a><a href="h-03.html">التالية</a></nav>
+<nav class="pages"><a class="prev" href="h-01.html"><small>→ السابق</small><span>الدرس 54: الـ Default Gateway</span></a><a class="next" href="h-03.html"><small>التالي ←</small><span>الدرس 56: Floating Static Route</span></a></nav>
 </main>
 <script>window.CARDS=[["أمر static route؟","ip route network mask next-hop"],["default route؟","ip route 0.0.0.0 0.0.0.0 next-hop"],["S في الجدول؟","static"],["longest prefix match؟","أدق mask يكسب"]]</script>
 <script src="study.js"></script>

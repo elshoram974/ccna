@@ -82,7 +82,6 @@ const pages = [
 
 pages.push(...require('./content-a.js')(helpers), ...require('./content-b.js')(helpers), ...require('./content-c.js')(helpers), ...require('./content-d.js')(helpers), ...require('./content-e.js')(helpers), ...require('./content-f.js')(helpers), ...require('./content-g.js')(helpers), ...require('./content-h.js')(helpers));
 const units = { '01-1': 'الوحدة 2: Network Fundamentals', 'u3-01': 'الوحدة 3: Network Access (LAN)', 'v-01': 'الوحدة 3: VLANs و Trunks', 's-01a': 'الوحدة 3: Spanning-Tree', 'w-01a': 'الوحدة 3: Wireless', 'g-01': 'الوحدة 4: الأساسيات و Subnetting', 'h-01': 'الوحدة 4: Routing' };
-const pending = require('./toc.json').map(([title, list]) => `<details class="box"><summary>${title} (${list.length}) — لسه</summary><ul dir="ltr">${list.map(n => `<li>${n.replace(/&/g, '&amp;')}</li>`).join('')}</ul></details>`).join('\n');
 const exams = require('./content-exams.js');
 
 const shell = (page, title, body, extra = '') => `<!doctype html>
@@ -104,39 +103,73 @@ ${extra}<script src="study.js"></script>
 </html>
 `;
 
-pages.forEach((p, i) => {
-  const body = `<h1>${p.title}</h1>
-<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+// one linear reading order: each exam sits right after its last lesson, so prev/next crosses units
+const unitNames = { 2: 'Network Fundamentals', 3: 'Network Access', 4: 'IP Connectivity' };
+const seq = [];
+let unit, topic;
+for (const p of pages) {
+  if (units[p.id]) { const [u, t] = units[p.id].split(': '); unit = +u.replace(/\D/g, ''); topic = t; }
+  seq.push({ id: p.id, title: p.title, unit, topic, page: p });
+  for (const e of exams.filter(e => e.after === p.id)) seq.push({ id: e.id, title: e.title, unit, topic, exam: e });
+}
+if (seq.filter(s => s.exam).length !== exams.length) throw new Error('an exam points to a missing page');
+const short = s => (s.exam ? '📝 ' : '') + s.title;
+const nav = i => {
+  const a = seq[i - 1], n = seq[i + 1];
+  return `<nav class="pages">${a ? `<a class="prev" href="${a.id}.html"><small>→ السابق</small><span>${short(a)}</span></a>` : '<span></span>'}${n ? `<a class="next" href="${n.id}.html"><small>التالي ←</small><span>${short(n)}</span></a>` : '<a class="next" href="index.html"><small>خلصت المتاح</small><span>الفهرس</span></a>'}</nav>`;
+};
+const crumb = s => `<p class="crumb nohl"><a href="index.html#u${s.unit}">📚 الفهرس</a> ‹ الوحدة ${s.unit}${s.topic === unitNames[s.unit] ? '' : ` ‹ <bdi>${s.topic}</bdi>`}</p>`;
+
+seq.forEach((s, i) => {
+  if (s.page) {
+    const p = s.page;
+    const body = `${crumb(s)}<h1>${p.title}</h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
 ${p.secs.map(([id, h, html]) => `<section data-sec="${id}" id="${id}"><h2>${h}</h2>${html}</section>`).join('\n')}
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
 <div class="box nohl"><h2>🧠 اختبر نفسك</h2>${p.quiz.map(([q, o, why]) => `<div class="quiz"><p><b>${q}</b></p>${o.map(x => `<button type="button">${x}</button>`).join('')}<p class="why" hidden>✅ ${why}</p></div>`).join('')}</div>
-<nav class="pages">${i ? `<a href="${pages[i - 1].id}.html">السابقة</a>` : '<span></span>'}${i < pages.length - 1 ? `<a href="${pages[i + 1].id}.html">التالية</a>` : '<a href="index.html">الفهرس</a>'}</nav>`;
-  fs.writeFileSync(out(p.id + '.html'), shell(p.id, p.title, body, `<script>window.CARDS=${JSON.stringify(p.cards)}</script>\n`));
-});
-
-for (const e of exams) {
-  fs.writeFileSync(out(e.id + '.html'), shell(e.id, e.title, `<h1>${e.title}</h1>
+${nav(i)}`;
+    fs.writeFileSync(out(p.id + '.html'), shell(p.id, p.title, body, `<script>window.CARDS=${JSON.stringify(p.cards)}</script>\n`));
+  } else {
+    const e = s.exam;
+    fs.writeFileSync(out(e.id + '.html'), shell(e.id, e.title, `${crumb(s)}<h1>${e.title}</h1>
 <div class="box nohl"><p id="best"></p><div id="exam"></div></div>
 <div class="box nohl"><h2>💻 سؤال عملي</h2><p>${e.task}</p><details><summary>اعرض الحل بعد ما تحاول</summary><p>${e.answer.replace(/>/g, '&gt;')}</p></details></div>
-<nav class="pages"><a href="index.html">الفهرس</a></nav>`, `<script>window.EXAM=${JSON.stringify(e.q)}</script>\n`));
-}
-
-const row = p => `<div class="box"><a class="lesson" href="${p.id}.html"><span>${p.title}</span><span data-count="${p.id}" data-total="${p.secs.length}"></span></a></div>`;
-const examRow = e => `<div class="box" style="border-color:#e8a317"><a class="lesson" href="${e.id}.html"><span>📝 ${e.title}</span><span data-best="${e.id}"></span></a></div>`;
-// index: one heading per course unit, one collapsible box per topic
-const groups = [];
-pages.forEach(p => {
-  if (units[p.id]) { const [unit, topic] = units[p.id].split(': '); groups.push({ unit, topic, n: 0, html: '' }); }
-  const g = groups[groups.length - 1];
-  g.n++;
-  g.html += row(p) + exams.filter(e => e.after === p.id).map(examRow).join('');
+${nav(i)}`, `<script>window.EXAM=${JSON.stringify(e.q)}</script>\n`));
+  }
 });
-const tree = groups.map((g, i) => (i && groups[i - 1].unit === g.unit ? '' : `<h2>${g.unit}</h2>`) +
-  `<details class="box unit"><summary><bdi>${g.topic}</bdi> <small>(${g.n} صفحة)</small></summary>${g.html}</details>`).join('\n');
+
+// index: every unit of the course in order, finished lessons first, the rest marked as coming
+const todo = {};
+for (const [title, list] of require('./toc.json')) {
+  const [u, name] = title.split(': ');
+  const n = +u.replace(/\D/g, '');
+  todo[n] = list; unitNames[n] = unitNames[n] || name;
+}
+const esc = x => x.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const row = s => s.exam
+  ? `<a class="row exam" href="${s.id}.html"><i></i><span>📝 ${s.title}</span><small data-best="${s.id}"></small></a>`
+  : `<a class="row" href="${s.id}.html" data-count="${s.id}" data-total="${s.page.secs.length}"><i></i><span>${s.title}</span><small></small></a>`;
+const unitBox = n => {
+  const mine = seq.filter(s => s.unit === n), rest = todo[n] || [];
+  let html = '', last;
+  for (const s of mine) {
+    if (s.topic !== last && s.topic !== unitNames[n]) html += `<h3><bdi>${s.topic}</bdi></h3>`;
+    last = s.topic;
+    html += row(s);
+  }
+  if (rest.length) html += (mine.length ? '<h3>لسه بتتجهز</h3>' : '') + rest.map(x => `<p class="row soon"><i></i><span><bdi>${esc(x)}</bdi></span></p>`).join('');
+  const ready = mine.filter(s => s.page).length;
+  return `<details class="unit${ready ? '' : ' empty'}" id="u${n}"><summary><b>${n}</b><span><bdi>${unitNames[n]}</bdi><small${ready ? ` data-unit="${n}"` : ''}>${ready ? ready + ' صفحة' : 'قريباً'}</small></span></summary>${html}</details>`;
+};
+const numbers = [...new Set([...Object.keys(unitNames), ...seq.map(s => s.unit)].map(Number))].sort((a, b) => a - b);
 fs.writeFileSync(out('index.html'), shell('index', 'مذاكرة CCNA', `<h1>مذاكرة CCNA</h1>
-${tree}
-<h2>باقي الكورس</h2>
-<div class="nohl">${pending}</div>
-<div class="box"><p><a href="../index.html">🏠 الصفحة الرئيسية</a></p></div>
-<div class="box nohl" id="notebook"><h2>📒 مذكرتي: التظليل والملاحظات</h2></div>`));
+<div class="box nohl" id="start"><p id="overall"></p><div class="meter"><div></div></div><a id="resume" class="go" href="${seq[0].id}.html">▶ ابدأ من أول درس</a></div>
+<input id="search" type="search" placeholder="🔍 دوّر على درس... مثلًا VLAN أو subnet" aria-label="بحث في الدروس">
+<p id="nothing" hidden>مفيش درس بالاسم ده.</p>
+<div class="nohl">
+${numbers.map(unitBox).join('\n')}
+</div>
+<details class="box nohl" id="notebook"><summary>📒 مذكرتي: التظليل والملاحظات</summary></details>
+<p class="nohl"><a href="../old/index.html">النسخة القديمة من دروس الوحدة 2</a></p>`));
 console.log('built', pages.length, 'pages', exams.length, 'exams');

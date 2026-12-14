@@ -10,8 +10,8 @@
 <body data-page="s-01b">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<h1>الدرس 20 — حصة 2: show spanning-tree</h1>
-<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>Spanning-Tree</bdi></p><h1>الدرس 20 — حصة 2: show spanning-tree</h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
 <section data-sec="cmd" id="cmd"><h2>أهم أمر</h2><p><bdi><code>spanning-tree</code></bdi> شغال لوحده على سويتشات Cisco. شوفه بالأمر ده (على <bdi><code>SW1</code></bdi>):</p><pre dir="ltr">SW1# show spanning-tree
 VLAN0001
   Spanning tree enabled protocol ieee
@@ -31,7 +31,7 @@ Fa0/17     Root FWD 19    128.19   P2p</pre></section>
 <section data-sec="ex" id="ex"><h2>مثال محلول</h2><p>تلات سويتشات بنفس الـ priority:</p><table><tr><th>السويتش</th><th>MAC</th></tr><tr><td><bdi><code>SW1</code></bdi></td><td><bdi><code>0011.bb0b.3600</code></bdi></td></tr><tr><td><bdi><code>SW2</code></bdi></td><td><bdi><code>0019.569d.5700</code></bdi></td></tr><tr><td><bdi><code>SW3</code></bdi></td><td><bdi><code>000f.34ca.1000</code></bdi></td></tr></table><ol><li>أقل MAC هو <bdi><code>000f...</code></bdi>، يبقى <b>SW3 هو الـ root</b>.</li><li><bdi><code>SW1</code></bdi> و <bdi><code>SW2</code></bdi> الـ root port بتاعهم هو اللينك المباشر لـ <bdi><code>SW3</code></bdi>.</li><li>اللينك بين <bdi><code>SW1</code></bdi> و <bdi><code>SW2</code></bdi>: الـ MAC بتاع <bdi><code>SW1</code></bdi> أقل، فهو <bdi><code>designated</code></bdi>، و <bdi><code>SW2</code></bdi> يقفل (<bdi><code>Altn BLK</code></bdi>).</li></ol></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
 <div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>priority الظاهرة في VLAN 10 من غير تعديل؟</b></p><button type="button">32778</button><button type="button">32768</button><button type="button">10</button><p class="why" hidden>✅ 32768 + 10.</p></div><div class="quiz"><p><b>This bridge is the root بتظهر فين؟</b></p><button type="button">على الـ root نفسه</button><button type="button">على كل السويتشات</button><button type="button">على المقفول بس</button><p class="why" hidden>✅ </p></div></div>
-<nav class="pages"><a href="s-01a.html">السابقة</a><a href="s-02.html">التالية</a></nav>
+<nav class="pages"><a class="prev" href="s-01a.html"><small>→ السابق</small><span>الدرس 20 — حصة 1: الـ Loop وحله بـ Spanning-Tree</span></a><a class="next" href="s-02.html"><small>التالي ←</small><span>الدرس 21: PVST (شجرة لكل VLAN)</span></a></nav>
 </main>
 <script>window.CARDS=[["أمر يعرض spanning-tree؟","show spanning-tree"],["32769 جت منين؟","32768 + رقم الـ VLAN 1"],["Hello / Max Age / Forward Delay؟","2 / 20 / 15 ثانية"],["Altn BLK؟","alternate port مقفول"]]</script>
 <script src="study.js"></script>

@@ -10,8 +10,8 @@
 <body data-page="v-08">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<h1>الدرس 16: Voice VLAN</h1>
-<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>VLANs و Trunks</bdi></p><h1>الدرس 16: Voice VLAN</h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
 <section data-sec="phone" id="phone"><h2>التليفون والكمبيوتر</h2><p>كابلين = port وكابل زيادة. الحل: <bdi><code>IP phone</code></bdi> جواه <b>سويتش 3 ports</b> (للسويتش، للكمبيوتر، وداخلي للتليفون).</p><figure><svg viewBox="0 0 360 168" width="360" role="img"><rect x="30" y="0" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="27" text-anchor="middle" direction="ltr">PC</text><path d="M180 46v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="62" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="89" text-anchor="middle" direction="ltr">IP Phone (3-port switch)</text><path d="M180 108v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="124" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="151" text-anchor="middle" direction="ltr">Switch Gi0/1</text></svg><figcaption>كابل واحد للسويتش</figcaption></figure><ul><li>ترافيك الكمبيوتر: <b>من غير tag</b> (data VLAN).</li><li>ترافيك التليفون: <b>tagged</b> (voice VLAN، اسمها كمان <bdi><code>AUX VLAN</code></bdi>).</li><li>المسموح بس الاتنين دول.</li></ul></section>
 <section data-sec="cfg" id="cfg"><h2>الإعداد</h2><pre dir="ltr">SW1(config)# vlan 100
 SW1(config-vlan)# name COMPUTER
@@ -28,7 +28,7 @@ SW1# show interfaces gi0/1 trunk
 Status: not-trunking   Vlans allowed: 100-101</pre><p class="tip">مكتوب <bdi><code>not-trunking</code></bdi> بس عمليًا هو trunk صغير.</p></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
 <div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>port فيه تليفون و PC يتضبط؟</b></p><button type="button">access + voice vlan</button><button type="button">trunk + nonegotiate</button><button type="button">dynamic desirable</button><p class="why" hidden>✅ </p></div></div>
-<nav class="pages"><a href="v-07.html">السابقة</a><a href="v-09.html">التالية</a></nav>
+<nav class="pages"><a class="prev" href="v-07.html"><small>→ السابق</small><span>الدرس 15: Native VLAN</span></a><a class="next" href="v-09.html"><small>التالي ←</small><span>الدرس 17: حل مشاكل VLANs و Trunks</span></a></nav>
 </main>
 <script>window.CARDS=[["أمر الـ voice VLAN؟","switchport voice vlan 101"],["التليفون يعرف الـ VLAN من؟","CDP أو LLDP"],["ترافيك الـ PC؟","untagged"]]</script>
 <script src="study.js"></script>

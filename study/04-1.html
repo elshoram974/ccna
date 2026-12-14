@@ -10,8 +10,8 @@
 <body data-page="04-1">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<h1>الدرس 4 — حصة 1: ARP</h1>
-<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<p class="crumb nohl"><a href="index.html#u2">📚 الفهرس</a> ‹ الوحدة 2</p><h1>الدرس 4 — حصة 1: ARP</h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
 <section data-sec="why" id="why"><h2>المشكلة</h2><p>عشان تبعت لجهاز في نفس الشبكة، الحزمة (<bdi><code>IP packet</code></bdi>) لازم تتحط جوه <bdi><code>Ethernet frame</code></bdi> فيه <b>MAC المصدر</b> و<b>MAC الوجهة</b>.</p><p>إنت عارف MAC بتاعك، وعارف IP الوجهة لأنك كتبته. <b>طب MAC الوجهة منين؟</b> هنا <bdi><code>ARP</code></bdi> (<bdi><code>Address Resolution Protocol</code></bdi>): يحوّل IP لـ MAC.</p></section>
 <section data-sec="ex" id="ex"><h2>المثال: H1 عايز H2</h2><table><tr><th>الجهاز</th><th>IP</th><th>MAC</th></tr><tr><td>H1</td><td><bdi><code>192.168.1.1</code></bdi></td><td><bdi><code>00:0c:29:e7:0f:2e</code></bdi></td></tr><tr><td>H2</td><td><bdi><code>192.168.1.2</code></bdi></td><td><bdi><code>00:0c:29:63:af:d0</code></bdi></td></tr></table><p>على H1: <bdi><code>ping 192.168.1.2</code></bdi> فيرجع:</p><pre dir="ltr">Reply from 192.168.1.2: bytes=32 time=15ms TTL=57
 Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)</pre><p><bdi><code>ping</code></bdi> بيستخدم <bdi><code>ICMP</code></bdi>، وقبل أول حزمة لازم <bdi><code>ARP</code></bdi> يجيب الـ MAC.</p></section>
@@ -22,7 +22,7 @@ Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)</pre><p><bdi><code>ping</cod
 224.0.0.22           01-00-5e-00-00-16     static</pre><ul><li><b>dynamic</b>: اتعلّمه بـ ARP، وبيتمسح بعد فترة.</li><li><b>static</b>: النظام ضافه لوحده (broadcast و multicast).</li><li>الـ <bdi><code>dynamic</code></bdi> هو دليل إن ARP اشتغل.</li></ul></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
 <div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>ARP بيبدأ من معلومة إيه؟</b></p><button type="button">IP الوجهة</button><button type="button">MAC الوجهة</button><button type="button">Port الوجهة</button><p class="why" hidden>✅ ويرجع MAC.</p></div><div class="quiz"><p><b>مين بيستلم ARP Request؟</b></p><button type="button">كل أجهزة الشبكة المحلية</button><button type="button">H2 بس</button><button type="button">كل الإنترنت</button><p class="why" hidden>✅ Broadcast داخل الشبكة.</p></div></div>
-<nav class="pages"><a href="03-1.html">السابقة</a><a href="04-2.html">التالية</a></nav>
+<nav class="pages"><a class="prev" href="exam-1.html"><small>→ السابق</small><span>📝 امتحان 1: الدروس 1 لـ 3</span></a><a class="next" href="04-2.html"><small>التالي ←</small><span>الدرس 4 — حصة 2: ARP في Wireshark ومع Routers</span></a></nav>
 </main>
 <script>window.CARDS=[["ARP بيعمل إيه؟","يجيب MAC لعنوان IP معروف"],["ARP Request نوعه؟","Broadcast"],["ARP Reply نوعه؟","Unicast"],["أمر عرض الجدول؟","arp -a"],["عنوان MAC للـ broadcast؟","FF:FF:FF:FF:FF:FF"]]</script>
 <script src="study.js"></script>

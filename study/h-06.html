@@ -10,8 +10,8 @@
 <body data-page="h-06">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<h1>الدرس 59: InterVLAN Routing</h1>
-<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<p class="crumb nohl"><a href="index.html#u4">📚 الفهرس</a> ‹ الوحدة 4 ‹ <bdi>Routing</bdi></p><h1>الدرس 59: InterVLAN Routing</h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
 <section data-sec="opts" id="opts"><h2>3 طرق</h2><table><tr><th>الطريقة</th><th>الجهاز</th><th>امتى</th></tr><tr><td><bdi><code>Router on a stick</code></bdi></td><td>راوتر + سويتش L2</td><td>شبكة صغيرة</td></tr><tr><td><bdi><code>SVI</code></bdi></td><td><bdi><code>multilayer switch</code></bdi></td><td>أكتر من port في الـ VLAN</td></tr><tr><td><bdi><code>Routed port</code></bdi></td><td><bdi><code>multilayer switch</code></bdi></td><td>port واحد للشبكة دي</td></tr></table></section>
 <section data-sec="svi" id="svi"><h2>SVI</h2><pre dir="ltr">SW1(config)# ip routing
 SW1(config)# interface vlan 10
@@ -28,7 +28,7 @@ SW3(config-if)# ip address 192.168.10.254 255.255.255.0</pre><ul><li>مش تاب
 <section data-sec="ex" id="ex"><h2>تمرين</h2><p>✏️ <b>جرّب:</b> SVI بتاع VLAN 10 حالتها <bdi><code>up/down</code></bdi>. السبب؟</p><details><summary>الحل</summary><p>مفيش port شغال في VLAN 10 (أو الـ VLAN مش موجودة). اتأكد بـ <bdi><code>show vlan brief</code></bdi>.</p></details></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
 <div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>SVI up/down غالبًا؟</b></p><button type="button">مفيش port active في الـ VLAN</button><button type="button">IP غلط</button><button type="button">كابل console</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>routed port يدعم sub-interfaces على السويتش؟</b></p><button type="button">لأ</button><button type="button">أيوه</button><button type="button">في access بس</button><p class="why" hidden>✅ </p></div></div>
-<nav class="pages"><a href="h-05.html">السابقة</a><a href="h-07.html">التالية</a></nav>
+<nav class="pages"><a class="prev" href="h-05.html"><small>→ السابق</small><span>الدرس 58: Router on a Stick</span></a><a class="next" href="h-07.html"><small>التالي ←</small><span>الدرس 60: Traceroute</span></a></nav>
 </main>
 <script>window.CARDS=[["SVI؟","interface افتراضي للـ VLAN"],["أمر تشغيل الـ routing؟","ip routing"],["تحويل port لـ L3؟","no switchport"]]</script>
 <script src="study.js"></script>

@@ -10,8 +10,8 @@
 <body data-page="08-2">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<h1>الدرس 8 — حصة 2: Traceroute و Redirect و Unreachable</h1>
-<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<p class="crumb nohl"><a href="index.html#u2">📚 الفهرس</a> ‹ الوحدة 2</p><h1>الدرس 8 — حصة 2: Traceroute و Redirect و Unreachable</h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
 <section data-sec="tr" id="tr"><h2>Traceroute</h2><p>بيعرفك كل <bdi><code>Router</code></bdi> (hop) في الطريق. بيلعب على <bdi><code>TTL</code></bdi>:</p><figure><svg viewBox="0 0 360 168" width="360" role="img"><rect x="30" y="0" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="27" text-anchor="middle" direction="ltr">TTL=1 : R1 drops, sends Type 11</text><path d="M180 46v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="62" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="89" text-anchor="middle" direction="ltr">TTL=2 : R2 drops, sends Type 11</text><path d="M180 108v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="124" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="151" text-anchor="middle" direction="ltr">TTL=3 : reaches the Server</text></svg><figcaption>كل مرة TTL يزيد واحد</figcaption></figure><figure><img src="../images/lesson08/img_5.jpg" alt="فكرة Traceroute" loading="lazy"><figcaption>فكرة Traceroute</figcaption></figure><pre dir="ltr">Router# traceroute 10.0.0.5
  1 10.0.0.1 4 ms 2 ms 1 ms
  2 10.0.0.3 8 ms 6 ms 5 ms
@@ -21,7 +21,7 @@
 <section data-sec="lab" id="lab"><h2>تمرين</h2><ol><li><bdi><code>ping 8.8.8.8</code></bdi> والتقط بفلتر <bdi><code>icmp</code></bdi>، واكتب Type في الطلب والرد.</li><li><bdi><code>tracert 8.8.8.8</code></bdi> واكتب عدد الـ hops.</li><li><bdi><code>ping -i 1 8.8.8.8</code></bdi> واقرا الرسالة اللي رجعت ومين بعتها.</li></ol></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
 <div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>ping -i 1 لعنوان بعيد يرجع؟</b></p><button type="button">TTL expired من الراوتر الأول</button><button type="button">رد عادي</button><button type="button">Port unreachable</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>أمر يمنع Redirect؟</b></p><button type="button">no ip redirects</button><button type="button">no icmp</button><button type="button">shutdown</button><p class="why" hidden>✅ </p></div></div>
-<nav class="pages"><a href="08-1.html">السابقة</a><a href="09-1.html">التالية</a></nav>
+<nav class="pages"><a class="prev" href="08-1.html"><small>→ السابق</small><span>الدرس 8 — حصة 1: ICMP و Ping</span></a><a class="next" href="09-1.html"><small>التالي ←</small><span>الدرس 9 — حصة 1: DNS والأسماء</span></a></nav>
 </main>
 <script>window.CARDS=[["Traceroute بيعتمد على؟","TTL متزايد و Time Exceeded"],["tracert في Windows يبعت؟","ICMP Echo"],["Redirect رقمه؟","Type 5"],["Code 0 مقابل 1؟","الشبكة / الجهاز"]]</script>
 <script src="study.js"></script>

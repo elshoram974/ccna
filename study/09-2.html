@@ -10,8 +10,8 @@
 <body data-page="09-2">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<h1>الدرس 9 — حصة 2: خطوات الاستعلام و UDP/TCP و Wireshark</h1>
-<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<p class="crumb nohl"><a href="index.html#u2">📚 الفهرس</a> ‹ الوحدة 2</p><h1>الدرس 9 — حصة 2: خطوات الاستعلام و UDP/TCP و Wireshark</h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
 <section data-sec="cfg" id="cfg"><h2>جهازك بيسأل مين؟</h2><pre dir="ltr">C:\&gt; ipconfig /all
  IPv4 Address . . : 10.56.100.1
  Subnet Mask  . . : 255.255.255.0
@@ -29,7 +29,7 @@ Transaction ID 0x2b4c, Flags 0x8180 (no error)
 Answer: A 95.85.36.216</pre><p><bdi><code>Transaction ID</code></bdi> بيربط الرد بالسؤال، لأن UDP مفيهوش اتصال. بعد الرد يبدأ <bdi><code>3-way handshake</code></bdi> على <bdi><code>80</code></bdi> أو <bdi><code>443</code></bdi>.</p></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
 <div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>الاستعلام العادي؟</b></p><button type="button">UDP 53</button><button type="button">TCP 80</button><button type="button">UDP 67</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>Zone transfer؟</b></p><button type="button">TCP 53</button><button type="button">UDP 53</button><button type="button">ICMP</button><p class="why" hidden>✅ </p></div></div>
-<nav class="pages"><a href="09-1.html">السابقة</a><a href="09-3.html">التالية</a></nav>
+<nav class="pages"><a class="prev" href="09-1.html"><small>→ السابق</small><span>الدرس 9 — حصة 1: DNS والأسماء</span></a><a class="next" href="09-3.html"><small>التالي ←</small><span>الدرس 9 — حصة 3: Records و Cisco و حل المشاكل</span></a></nav>
 </main>
 <script>window.CARDS=[["Port DNS؟","53"],["إمتى TCP؟","Zone transfer أو رد كبير"],["Recursive؟","هات الإجابة النهائية"],["Transaction ID؟","يطابق الرد بالسؤال"]]</script>
 <script src="study.js"></script>

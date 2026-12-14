@@ -10,8 +10,8 @@
 <body data-page="u3-05">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<h1>الدرس 5: السويتش بيتعلم MAC إزاي</h1>
-<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>Network Access (LAN)</bdi></p><h1>الدرس 5: السويتش بيتعلم MAC إزاي</h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
 <section data-sec="rule" id="rule"><h2>القاعدتين</h2><ul><li><b>يتعلم</b> من عنوان <b>المصدر</b>: يسجل (MAC ، port).</li><li><b>يوجّه</b> حسب عنوان <b>الوجهة</b>: يعرفه؟ يبعت على port بتاعه. ميعرفوش؟ <b>flood</b>.</li></ul></section>
 <section data-sec="story" id="story"><h2>مثال</h2><ol><li>H1 (<bdi><code>AAA</code></bdi>) يبعت لـ H2 (<bdi><code>BBB</code></bdi>). السويتش يسجل <bdi><code>AAA</code></bdi> على port 1.</li><li>مش عارف <bdi><code>BBB</code></bdi>: يبعت لـ H2 و H3.</li><li>H2 يقبل، و H3 يرمي.</li><li>H2 يرد: السويتش يسجل <bdi><code>BBB</code></bdi> على port 2.</li><li>من دلوقتي الفريمات بينهم بس، و H3 ميشوفهاش.</li></ol></section>
 <section data-sec="show" id="show"><h2>على السويتش</h2><pre dir="ltr">SW1# show interfaces status
@@ -29,7 +29,7 @@ SW1# clear mac address-table dynamic        ! or: address / interface / vlan</pr
 <section data-sec="two" id="two"><h2>سويتشين</h2><p>لو فيه SW1 و SW2 متوصلين على <bdi><code>Gi0/3</code></bdi>، SW1 هيسجل أجهزة SW2 <b>كلها</b> على <bdi><code>Gi0/3</code></bdi>. يعني port واحد ممكن يكون عليه MAC كتير.</p><p><b>تمرين (Packet Tracer):</b> switch و 3 أجهزة، <bdi><code>ping</code></bdi> ثم اعرض الجدول قبل وبعد.</p></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
 <div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>فريم لوجهة مش في الجدول؟</b></p><button type="button">يتبعت لكل الـ ports إلا المصدر</button><button type="button">يترمي</button><button type="button">يروح للراوتر بس</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>الأمر اللي يعرض الجدول؟</b></p><button type="button">show mac address-table</button><button type="button">show arp</button><button type="button">show ip route</button><p class="why" hidden>✅ </p></div></div>
-<nav class="pages"><a href="u3-04.html">السابقة</a><a href="u3-06.html">التالية</a></nav>
+<nav class="pages"><a class="prev" href="u3-04.html"><small>→ السابق</small><span>الدرس 4: Broadcast Domain</span></a><a class="next" href="u3-06.html"><small>التالي ←</small><span>الدرس 6: Power over Ethernet</span></a></nav>
 </main>
 <script>window.CARDS=[["بيتعلم من؟","Source MAC"],["بيوجّه حسب؟","Destination MAC"],["وجهة مجهولة؟","Flood"],["Aging الافتراضي؟","300 ثانية"]]</script>
 <script src="study.js"></script>

@@ -10,8 +10,8 @@
 <body data-page="v-03b">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<h1>الدرس 11 — حصة 2: تجربة VTP</h1>
-<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>VLANs و Trunks</bdi></p><h1>الدرس 11 — حصة 2: تجربة VTP</h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
 <section data-sec="cfg" id="cfg"><h2>الإعداد</h2><pre dir="ltr">SW1# show vtp status
 Configuration Revision : 0
 VTP Operating Mode     : Server
@@ -27,7 +27,7 @@ SW2(config)# vlan 50
 SW2(config)# vtp mode transparent</pre><table><tr><th>SW2 وضعه</th><th>VLAN اتعملت على SW1</th><th>النتيجة</th></tr><tr><td>client</td><td>40</td><td>SW2 يتعلمها ويمررها لـ SW3</td></tr><tr><td>transparent</td><td>50</td><td>SW2 <b>متظهرش</b> عنده، بس تظهر على SW3</td></tr><tr><td>transparent</td><td>60 على SW2</td><td>تفضل محلية، SW1 و SW3 ميشوفوهاش</td></tr></table><p class="tip">كل تعديل VLAN = revision + 1.</p></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
 <div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>Transparent في النص، VLAN جديدة على الـ server؟</b></p><button type="button">توصل للي بعده</button><button type="button">تقف عنده</button><button type="button">تتضاف عنده</button><p class="why" hidden>✅ </p></div></div>
-<nav class="pages"><a href="v-03a.html">السابقة</a><a href="v-04.html">التالية</a></nav>
+<nav class="pages"><a class="prev" href="v-03a.html"><small>→ السابق</small><span>الدرس 11 — حصة 1: VTP</span></a><a class="next" href="v-04.html"><small>التالي ←</small><span>الدرس 12: تغليف 802.1Q</span></a></nav>
 </main>
 <script>window.CARDS=[["شرط التزامن؟","نفس domain name و trunk"],["يعرض رقم الـ revision؟","show vtp status"]]</script>
 <script src="study.js"></script>

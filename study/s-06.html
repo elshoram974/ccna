@@ -10,8 +10,8 @@
 <body data-page="s-06">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<h1>الدرس 25: PortFast</h1>
-<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>Spanning-Tree</bdi></p><h1>الدرس 25: PortFast</h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
 <section data-sec="what" id="what"><h2>بيعمل إيه</h2><p><bdi><code>PortFast</code></bdi> للـ ports اللي عليها <b>أجهزة</b> (PC، سيرفر، طابعة) مش سويتشات. بيعمل حاجتين:</p><ol><li>الـ port يروح <bdi><code>forwarding</code></bdi> على طول، من غير <bdi><code>listening</code></bdi> و <bdi><code>learning</code></bdi>.</li><li>لما يطلع أو يقع، السويتش <b>مبيبعتش</b> <bdi><code>TCN</code></bdi>.</li></ol><p><bdi><code>TCN</code></bdi> (<bdi><code>Topology Change Notification</code></bdi>) رسالة معناها "الشبكة اتغيرت". بعدها السويتشات بتمسح الـ <bdi><code>MAC table</code></bdi> بسرعة (<bdi><code>aging</code></bdi> ينزل من 300 لـ 15 ثانية)، فيحصل <bdi><code>flooding</code></bdi>. جهاز بيتقفل ويتفتح مش سبب كفاية لده.</p></section>
 <section data-sec="cfg" id="cfg"><h2>الإعداد</h2><pre dir="ltr">SW1(config)# interface fa0/1
 SW1(config-if)# spanning-tree portfast
@@ -22,7 +22,7 @@ SW1(config-if)# spanning-tree portfast
   Number of topology changes 6 last change occurred 00:01:12 ago</pre></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
 <div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>ينفع PortFast على لينك بين سويتشين؟</b></p><button type="button">لأ، ممكن loop</button><button type="button">أيوه</button><button type="button">أيوه لو Gigabit</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>portfast default بيأثر على؟</b></p><button type="button">access ports</button><button type="button">trunk ports</button><button type="button">كل الـ ports</button><p class="why" hidden>✅ </p></div></div>
-<nav class="pages"><a href="s-05.html">السابقة</a><a href="s-07a.html">التالية</a></nav>
+<nav class="pages"><a class="prev" href="s-05.html"><small>→ السابق</small><span>الدرس 24: حساب الـ Cost</span></a><a class="next" href="s-07a.html"><small>التالي ←</small><span>الدرس 26 — حصة 1: Rapid Spanning-Tree</span></a></nav>
 </main>
 <script>window.CARDS=[["PortFast على أنهي ports؟","اللي عليها أجهزة"],["فايدتين PortFast؟","forwarding فورًا، ومفيش TCN"],["أمر تشغيله للكل؟","spanning-tree portfast default"],["TCN؟","إشعار إن الـ topology اتغيرت"]]</script>
 <script src="study.js"></script>

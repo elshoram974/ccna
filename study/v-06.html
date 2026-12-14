@@ -10,8 +10,8 @@
 <body data-page="v-06">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<h1>الدرس 14: DTP</h1>
-<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>VLANs و Trunks</bdi></p><h1>الدرس 14: DTP</h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
 <section data-sec="what" id="what"><h2>DTP</h2><p><bdi><code>Dynamic Trunking Protocol</code></bdi> (Cisco) بيتفاوض: الـ port يبقى access ولا trunk. شغال افتراضيًا (<bdi><code>dynamic auto</code></bdi> أو <bdi><code>desirable</code></bdi> حسب الموديل).</p><pre dir="ltr">SW1# show interfaces fa0/24 switchport
 Administrative Mode: dynamic auto
 Negotiation of Trunking: On</pre></section>
@@ -22,7 +22,7 @@ SW1# show interfaces fa0/24 switchport | include Negotiation
 Negotiation of Trunking: Off</pre><p class="tip">أمان: اقفل DTP، وإلا جهاز غريب ممكن يعمل trunk ويشوف كل الـ VLANs.</p></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
 <div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>يقفل DTP على port فيه PC؟</b></p><button type="button">switchport mode access</button><button type="button">switchport mode trunk</button><button type="button">vtp mode off</button><p class="why" hidden>✅ </p></div></div>
-<nav class="pages"><a href="v-05.html">السابقة</a><a href="v-07.html">التالية</a></nav>
+<nav class="pages"><a class="prev" href="v-05.html"><small>→ السابق</small><span>الدرس 13: إعداد Trunk</span></a><a class="next" href="v-07.html"><small>التالي ←</small><span>الدرس 15: Native VLAN</span></a></nav>
 </main>
 <script>window.CARDS=[["يقفل DTP على trunk؟","switchport nonegotiate"],["mode trunk يقفل DTP؟","لأ"]]</script>
 <script src="study.js"></script>

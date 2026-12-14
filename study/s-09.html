@@ -10,8 +10,8 @@
 <body data-page="s-09">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<h1>الدرس 28: BPDU Guard</h1>
-<p class="box nohl">ظلّل أي جملة بإنك تحددها وتختار لون. اضغط على التظليل يتمسح. تحت كل جزء مكان لملاحظتك.</p>
+<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>Spanning-Tree</bdi></p><h1>الدرس 28: BPDU Guard</h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
 <section data-sec="why" id="why"><h2>الخطر</h2><p>السويتش بيستقبل <bdi><code>BPDU</code></bdi> من أي port. شخص على port جهاز ممكن يشغّل أداة تبعت BPDU بـ <bdi><code>Bridge ID</code></bdi> أحسن، فيبقى هو الـ <b>root</b>. لو موصل بسويتشين، الترافيك يعدي من عنده ويقراه (<bdi><code>man in the middle</code></bdi>).</p><figure><svg viewBox="0 0 360 168" width="360" role="img"><rect x="30" y="0" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="27" text-anchor="middle" direction="ltr">Attacker PC sends a better BPDU</text><path d="M180 46v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="62" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="89" text-anchor="middle" direction="ltr">BPDU Guard on the port</text><path d="M180 108v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="124" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="151" text-anchor="middle" direction="ltr">Port goes err-disabled</text></svg><figcaption>الـ port بيتقفل أول ما يستقبل BPDU</figcaption></figure></section>
 <section data-sec="cfg" id="cfg"><h2>الإعداد</h2><p>على port واحد:</p><pre dir="ltr">SW2(config)# interface fa0/2
 SW2(config-if)# spanning-tree bpduguard enable</pre><p>أو على كل ports الـ <bdi><code>PortFast</code></bdi> (الأفضل):</p><pre dir="ltr">SW2(config)# spanning-tree portfast default
@@ -26,7 +26,7 @@ Portfast Default             is enabled
 PortFast BPDU Guard Default  is enabled</pre></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
 <div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>port عليه BPDU Guard استقبل BPDU؟</b></p><button type="button">err-disabled</button><button type="button">blocking بس</button><button type="button">يبقى root port</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>يتحط فين؟</b></p><button type="button">ports الأجهزة</button><button type="button">trunks بين السويتشات</button><button type="button">ports الـ root</button><p class="why" hidden>✅ </p></div></div>
-<nav class="pages"><a href="s-08.html">السابقة</a><a href="w-01a.html">التالية</a></nav>
+<nav class="pages"><a class="prev" href="s-08.html"><small>→ السابق</small><span>الدرس 27: إعداد Rapid PVST</span></a><a class="next" href="exam-7.html"><small>التالي ←</small><span>📝 امتحان 7: Spanning-Tree</span></a></nav>
 </main>
 <script>window.CARDS=[["BPDU Guard بيعمل إيه؟","يقفل الـ port لو استقبل BPDU"],["الحالة بعدها؟","err-disabled"],["ترجيع الـ port؟","شيل السبب ثم shutdown و no shutdown"],["تشغيله على كل PortFast ports؟","spanning-tree portfast bpduguard default"]]</script>
 <script src="study.js"></script>

@@ -10,20 +10,29 @@
 <body data-page="s-08">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>Spanning-Tree</bdi></p><h1>الدرس 27: إعداد Rapid PVST</h1>
+<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>Spanning-Tree</bdi></p><h1><span class="ar">الدرس 27: إعداد Rapid PVST</span><span class="en" dir="ltr">Lesson 27: Configuring Rapid PVST</span></h1>
 <p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
-<section data-sec="cfg" id="cfg"><h2>الإعداد</h2><pre dir="ltr">SW1(config)# spanning-tree mode rapid-pvst
+<section data-sec="cfg" id="cfg"><h2><span class="ar">الإعداد</span><span class="en" dir="ltr">Configuration</span></h2><div class="ar"><pre dir="ltr">SW1(config)# spanning-tree mode rapid-pvst
 SW2(config)# spanning-tree mode rapid-pvst
-SW3(config)# spanning-tree mode rapid-pvst</pre><p>أمر واحد. <bdi><code>rapid-pvst</code></bdi> يعني شجرة <bdi><code>rapid</code></bdi> لكل VLAN.</p></section>
-<section data-sec="debug" id="debug"><h2>شوف الـ sync</h2><p>اقفل الـ ports على <bdi><code>SW1</code></bdi>، شغّل <bdi><code>debug spanning-tree events</code></bdi> على التلاتة، وافتح port:</p><pre dir="ltr">SW1# RSTP(1): Fa0/14 is now designated
+SW3(config)# spanning-tree mode rapid-pvst</pre><p>أمر واحد. <bdi><code>rapid-pvst</code></bdi> يعني شجرة <bdi><code>rapid</code></bdi> لكل VLAN.</p></div><div class="en" dir="ltr"><pre dir="ltr">SW1(config)# spanning-tree mode rapid-pvst
+SW2(config)# spanning-tree mode rapid-pvst
+SW3(config)# spanning-tree mode rapid-pvst</pre><p>One command. <bdi><code>rapid-pvst</code></bdi> means a <bdi><code>rapid</code></bdi> tree per VLAN.</p></div></section>
+<section data-sec="debug" id="debug"><h2><span class="ar">شوف الـ sync</span><span class="en" dir="ltr">Watch the sync</span></h2><div class="ar"><p>اقفل الـ ports على <bdi><code>SW1</code></bdi>، شغّل <bdi><code>debug spanning-tree events</code></bdi> على التلاتة، وافتح port:</p><pre dir="ltr">SW1# RSTP(1): Fa0/14 is now designated
 SW1# RSTP(1): transmitting a proposal on Fa0/14
 SW2# RSTP(1): updt roles, received superior bpdu on Fa0/14
 SW2# RSTP(1): Fa0/14 is now root port
 SW2# RSTP(1): transmitting an agreement on Fa0/14
 SW1# RSTP(1): received an agreement on Fa0/14
 SW2# RSTP(1): transmitting a proposal on Fa0/16
-SW3# RSTP(1): transmitting an agreement on Fa0/16</pre><p class="tip"><bdi><code>debug spanning-tree bpdu</code></bdi> يوريك الـ BPDUs. لو عايز تقرا محتواها استخدم <bdi><code>Wireshark</code></bdi>. وبعد ما تخلص: <bdi><code>undebug all</code></bdi>.</p></section>
-<section data-sec="ver" id="ver"><h2>التأكد</h2><pre dir="ltr">SW3# show spanning-tree
+SW3# RSTP(1): transmitting an agreement on Fa0/16</pre><p class="tip"><bdi><code>debug spanning-tree bpdu</code></bdi> يوريك الـ BPDUs. لو عايز تقرا محتواها استخدم <bdi><code>Wireshark</code></bdi>. وبعد ما تخلص: <bdi><code>undebug all</code></bdi>.</p></div><div class="en" dir="ltr"><p>Shut the ports on <bdi><code>SW1</code></bdi>, run <bdi><code>debug spanning-tree events</code></bdi> on all three, then enable a port:</p><pre dir="ltr">SW1# RSTP(1): Fa0/14 is now designated
+SW1# RSTP(1): transmitting a proposal on Fa0/14
+SW2# RSTP(1): updt roles, received superior bpdu on Fa0/14
+SW2# RSTP(1): Fa0/14 is now root port
+SW2# RSTP(1): transmitting an agreement on Fa0/14
+SW1# RSTP(1): received an agreement on Fa0/14
+SW2# RSTP(1): transmitting a proposal on Fa0/16
+SW3# RSTP(1): transmitting an agreement on Fa0/16</pre><p class="tip"><bdi><code>debug spanning-tree bpdu</code></bdi> shows the BPDUs. To read their content use <bdi><code>Wireshark</code></bdi>. When done: <bdi><code>undebug all</code></bdi>.</p></div></section>
+<section data-sec="ver" id="ver"><h2><span class="ar">التأكد</span><span class="en" dir="ltr">Verify</span></h2><div class="ar"><pre dir="ltr">SW3# show spanning-tree
 VLAN0001
   Spanning tree enabled protocol rstp
   Root ID    Priority 4097
@@ -32,17 +41,29 @@ VLAN0001
 
 Interface  Role Sts Cost  Prio.Nbr Type
 Fa0/14     Root FWD 19    128.14   P2p
-Fa0/16     Altn BLK 19    128.16   P2p</pre><p><bdi><code>protocol rstp</code></bdi> (القديم كان <bdi><code>ieee</code></bdi>). و <bdi><code>show</code></bdi> لسه بيكتب <bdi><code>BLK</code></bdi> للـ port المقفول.</p></section>
-<section data-sec="cases" id="cases"><h2>تجارب</h2><table><tr><th>التجربة</th><th>اللي هتشوفه</th></tr><tr><td><bdi><code>hub</code></bdi> بين SW2 و SW3 ولينكين</td><td>على SW2 port <bdi><code>Desg</code></bdi> والتاني <bdi><code>Back BLK</code></bdi>، والنوع <bdi><code>Shr</code></bdi> والـ cost <bdi><code>100</code></bdi></td></tr><tr><td>تقفل الـ root port بتاع SW3</td><td>الـ alternate يبقى root port فورًا</td></tr><tr><td>تقفل اللينك بين SW1 و SW2</td><td>SW2 يفتكر نفسه root لحظة، لحد ما ييجيله BPDU أحسن من SW3</td></tr><tr><td>SW2 يرجع <bdi><code>mode pvst</code></bdi></td><td>جيرانه يكتبوا <bdi><code>P2p Peer(STP)</code></bdi>، واللينك يعدي على listening و learning</td></tr></table></section>
-<section data-sec="edge" id="edge"><h2>الـ Edge port</h2><p>port عليه جهاز من غير <bdi><code>portfast</code></bdi> هيفضل يبعت <bdi><code>proposal</code></bdi> للجهاز ومحدش يرد، وبعد المؤقتات يبقى forwarding. الحل:</p><pre dir="ltr">SW2(config)# interface fa0/2
+Fa0/16     Altn BLK 19    128.16   P2p</pre><p><bdi><code>protocol rstp</code></bdi> (القديم كان <bdi><code>ieee</code></bdi>). و <bdi><code>show</code></bdi> لسه بيكتب <bdi><code>BLK</code></bdi> للـ port المقفول.</p></div><div class="en" dir="ltr"><pre dir="ltr">SW3# show spanning-tree
+VLAN0001
+  Spanning tree enabled protocol rstp
+  Root ID    Priority 4097
+             Address  0011.bb0b.3600
+             Cost     19
+
+Interface  Role Sts Cost  Prio.Nbr Type
+Fa0/14     Root FWD 19    128.14   P2p
+Fa0/16     Altn BLK 19    128.16   P2p</pre><p><bdi><code>protocol rstp</code></bdi> (classic showed <bdi><code>ieee</code></bdi>). <bdi><code>show</code></bdi> still prints <bdi><code>BLK</code></bdi> for a blocked port.</p></div></section>
+<section data-sec="cases" id="cases"><h2><span class="ar">تجارب</span><span class="en" dir="ltr">Experiments</span></h2><div class="ar"><table><tr><th>التجربة</th><th>اللي هتشوفه</th></tr><tr><td><bdi><code>hub</code></bdi> بين SW2 و SW3 ولينكين</td><td>على SW2 port <bdi><code>Desg</code></bdi> والتاني <bdi><code>Back BLK</code></bdi>، والنوع <bdi><code>Shr</code></bdi> والـ cost <bdi><code>100</code></bdi></td></tr><tr><td>تقفل الـ root port بتاع SW3</td><td>الـ alternate يبقى root port فورًا</td></tr><tr><td>تقفل اللينك بين SW1 و SW2</td><td>SW2 يفتكر نفسه root لحظة، لحد ما ييجيله BPDU أحسن من SW3</td></tr><tr><td>SW2 يرجع <bdi><code>mode pvst</code></bdi></td><td>جيرانه يكتبوا <bdi><code>P2p Peer(STP)</code></bdi>، واللينك يعدي على listening و learning</td></tr></table></div><div class="en" dir="ltr"><table><tr><th>Experiment</th><th>What you see</th></tr><tr><td>a <bdi><code>hub</code></bdi> between SW2 and SW3 with two links</td><td>on SW2 one port <bdi><code>Desg</code></bdi>, the other <bdi><code>Back BLK</code></bdi>, type <bdi><code>Shr</code></bdi>, cost <bdi><code>100</code></bdi></td></tr><tr><td>shut SW3's root port</td><td>the alternate becomes root port at once</td></tr><tr><td>shut the SW1–SW2 link</td><td>SW2 briefly thinks it is root, until a better BPDU arrives from SW3</td></tr><tr><td>SW2 back to <bdi><code>mode pvst</code></bdi></td><td>neighbors show <bdi><code>P2p Peer(STP)</code></bdi> and the link goes through listening and learning</td></tr></table></div></section>
+<section data-sec="edge" id="edge"><h2><span class="ar">الـ Edge port</span><span class="en" dir="ltr">Edge ports</span></h2><div class="ar"><p>port عليه جهاز من غير <bdi><code>portfast</code></bdi> هيفضل يبعت <bdi><code>proposal</code></bdi> للجهاز ومحدش يرد، وبعد المؤقتات يبقى forwarding. الحل:</p><pre dir="ltr">SW2(config)# interface fa0/2
 SW2(config-if)# spanning-tree portfast
 SW2# show spanning-tree | begin Interface
-Fa0/2   Desg FWD 19   128.4   P2p Edge</pre><p class="tip">لو <bdi><code>edge port</code></bdi> استقبل <bdi><code>BPDU</code></bdi>، بيفقد صفة الـ edge ويتعامل عادي.</p></section>
+Fa0/2   Desg FWD 19   128.4   P2p Edge</pre><p class="tip">لو <bdi><code>edge port</code></bdi> استقبل <bdi><code>BPDU</code></bdi>، بيفقد صفة الـ edge ويتعامل عادي.</p></div><div class="en" dir="ltr"><p>A PC port without <bdi><code>portfast</code></bdi> keeps sending <bdi><code>proposal</code></bdi> to the PC with no answer, and only forwards after the timers. Fix:</p><pre dir="ltr">SW2(config)# interface fa0/2
+SW2(config-if)# spanning-tree portfast
+SW2# show spanning-tree | begin Interface
+Fa0/2   Desg FWD 19   128.4   P2p Edge</pre><p class="tip">If an <bdi><code>edge port</code></bdi> receives a <bdi><code>BPDU</code></bdi>, it loses edge status and behaves normally.</p></div></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
-<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>show spanning-tree في rapid-pvst يكتب protocol؟</b></p><button type="button">rstp</button><button type="button">ieee</button><button type="button">pvst</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>علامة إن فيه hub؟</b></p><button type="button">النوع Shr</button><button type="button">النوع P2p Edge</button><button type="button">Peer(STP)</button><p class="why" hidden>✅ half duplex.</p></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>show spanning-tree في rapid-pvst يكتب protocol؟</b></p><button type="button">rstp</button><button type="button">ieee</button><button type="button">pvst</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>علامة إن فيه hub؟</b></p><button type="button">النوع Shr</button><button type="button">النوع P2p Edge</button><button type="button">Peer(STP)</button><p class="why" hidden>✅ half duplex.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>In rapid-pvst, show spanning-tree prints protocol?</b></p><button type="button">rstp</button><button type="button">ieee</button><button type="button">pvst</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>A sign there is a hub?</b></p><button type="button">type Shr</button><button type="button">type P2p Edge</button><button type="button">Peer(STP)</button><p class="why" hidden>✅ Half duplex.</p></div></div></div>
 <nav class="pages"><a class="prev" href="s-07b.html"><small>→ السابق</small><span>الدرس 26 — حصة 2: السرعة جاية منين</span></a><a class="next" href="s-09.html"><small>التالي ←</small><span>الدرس 28: BPDU Guard</span></a></nav>
 </main>
-<script>window.CARDS=[["أمر تشغيل RSTP؟","spanning-tree mode rapid-pvst"],["Peer(STP)؟","الجار شغال بالقديم"],["Back BLK؟","backup port مقفول"],["من غير portfast في RSTP؟","الـ port يتأخر لحد ما المؤقت يخلص"]]</script>
+<script>window.CARDS=[["أمر تشغيل RSTP؟","spanning-tree mode rapid-pvst"],["Peer(STP)؟","الجار شغال بالقديم"],["Back BLK؟","backup port مقفول"],["من غير portfast في RSTP؟","الـ port يتأخر لحد ما المؤقت يخلص"]];window.CARDS_EN=[["Command to run RSTP?","spanning-tree mode rapid-pvst"],["Peer(STP)?","the neighbor runs classic STP"],["Back BLK?","backup port, blocked"],["No portfast in RSTP?","the port waits for the timer"]]</script>
 <script src="terms.js"></script>
 <script src="study.js"></script>
 </body>

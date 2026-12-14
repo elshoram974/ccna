@@ -10,26 +10,37 @@
 <body data-page="v-03b">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>VLANs و Trunks</bdi></p><h1>الدرس 11 — حصة 2: تجربة VTP</h1>
+<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>VLANs و Trunks</bdi></p><h1><span class="ar">الدرس 11 — حصة 2: تجربة VTP</span><span class="en" dir="ltr">Lesson 11, part 2: Trying VTP</span></h1>
 <p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
-<section data-sec="cfg" id="cfg"><h2>الإعداد</h2><pre dir="ltr">SW1# show vtp status
+<section data-sec="cfg" id="cfg"><h2><span class="ar">الإعداد</span><span class="en" dir="ltr">Configuration</span></h2><div class="ar"><pre dir="ltr">SW1# show vtp status
 Configuration Revision : 0
 VTP Operating Mode     : Server
 VTP Domain Name        :
 
 SW1(config)# vlan 10
 SW1(config-vlan)# name Printers
-SW1(config)# vtp domain NETWORKLESSONS</pre><p>من غير <b>domain name</b> مفيش تزامن. سويتش الـ domain بتاعه فاضي بياخد أول اسم يسمعه. للمتابعة: <bdi><code>debug sw-vlan vtp events</code></bdi>، وبعدها <bdi><code>no debug all</code></bdi>.</p></section>
-<section data-sec="modes" id="modes"><h2>تغيير الأوضاع</h2><pre dir="ltr">SW2(config)# vtp mode client
+SW1(config)# vtp domain NETWORKLESSONS</pre><p>من غير <b>domain name</b> مفيش تزامن. سويتش الـ domain بتاعه فاضي بياخد أول اسم يسمعه. للمتابعة: <bdi><code>debug sw-vlan vtp events</code></bdi>، وبعدها <bdi><code>no debug all</code></bdi>.</p></div><div class="en" dir="ltr"><pre dir="ltr">SW1# show vtp status
+Configuration Revision : 0
+VTP Operating Mode     : Server
+VTP Domain Name        :
+
+SW1(config)# vlan 10
+SW1(config-vlan)# name Printers
+SW1(config)# vtp domain NETWORKLESSONS</pre><p>Without a <b>domain name</b> there is no synchronization. A switch with an empty domain takes the first name it hears. To watch: <bdi><code>debug sw-vlan vtp events</code></bdi>, then <bdi><code>no debug all</code></bdi>.</p></div></section>
+<section data-sec="modes" id="modes"><h2><span class="ar">تغيير الأوضاع</span><span class="en" dir="ltr">Changing modes</span></h2><div class="ar"><pre dir="ltr">SW2(config)# vtp mode client
 SW2(config)# vlan 50
 %VTP VLAN configuration not allowed when device is in CLIENT mode.
 
-SW2(config)# vtp mode transparent</pre><table><tr><th>SW2 وضعه</th><th>VLAN اتعملت على SW1</th><th>النتيجة</th></tr><tr><td>client</td><td>40</td><td>SW2 يتعلمها ويمررها لـ SW3</td></tr><tr><td>transparent</td><td>50</td><td>SW2 <b>متظهرش</b> عنده، بس تظهر على SW3</td></tr><tr><td>transparent</td><td>60 على SW2</td><td>تفضل محلية، SW1 و SW3 ميشوفوهاش</td></tr></table><p class="tip">كل تعديل VLAN = revision + 1.</p></section>
+SW2(config)# vtp mode transparent</pre><table><tr><th>SW2 وضعه</th><th>VLAN اتعملت على SW1</th><th>النتيجة</th></tr><tr><td>client</td><td>40</td><td>SW2 يتعلمها ويمررها لـ SW3</td></tr><tr><td>transparent</td><td>50</td><td>SW2 <b>متظهرش</b> عنده، بس تظهر على SW3</td></tr><tr><td>transparent</td><td>60 على SW2</td><td>تفضل محلية، SW1 و SW3 ميشوفوهاش</td></tr></table><p class="tip">كل تعديل VLAN = revision + 1.</p></div><div class="en" dir="ltr"><pre dir="ltr">SW2(config)# vtp mode client
+SW2(config)# vlan 50
+%VTP VLAN configuration not allowed when device is in CLIENT mode.
+
+SW2(config)# vtp mode transparent</pre><table><tr><th>SW2 mode</th><th>VLAN created on SW1</th><th>Result</th></tr><tr><td>client</td><td>40</td><td>SW2 learns it and passes it to SW3</td></tr><tr><td>transparent</td><td>50</td><td>it does <b>not appear</b> on SW2, but does on SW3</td></tr><tr><td>transparent</td><td>60 on SW2</td><td>stays local; SW1 and SW3 do not see it</td></tr></table><p class="tip">Every VLAN change = revision + 1.</p></div></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
-<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>Transparent في النص، VLAN جديدة على الـ server؟</b></p><button type="button">توصل للي بعده</button><button type="button">تقف عنده</button><button type="button">تتضاف عنده</button><p class="why" hidden>✅ </p></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>Transparent في النص، VLAN جديدة على الـ server؟</b></p><button type="button">توصل للي بعده</button><button type="button">تقف عنده</button><button type="button">تتضاف عنده</button><p class="why" hidden>✅ </p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>Transparent in the middle, new VLAN on the server?</b></p><button type="button">reaches the switch after it</button><button type="button">stops at it</button><button type="button">is added on it</button><p class="why" hidden>✅ </p></div></div></div>
 <nav class="pages"><a class="prev" href="v-03a.html"><small>→ السابق</small><span>الدرس 11 — حصة 1: VTP</span></a><a class="next" href="v-04.html"><small>التالي ←</small><span>الدرس 12: تغليف 802.1Q</span></a></nav>
 </main>
-<script>window.CARDS=[["شرط التزامن؟","نفس domain name و trunk"],["يعرض رقم الـ revision؟","show vtp status"]]</script>
+<script>window.CARDS=[["شرط التزامن؟","نفس domain name و trunk"],["يعرض رقم الـ revision؟","show vtp status"]];window.CARDS_EN=[["Needed to synchronize?","same domain name and a trunk"],["Shows the revision number?","show vtp status"]]</script>
 <script src="terms.js"></script>
 <script src="study.js"></script>
 </body>

@@ -10,14 +10,16 @@
 <body data-page="v-09">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>VLANs و Trunks</bdi></p><h1>الدرس 17: حل مشاكل VLANs و Trunks</h1>
+<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>VLANs و Trunks</bdi></p><h1><span class="ar">الدرس 17: حل مشاكل VLANs و Trunks</span><span class="en" dir="ltr">Lesson 17: Troubleshooting VLANs and trunks</span></h1>
 <p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
-<section data-sec="order" id="order"><h2>رتّب فحصك</h2><ol><li>الـ interfaces: <bdi><code>show ip int brief</code></bdi>.</li><li>الـ VLAN: <bdi><code>show vlan</code></bdi>.</li><li>الوضع: <bdi><code>show interfaces fa0/3 switchport</code></bdi>.</li><li>الأمان: <bdi><code>show port-security</code></bdi>.</li><li>فلتر: <bdi><code>show vlan filter</code></bdi>.</li><li>الـ trunks: encapsulation و allowed VLANs.</li></ol></section>
-<section data-sec="p1" id="p1"><h2>1: VLAN غلط</h2><p>H1 في VLAN 1 و H2 في VLAN 2.</p><pre dir="ltr">SW1(config)# interface fa0/3
-SW1(config-if)# switchport access vlan 1</pre></section>
-<section data-sec="p2" id="p2"><h2>2: وضع غلط</h2><p><bdi><code>fa0/3</code></bdi> مش ظاهر في <bdi><code>show vlan</code></bdi> وهو <bdi><code>up/up</code></bdi>: غالبًا <b>trunk</b>.</p><pre dir="ltr">SW1(config-if)# switchport mode access
-SW1(config-if)# switchport access vlan 10</pre></section>
-<section data-sec="p3" id="p3"><h2>3: VACL</h2><p>كل حاجة سليمة و ping فاشل؟ ممكن <bdi><code>VLAN access-map</code></bdi> بيرمي جوه الـ VLAN.</p><pre dir="ltr">SW1# show vlan filter
+<section data-sec="order" id="order"><h2><span class="ar">رتّب فحصك</span><span class="en" dir="ltr">Order your checks</span></h2><div class="ar"><ol><li>الـ interfaces: <bdi><code>show ip int brief</code></bdi>.</li><li>الـ VLAN: <bdi><code>show vlan</code></bdi>.</li><li>الوضع: <bdi><code>show interfaces fa0/3 switchport</code></bdi>.</li><li>الأمان: <bdi><code>show port-security</code></bdi>.</li><li>فلتر: <bdi><code>show vlan filter</code></bdi>.</li><li>الـ trunks: encapsulation و allowed VLANs.</li></ol></div><div class="en" dir="ltr"><ol><li>Interfaces: <bdi><code>show ip int brief</code></bdi>.</li><li>VLAN: <bdi><code>show vlan</code></bdi>.</li><li>Mode: <bdi><code>show interfaces fa0/3 switchport</code></bdi>.</li><li>Security: <bdi><code>show port-security</code></bdi>.</li><li>Filter: <bdi><code>show vlan filter</code></bdi>.</li><li>Trunks: encapsulation and allowed VLANs.</li></ol></div></section>
+<section data-sec="p1" id="p1"><h2><span class="ar">1: VLAN غلط</span><span class="en" dir="ltr">1: Wrong VLAN</span></h2><div class="ar"><p>H1 في VLAN 1 و H2 في VLAN 2.</p><pre dir="ltr">SW1(config)# interface fa0/3
+SW1(config-if)# switchport access vlan 1</pre></div><div class="en" dir="ltr"><p>H1 in VLAN 1 and H2 in VLAN 2.</p><pre dir="ltr">SW1(config)# interface fa0/3
+SW1(config-if)# switchport access vlan 1</pre></div></section>
+<section data-sec="p2" id="p2"><h2><span class="ar">2: وضع غلط</span><span class="en" dir="ltr">2: Wrong mode</span></h2><div class="ar"><p><bdi><code>fa0/3</code></bdi> مش ظاهر في <bdi><code>show vlan</code></bdi> وهو <bdi><code>up/up</code></bdi>: غالبًا <b>trunk</b>.</p><pre dir="ltr">SW1(config-if)# switchport mode access
+SW1(config-if)# switchport access vlan 10</pre></div><div class="en" dir="ltr"><p><bdi><code>fa0/3</code></bdi> is missing from <bdi><code>show vlan</code></bdi> yet <bdi><code>up/up</code></bdi>: probably a <b>trunk</b>.</p><pre dir="ltr">SW1(config-if)# switchport mode access
+SW1(config-if)# switchport access vlan 10</pre></div></section>
+<section data-sec="p3" id="p3"><h2><span class="ar">3: VACL</span><span class="en" dir="ltr">3: VACL</span></h2><div class="ar"><p>كل حاجة سليمة و ping فاشل؟ ممكن <bdi><code>VLAN access-map</code></bdi> بيرمي جوه الـ VLAN.</p><pre dir="ltr">SW1# show vlan filter
 VLAN Map BLOCKSTUFF is filtering VLANs: 10
 SW1# show vlan access-map
   10: match ip address 1, action drop
@@ -26,18 +28,31 @@ SW1# show access-lists
   10 permit 192.168.1.0 0.0.0.255
 
 SW1(config)# vlan access-map BLOCKSTUFF 10
-SW1(config-access-map)# action forward</pre><p class="tip"><bdi><code>permit</code></bdi> هنا معناها «طابق»، والـ map هو اللي قرر يرمي.</p></section>
-<section data-sec="p4" id="p4"><h2>4: Encapsulation</h2><p>SW1 على <bdi><code>isl</code></bdi> و SW2 على <bdi><code>dot1q</code></bdi>.</p><pre dir="ltr">SW1(config)# interface fa0/15
-SW1(config-if)# switchport trunk encapsulation dot1q</pre></section>
-<section data-sec="p5" id="p5"><h2>5: Allowed VLANs</h2><pre dir="ltr">SW1# show interfaces fa0/15 trunk
+SW1(config-access-map)# action forward</pre><p class="tip"><bdi><code>permit</code></bdi> هنا معناها «طابق»، والـ map هو اللي قرر يرمي.</p></div><div class="en" dir="ltr"><p>All looks fine and ping fails? A <bdi><code>VLAN access-map</code></bdi> may be dropping inside the VLAN.</p><pre dir="ltr">SW1# show vlan filter
+VLAN Map BLOCKSTUFF is filtering VLANs: 10
+SW1# show vlan access-map
+  10: match ip address 1, action drop
+  20: action forward
+SW1# show access-lists
+  10 permit 192.168.1.0 0.0.0.255
+
+SW1(config)# vlan access-map BLOCKSTUFF 10
+SW1(config-access-map)# action forward</pre><p class="tip"><bdi><code>permit</code></bdi> here means "match"; the map is what decided to drop.</p></div></section>
+<section data-sec="p4" id="p4"><h2><span class="ar">4: Encapsulation</span><span class="en" dir="ltr">4: Encapsulation</span></h2><div class="ar"><p>SW1 على <bdi><code>isl</code></bdi> و SW2 على <bdi><code>dot1q</code></bdi>.</p><pre dir="ltr">SW1(config)# interface fa0/15
+SW1(config-if)# switchport trunk encapsulation dot1q</pre></div><div class="en" dir="ltr"><p>SW1 uses <bdi><code>isl</code></bdi> and SW2 uses <bdi><code>dot1q</code></bdi>.</p><pre dir="ltr">SW1(config)# interface fa0/15
+SW1(config-if)# switchport trunk encapsulation dot1q</pre></div></section>
+<section data-sec="p5" id="p5"><h2><span class="ar">5: Allowed VLANs</span><span class="en" dir="ltr">5: Allowed VLANs</span></h2><div class="ar"><pre dir="ltr">SW1# show interfaces fa0/15 trunk
 Vlans allowed on trunk: 20
 
-SW1(config-if)# switchport trunk allowed vlan all</pre><p class="tip">الـ trunk شغال <b>مش معناه</b> إن VLAN بتاعتك مسموحة. ولإضافة VLAN استخدم <bdi><code>allowed vlan add 10</code></bdi>، مش <bdi><code>allowed vlan 10</code></bdi> اللي بتمسح الباقي.</p></section>
+SW1(config-if)# switchport trunk allowed vlan all</pre><p class="tip">الـ trunk شغال <b>مش معناه</b> إن VLAN بتاعتك مسموحة. ولإضافة VLAN استخدم <bdi><code>allowed vlan add 10</code></bdi>، مش <bdi><code>allowed vlan 10</code></bdi> اللي بتمسح الباقي.</p></div><div class="en" dir="ltr"><pre dir="ltr">SW1# show interfaces fa0/15 trunk
+Vlans allowed on trunk: 20
+
+SW1(config-if)# switchport trunk allowed vlan all</pre><p class="tip">A working trunk does <b>not</b> mean your VLAN is allowed. To add one use <bdi><code>allowed vlan add 10</code></bdi>, not <bdi><code>allowed vlan 10</code></bdi>, which removes the rest.</p></div></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
-<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>trunk شغال و VLAN 10 مش معدية؟</b></p><button type="button">allowed vlan</button><button type="button">speed</button><button type="button">DNS</button><p class="why" hidden>✅ </p></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>trunk شغال و VLAN 10 مش معدية؟</b></p><button type="button">allowed vlan</button><button type="button">speed</button><button type="button">DNS</button><p class="why" hidden>✅ </p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>Trunk works but VLAN 10 does not pass?</b></p><button type="button">allowed vlan</button><button type="button">speed</button><button type="button">DNS</button><p class="why" hidden>✅ </p></div></div></div>
 <nav class="pages"><a class="prev" href="v-08.html"><small>→ السابق</small><span>الدرس 16: Voice VLAN</span></a><a class="next" href="v-10a.html"><small>التالي ←</small><span>الدرس 18 — حصة 1: EtherChannel</span></a></nav>
 </main>
-<script>window.CARDS=[["port up ومش في show vlan؟","trunk"],["VACL يتعرض بـ؟","show vlan filter"],["يضيف VLAN للـ trunk؟","switchport trunk allowed vlan add"]]</script>
+<script>window.CARDS=[["port up ومش في show vlan؟","trunk"],["VACL يتعرض بـ؟","show vlan filter"],["يضيف VLAN للـ trunk؟","switchport trunk allowed vlan add"]];window.CARDS_EN=[["Port up but not in show vlan?","trunk"],["A VACL is shown with?","show vlan filter"],["Add a VLAN to a trunk?","switchport trunk allowed vlan add"]]</script>
 <script src="terms.js"></script>
 <script src="study.js"></script>
 </body>

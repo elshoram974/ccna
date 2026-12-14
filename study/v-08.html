@@ -10,27 +10,38 @@
 <body data-page="v-08">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>VLANs و Trunks</bdi></p><h1>الدرس 16: Voice VLAN</h1>
+<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>VLANs و Trunks</bdi></p><h1><span class="ar">الدرس 16: Voice VLAN</span><span class="en" dir="ltr">Lesson 16: Voice VLAN</span></h1>
 <p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
-<section data-sec="phone" id="phone"><h2>التليفون والكمبيوتر</h2><p>كابلين = port وكابل زيادة. الحل: <bdi><code>IP phone</code></bdi> جواه <b>سويتش 3 ports</b> (للسويتش، للكمبيوتر، وداخلي للتليفون).</p><figure><svg viewBox="0 0 360 168" width="360" role="img"><rect x="30" y="0" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="27" text-anchor="middle" direction="ltr">PC</text><path d="M180 46v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="62" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="89" text-anchor="middle" direction="ltr">IP Phone (3-port switch)</text><path d="M180 108v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="124" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="151" text-anchor="middle" direction="ltr">Switch Gi0/1</text></svg><figcaption>كابل واحد للسويتش</figcaption></figure><ul><li>ترافيك الكمبيوتر: <b>من غير tag</b> (data VLAN).</li><li>ترافيك التليفون: <b>tagged</b> (voice VLAN، اسمها كمان <bdi><code>AUX VLAN</code></bdi>).</li><li>المسموح بس الاتنين دول.</li></ul></section>
-<section data-sec="cfg" id="cfg"><h2>الإعداد</h2><pre dir="ltr">SW1(config)# vlan 100
+<section data-sec="phone" id="phone"><h2><span class="ar">التليفون والكمبيوتر</span><span class="en" dir="ltr">Phone and PC</span></h2><div class="ar"><p>كابلين = port وكابل زيادة. الحل: <bdi><code>IP phone</code></bdi> جواه <b>سويتش 3 ports</b> (للسويتش، للكمبيوتر، وداخلي للتليفون).</p><figure><svg viewBox="0 0 360 168" width="360" role="img"><rect x="30" y="0" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="27" text-anchor="middle" direction="ltr">PC</text><path d="M180 46v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="62" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="89" text-anchor="middle" direction="ltr">IP Phone (3-port switch)</text><path d="M180 108v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="124" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="151" text-anchor="middle" direction="ltr">Switch Gi0/1</text></svg><figcaption>كابل واحد للسويتش</figcaption></figure><ul><li>ترافيك الكمبيوتر: <b>من غير tag</b> (data VLAN).</li><li>ترافيك التليفون: <b>tagged</b> (voice VLAN، اسمها كمان <bdi><code>AUX VLAN</code></bdi>).</li><li>المسموح بس الاتنين دول.</li></ul></div><div class="en" dir="ltr"><p>Two cables = an extra port and cable. The fix: an <bdi><code>IP phone</code></bdi> with a <b>3-port switch</b> inside (to the switch, to the PC, and internal to the phone).</p><figure><svg viewBox="0 0 360 168" width="360" role="img"><rect x="30" y="0" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="27" text-anchor="middle" direction="ltr">PC</text><path d="M180 46v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="62" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="89" text-anchor="middle" direction="ltr">IP Phone (3-port switch)</text><path d="M180 108v12m-5-5 5 6 5-6" stroke="#2954d8" stroke-width="2" fill="none"/><rect x="30" y="124" width="300" height="44" rx="8" fill="#dbe6ff"/><text x="180" y="151" text-anchor="middle" direction="ltr">Switch Gi0/1</text></svg><figcaption>one cable to the switch</figcaption></figure><ul><li>PC traffic: <b>untagged</b> (data VLAN).</li><li>Phone traffic: <b>tagged</b> (voice VLAN, also called <bdi><code>AUX VLAN</code></bdi>).</li><li>Only these two are allowed.</li></ul></div></section>
+<section data-sec="cfg" id="cfg"><h2><span class="ar">الإعداد</span><span class="en" dir="ltr">Configuration</span></h2><div class="ar"><pre dir="ltr">SW1(config)# vlan 100
 SW1(config-vlan)# name COMPUTER
 SW1(config)# vlan 101
 SW1(config-vlan)# name VOIP
 SW1(config)# interface gi0/1
 SW1(config-if)# switchport mode access
 SW1(config-if)# switchport access vlan 100
-SW1(config-if)# switchport voice vlan 101</pre><p>التليفون يعرف رقم الـ VLAN من <bdi><code>CDP</code></bdi> (أو <bdi><code>LLDP</code></bdi>).</p></section>
-<section data-sec="ver" id="ver"><h2>التأكد</h2><pre dir="ltr">SW1# show interfaces gi0/1 switchport
+SW1(config-if)# switchport voice vlan 101</pre><p>التليفون يعرف رقم الـ VLAN من <bdi><code>CDP</code></bdi> (أو <bdi><code>LLDP</code></bdi>).</p></div><div class="en" dir="ltr"><pre dir="ltr">SW1(config)# vlan 100
+SW1(config-vlan)# name COMPUTER
+SW1(config)# vlan 101
+SW1(config-vlan)# name VOIP
+SW1(config)# interface gi0/1
+SW1(config-if)# switchport mode access
+SW1(config-if)# switchport access vlan 100
+SW1(config-if)# switchport voice vlan 101</pre><p>The phone learns the VLAN number from <bdi><code>CDP</code></bdi> (or <bdi><code>LLDP</code></bdi>).</p></div></section>
+<section data-sec="ver" id="ver"><h2><span class="ar">التأكد</span><span class="en" dir="ltr">Verify</span></h2><div class="ar"><pre dir="ltr">SW1# show interfaces gi0/1 switchport
 Access Mode VLAN: 100 (COMPUTER)
 Voice VLAN: 101 (VOIP)
 SW1# show interfaces gi0/1 trunk
-Status: not-trunking   Vlans allowed: 100-101</pre><p class="tip">مكتوب <bdi><code>not-trunking</code></bdi> بس عمليًا هو trunk صغير.</p></section>
+Status: not-trunking   Vlans allowed: 100-101</pre><p class="tip">مكتوب <bdi><code>not-trunking</code></bdi> بس عمليًا هو trunk صغير.</p></div><div class="en" dir="ltr"><pre dir="ltr">SW1# show interfaces gi0/1 switchport
+Access Mode VLAN: 100 (COMPUTER)
+Voice VLAN: 101 (VOIP)
+SW1# show interfaces gi0/1 trunk
+Status: not-trunking   Vlans allowed: 100-101</pre><p class="tip">It says <bdi><code>not-trunking</code></bdi>, but in practice it is a small trunk.</p></div></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
-<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>port فيه تليفون و PC يتضبط؟</b></p><button type="button">access + voice vlan</button><button type="button">trunk + nonegotiate</button><button type="button">dynamic desirable</button><p class="why" hidden>✅ </p></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>port فيه تليفون و PC يتضبط؟</b></p><button type="button">access + voice vlan</button><button type="button">trunk + nonegotiate</button><button type="button">dynamic desirable</button><p class="why" hidden>✅ </p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>A port with a phone and a PC is configured as?</b></p><button type="button">access + voice vlan</button><button type="button">trunk + nonegotiate</button><button type="button">dynamic desirable</button><p class="why" hidden>✅ </p></div></div></div>
 <nav class="pages"><a class="prev" href="v-07.html"><small>→ السابق</small><span>الدرس 15: Native VLAN</span></a><a class="next" href="v-09.html"><small>التالي ←</small><span>الدرس 17: حل مشاكل VLANs و Trunks</span></a></nav>
 </main>
-<script>window.CARDS=[["أمر الـ voice VLAN؟","switchport voice vlan 101"],["التليفون يعرف الـ VLAN من؟","CDP أو LLDP"],["ترافيك الـ PC؟","untagged"]]</script>
+<script>window.CARDS=[["أمر الـ voice VLAN؟","switchport voice vlan 101"],["التليفون يعرف الـ VLAN من؟","CDP أو LLDP"],["ترافيك الـ PC؟","untagged"]];window.CARDS_EN=[["Voice VLAN command?","switchport voice vlan 101"],["The phone learns the VLAN from?","CDP or LLDP"],["PC traffic?","untagged"]]</script>
 <script src="terms.js"></script>
 <script src="study.js"></script>
 </body>

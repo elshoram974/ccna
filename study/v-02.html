@@ -10,33 +10,50 @@
 <body data-page="v-02">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>VLANs و Trunks</bdi></p><h1>الدرس 10: إعداد VLAN على السويتش</h1>
+<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>VLANs و Trunks</bdi></p><h1><span class="ar">الدرس 10: إعداد VLAN على السويتش</span><span class="en" dir="ltr">Lesson 10: Configuring VLANs on a switch</span></h1>
 <p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
-<section data-sec="def" id="def"><h2>الوضع الافتراضي</h2><pre dir="ltr">SW1# show vlan
+<section data-sec="def" id="def"><h2><span class="ar">الوضع الافتراضي</span><span class="en" dir="ltr">Default state</span></h2><div class="ar"><pre dir="ltr">SW1# show vlan
 1    default              active     Fa0/1, Fa0/2, ... Gi0/2
 1002 fddi-default         act/unsup
 1003 token-ring-default   act/unsup
 1004 fddinet-default      act/unsup
-1005 trnet-default        act/unsup</pre><p>كل الـ ports في <bdi><code>VLAN 1</code></bdi>. معلومات الـ VLANs متخزنة في <bdi><code>vlan.dat</code></bdi> على الـ flash، مش في startup-config.</p></section>
-<section data-sec="make" id="make"><h2>إنشاء وتعيين</h2><pre dir="ltr">SW1(config)# vlan 50
+1005 trnet-default        act/unsup</pre><p>كل الـ ports في <bdi><code>VLAN 1</code></bdi>. معلومات الـ VLANs متخزنة في <bdi><code>vlan.dat</code></bdi> على الـ flash، مش في startup-config.</p></div><div class="en" dir="ltr"><pre dir="ltr">SW1# show vlan
+1    default              active     Fa0/1, Fa0/2, ... Gi0/2
+1002 fddi-default         act/unsup
+1003 token-ring-default   act/unsup
+1004 fddinet-default      act/unsup
+1005 trnet-default        act/unsup</pre><p>All ports are in <bdi><code>VLAN 1</code></bdi>. VLAN information is stored in <bdi><code>vlan.dat</code></bdi> on flash, not in startup-config.</p></div></section>
+<section data-sec="make" id="make"><h2><span class="ar">إنشاء وتعيين</span><span class="en" dir="ltr">Create and assign</span></h2><div class="ar"><pre dir="ltr">SW1(config)# vlan 50
 SW1(config-vlan)# name Computers
 SW1(config-vlan)# exit
 SW1(config)# interface fa0/1
 SW1(config-if)# switchport mode access
-SW1(config-if)# switchport access vlan 50</pre><p><bdi><code>name</code></bdi> اختياري. كرر لـ <bdi><code>fa0/2</code></bdi>، وبعدين <bdi><code>ping</code></bdi> بين الجهازين.</p></section>
-<section data-sec="ver" id="ver"><h2>التأكد</h2><pre dir="ltr">SW1# show vlan
+SW1(config-if)# switchport access vlan 50</pre><p><bdi><code>name</code></bdi> اختياري. كرر لـ <bdi><code>fa0/2</code></bdi>، وبعدين <bdi><code>ping</code></bdi> بين الجهازين.</p></div><div class="en" dir="ltr"><pre dir="ltr">SW1(config)# vlan 50
+SW1(config-vlan)# name Computers
+SW1(config-vlan)# exit
+SW1(config)# interface fa0/1
+SW1(config-if)# switchport mode access
+SW1(config-if)# switchport access vlan 50</pre><p><bdi><code>name</code></bdi> is optional. Repeat for <bdi><code>fa0/2</code></bdi>, then <bdi><code>ping</code></bdi> between the two devices.</p></div></section>
+<section data-sec="ver" id="ver"><h2><span class="ar">التأكد</span><span class="en" dir="ltr">Verify</span></h2><div class="ar"><pre dir="ltr">SW1# show vlan
 50   Computers  active  Fa0/1, Fa0/2
 
 SW1# show interfaces fa0/1 switchport
 Administrative Mode: static access
 Operational Mode: static access
 Negotiation of Trunking: Off
-Access Mode VLAN: 50 (Computers)</pre><p class="tip"><bdi><code>Administrative</code></bdi> = اللي إنت ضبطته. <bdi><code>Operational</code></bdi> = اللي شغال فعلًا.</p></section>
+Access Mode VLAN: 50 (Computers)</pre><p class="tip"><bdi><code>Administrative</code></bdi> = اللي إنت ضبطته. <bdi><code>Operational</code></bdi> = اللي شغال فعلًا.</p></div><div class="en" dir="ltr"><pre dir="ltr">SW1# show vlan
+50   Computers  active  Fa0/1, Fa0/2
+
+SW1# show interfaces fa0/1 switchport
+Administrative Mode: static access
+Operational Mode: static access
+Negotiation of Trunking: Off
+Access Mode VLAN: 50 (Computers)</pre><p class="tip"><bdi><code>Administrative</code></bdi> = what you configured. <bdi><code>Operational</code></bdi> = what is actually running.</p></div></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
-<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>VLAN الافتراضية؟</b></p><button type="button">1</button><button type="button">0</button><button type="button">1002</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>يمسح كل الـ VLANs؟</b></p><button type="button">delete flash:vlan.dat</button><button type="button">write erase</button><button type="button">no vlan 1</button><p class="why" hidden>✅ </p></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>VLAN الافتراضية؟</b></p><button type="button">1</button><button type="button">0</button><button type="button">1002</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>يمسح كل الـ VLANs؟</b></p><button type="button">delete flash:vlan.dat</button><button type="button">write erase</button><button type="button">no vlan 1</button><p class="why" hidden>✅ </p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>Default VLAN?</b></p><button type="button">1</button><button type="button">0</button><button type="button">1002</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>Deletes all VLANs?</b></p><button type="button">delete flash:vlan.dat</button><button type="button">write erase</button><button type="button">no vlan 1</button><p class="why" hidden>✅ </p></div></div></div>
 <nav class="pages"><a class="prev" href="v-01.html"><small>→ السابق</small><span>الدرس 9: مقدمة الـ VLANs</span></a><a class="next" href="v-03a.html"><small>التالي ←</small><span>الدرس 11 — حصة 1: VTP</span></a></nav>
 </main>
-<script>window.CARDS=[["VLANs متخزنة فين؟","vlan.dat"],["أمر وضع port في VLAN 50؟","switchport access vlan 50"],["يعرض الـ ports لكل VLAN؟","show vlan"]]</script>
+<script>window.CARDS=[["VLANs متخزنة فين؟","vlan.dat"],["أمر وضع port في VLAN 50؟","switchport access vlan 50"],["يعرض الـ ports لكل VLAN؟","show vlan"]];window.CARDS_EN=[["Where are VLANs stored?","vlan.dat"],["Put a port in VLAN 50?","switchport access vlan 50"],["Shows ports per VLAN?","show vlan"]]</script>
 <script src="terms.js"></script>
 <script src="study.js"></script>
 </body>

@@ -10,18 +10,21 @@
 <body data-page="v-07">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>VLANs و Trunks</bdi></p><h1>الدرس 15: Native VLAN</h1>
+<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>VLANs و Trunks</bdi></p><h1><span class="ar">الدرس 15: Native VLAN</span><span class="en" dir="ltr">Lesson 15: Native VLAN</span></h1>
 <p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
-<section data-sec="what" id="what"><h2>يعني إيه</h2><p>الـ <bdi><code>Native VLAN</code></bdi> على trunk <bdi><code>802.1Q</code></bdi> بتتبعت <b>من غير tag</b>. ولو فريم وصل من غير tag، السويتش يحسبه منها. الافتراضي <bdi><code>VLAN 1</code></bdi>، ولازم <b>تتطابق على الطرفين</b>.</p><p>بروتوكولات إدارة زي <bdi><code>CDP</code></bdi> بتعدي عليها.</p></section>
-<section data-sec="cfg" id="cfg"><h2>تغييرها</h2><p>للأمان غيّرها من 1:</p><pre dir="ltr">SW1(config)# interface fa0/24
+<section data-sec="what" id="what"><h2><span class="ar">يعني إيه</span><span class="en" dir="ltr">What it is</span></h2><div class="ar"><p>الـ <bdi><code>Native VLAN</code></bdi> على trunk <bdi><code>802.1Q</code></bdi> بتتبعت <b>من غير tag</b>. ولو فريم وصل من غير tag، السويتش يحسبه منها. الافتراضي <bdi><code>VLAN 1</code></bdi>، ولازم <b>تتطابق على الطرفين</b>.</p><p>بروتوكولات إدارة زي <bdi><code>CDP</code></bdi> بتعدي عليها.</p></div><div class="en" dir="ltr"><p>On an <bdi><code>802.1Q</code></bdi> trunk the <bdi><code>native VLAN</code></bdi> is sent <b>without a tag</b>. A frame arriving untagged is assigned to it. The default is <bdi><code>VLAN 1</code></bdi>, and it <b>must match on both ends</b>.</p><p>Management protocols such as <bdi><code>CDP</code></bdi> use it.</p></div></section>
+<section data-sec="cfg" id="cfg"><h2><span class="ar">تغييرها</span><span class="en" dir="ltr">Changing it</span></h2><div class="ar"><p>للأمان غيّرها من 1:</p><pre dir="ltr">SW1(config)# interface fa0/24
 SW1(config-if)# switchport trunk native vlan 10
 SW1# show interfaces fa0/24 trunk
-... Native vlan 10</pre><p>ولو عايزها هي كمان تتعلّم بـ tag:</p><pre dir="ltr">SW1(config)# vlan dot1q tag native</pre></section>
+... Native vlan 10</pre><p>ولو عايزها هي كمان تتعلّم بـ tag:</p><pre dir="ltr">SW1(config)# vlan dot1q tag native</pre></div><div class="en" dir="ltr"><p>For security, change it from 1:</p><pre dir="ltr">SW1(config)# interface fa0/24
+SW1(config-if)# switchport trunk native vlan 10
+SW1# show interfaces fa0/24 trunk
+... Native vlan 10</pre><p>To tag it too:</p><pre dir="ltr">SW1(config)# vlan dot1q tag native</pre></div></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
-<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>فريم من غير tag وصل على trunk؟</b></p><button type="button">يتحسب على native VLAN</button><button type="button">يترمي دايمًا</button><button type="button">يتحسب VLAN 1002</button><p class="why" hidden>✅ </p></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>فريم من غير tag وصل على trunk؟</b></p><button type="button">يتحسب على native VLAN</button><button type="button">يترمي دايمًا</button><button type="button">يتحسب VLAN 1002</button><p class="why" hidden>✅ </p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>An untagged frame arrives on a trunk?</b></p><button type="button">assigned to the native VLAN</button><button type="button">always dropped</button><button type="button">assigned to VLAN 1002</button><p class="why" hidden>✅ </p></div></div></div>
 <nav class="pages"><a class="prev" href="v-06.html"><small>→ السابق</small><span>الدرس 14: DTP</span></a><a class="next" href="v-08.html"><small>التالي ←</small><span>الدرس 16: Voice VLAN</span></a></nav>
 </main>
-<script>window.CARDS=[["Native VLAN؟","من غير tag"],["الافتراضية؟","1"],["يغيرها؟","switchport trunk native vlan 10"]]</script>
+<script>window.CARDS=[["Native VLAN؟","من غير tag"],["الافتراضية؟","1"],["يغيرها؟","switchport trunk native vlan 10"]];window.CARDS_EN=[["Native VLAN?","untagged"],["Default?","1"],["Change it?","switchport trunk native vlan 10"]]</script>
 <script src="terms.js"></script>
 <script src="study.js"></script>
 </body>

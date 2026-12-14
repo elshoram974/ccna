@@ -10,21 +10,27 @@
 <body data-page="v-06">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>VLANs و Trunks</bdi></p><h1>الدرس 14: DTP</h1>
+<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>VLANs و Trunks</bdi></p><h1><span class="ar">الدرس 14: DTP</span><span class="en" dir="ltr">Lesson 14: DTP</span></h1>
 <p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
-<section data-sec="what" id="what"><h2>DTP</h2><p><bdi><code>Dynamic Trunking Protocol</code></bdi> (Cisco) بيتفاوض: الـ port يبقى access ولا trunk. شغال افتراضيًا (<bdi><code>dynamic auto</code></bdi> أو <bdi><code>desirable</code></bdi> حسب الموديل).</p><pre dir="ltr">SW1# show interfaces fa0/24 switchport
+<section data-sec="what" id="what"><h2><span class="ar">DTP</span><span class="en" dir="ltr">DTP</span></h2><div class="ar"><p><bdi><code>Dynamic Trunking Protocol</code></bdi> (Cisco) بيتفاوض: الـ port يبقى access ولا trunk. شغال افتراضيًا (<bdi><code>dynamic auto</code></bdi> أو <bdi><code>desirable</code></bdi> حسب الموديل).</p><pre dir="ltr">SW1# show interfaces fa0/24 switchport
 Administrative Mode: dynamic auto
-Negotiation of Trunking: On</pre></section>
-<section data-sec="off" id="off"><h2>تقفله إزاي</h2><table><tr><th>الإعداد</th><th>DTP</th></tr><tr><td><bdi><code>switchport mode access</code></bdi></td><td>اتقفل</td></tr><tr><td><bdi><code>switchport mode trunk</code></bdi></td><td><b>لسه شغال</b></td></tr><tr><td><bdi><code>switchport nonegotiate</code></bdi> على trunk</td><td>اتقفل</td></tr></table><pre dir="ltr">SW1(config-if)# switchport trunk encapsulation dot1q
+Negotiation of Trunking: On</pre></div><div class="en" dir="ltr"><p><bdi><code>Dynamic Trunking Protocol</code></bdi> (Cisco) negotiates whether a port is access or trunk. On by default (<bdi><code>dynamic auto</code></bdi> or <bdi><code>desirable</code></bdi>, by model).</p><pre dir="ltr">SW1# show interfaces fa0/24 switchport
+Administrative Mode: dynamic auto
+Negotiation of Trunking: On</pre></div></section>
+<section data-sec="off" id="off"><h2><span class="ar">تقفله إزاي</span><span class="en" dir="ltr">How to turn it off</span></h2><div class="ar"><table><tr><th>الإعداد</th><th>DTP</th></tr><tr><td><bdi><code>switchport mode access</code></bdi></td><td>اتقفل</td></tr><tr><td><bdi><code>switchport mode trunk</code></bdi></td><td><b>لسه شغال</b></td></tr><tr><td><bdi><code>switchport nonegotiate</code></bdi> على trunk</td><td>اتقفل</td></tr></table><pre dir="ltr">SW1(config-if)# switchport trunk encapsulation dot1q
 SW1(config-if)# switchport mode trunk
 SW1(config-if)# switchport nonegotiate
 SW1# show interfaces fa0/24 switchport | include Negotiation
-Negotiation of Trunking: Off</pre><p class="tip">أمان: اقفل DTP، وإلا جهاز غريب ممكن يعمل trunk ويشوف كل الـ VLANs.</p></section>
+Negotiation of Trunking: Off</pre><p class="tip">أمان: اقفل DTP، وإلا جهاز غريب ممكن يعمل trunk ويشوف كل الـ VLANs.</p></div><div class="en" dir="ltr"><table><tr><th>Setting</th><th>DTP</th></tr><tr><td><bdi><code>switchport mode access</code></bdi></td><td>off</td></tr><tr><td><bdi><code>switchport mode trunk</code></bdi></td><td><b>still on</b></td></tr><tr><td><bdi><code>switchport nonegotiate</code></bdi> on a trunk</td><td>off</td></tr></table><pre dir="ltr">SW1(config-if)# switchport trunk encapsulation dot1q
+SW1(config-if)# switchport mode trunk
+SW1(config-if)# switchport nonegotiate
+SW1# show interfaces fa0/24 switchport | include Negotiation
+Negotiation of Trunking: Off</pre><p class="tip">Security: turn DTP off, or a rogue device can form a trunk and see all VLANs.</p></div></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
-<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>يقفل DTP على port فيه PC؟</b></p><button type="button">switchport mode access</button><button type="button">switchport mode trunk</button><button type="button">vtp mode off</button><p class="why" hidden>✅ </p></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>يقفل DTP على port فيه PC؟</b></p><button type="button">switchport mode access</button><button type="button">switchport mode trunk</button><button type="button">vtp mode off</button><p class="why" hidden>✅ </p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>Turn DTP off on a port with a PC?</b></p><button type="button">switchport mode access</button><button type="button">switchport mode trunk</button><button type="button">vtp mode off</button><p class="why" hidden>✅ </p></div></div></div>
 <nav class="pages"><a class="prev" href="v-05.html"><small>→ السابق</small><span>الدرس 13: إعداد Trunk</span></a><a class="next" href="v-07.html"><small>التالي ←</small><span>الدرس 15: Native VLAN</span></a></nav>
 </main>
-<script>window.CARDS=[["يقفل DTP على trunk؟","switchport nonegotiate"],["mode trunk يقفل DTP؟","لأ"]]</script>
+<script>window.CARDS=[["يقفل DTP على trunk؟","switchport nonegotiate"],["mode trunk يقفل DTP؟","لأ"]];window.CARDS_EN=[["Turn DTP off on a trunk?","switchport nonegotiate"],["Does mode trunk turn DTP off?","no"]]</script>
 <script src="terms.js"></script>
 <script src="study.js"></script>
 </body>

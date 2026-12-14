@@ -10,11 +10,11 @@
 <body data-page="v-10a">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>VLANs و Trunks</bdi></p><h1>الدرس 18 — حصة 1: EtherChannel</h1>
+<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>VLANs و Trunks</bdi></p><h1><span class="ar">الدرس 18 — حصة 1: EtherChannel</span><span class="en" dir="ltr">Lesson 18, part 1: EtherChannel</span></h1>
 <p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
-<section data-sec="why" id="why"><h2>الفكرة</h2><p>لينك 1G بين سويتشين وإنت محتاج 1.4G. لو حطيت لينكين عاديين، <bdi><code>spanning-tree</code></bdi> هيقفل واحد. <bdi><code>EtherChannel</code></bdi> يدمجهم في <b>لينك منطقي واحد</b> (<bdi><code>Port-channel</code></bdi>).</p><ul><li>load balancing واحتياط.</li><li>الـ flow الواحد مبيعديش سرعة لينك واحد (حارات زيادة، مش سرعة أعلى).</li><li>لحد 16 port في المجموعة (<bdi><code>LACP</code></bdi>)، 8 شغالين.</li></ul><p><b>لازم يتطابقوا:</b> speed، duplex، وضع (access/trunk)، native و allowed VLANs.</p></section>
-<section data-sec="modes" id="modes"><h2>3 طرق</h2><table><tr><th>البروتوكول</th><th>الأوضاع</th><th>يتكوّن لو</th></tr><tr><td><bdi><code>PAgP</code></bdi> (Cisco)</td><td>desirable / auto</td><td>واحد على الأقل desirable</td></tr><tr><td><bdi><code>LACP</code></bdi> (IEEE)</td><td>active / passive</td><td>واحد على الأقل active</td></tr><tr><td>Manual</td><td>on</td><td>on مع on</td></tr></table></section>
-<section data-sec="cfg" id="cfg"><h2>الإعداد</h2><pre dir="ltr">! PAgP
+<section data-sec="why" id="why"><h2><span class="ar">الفكرة</span><span class="en" dir="ltr">The idea</span></h2><div class="ar"><p>لينك 1G بين سويتشين وإنت محتاج 1.4G. لو حطيت لينكين عاديين، <bdi><code>spanning-tree</code></bdi> هيقفل واحد. <bdi><code>EtherChannel</code></bdi> يدمجهم في <b>لينك منطقي واحد</b> (<bdi><code>Port-channel</code></bdi>).</p><ul><li>load balancing واحتياط.</li><li>الـ flow الواحد مبيعديش سرعة لينك واحد (حارات زيادة، مش سرعة أعلى).</li><li>لحد 16 port في المجموعة (<bdi><code>LACP</code></bdi>)، 8 شغالين.</li></ul><p><b>لازم يتطابقوا:</b> speed، duplex، وضع (access/trunk)، native و allowed VLANs.</p></div><div class="en" dir="ltr"><p>A 1G link between two switches and you need 1.4G. With two plain links, <bdi><code>spanning-tree</code></bdi> blocks one. <bdi><code>EtherChannel</code></bdi> bundles them into <b>one logical link</b> (<bdi><code>Port-channel</code></bdi>).</p><ul><li>Load balancing and redundancy.</li><li>A single flow does not exceed the speed of one link (more lanes, not a higher speed).</li><li>Up to 16 ports in a group (<bdi><code>LACP</code></bdi>), 8 active.</li></ul><p><b>They must match:</b> speed, duplex, mode (access/trunk), native and allowed VLANs.</p></div></section>
+<section data-sec="modes" id="modes"><h2><span class="ar">3 طرق</span><span class="en" dir="ltr">3 methods</span></h2><div class="ar"><table><tr><th>البروتوكول</th><th>الأوضاع</th><th>يتكوّن لو</th></tr><tr><td><bdi><code>PAgP</code></bdi> (Cisco)</td><td>desirable / auto</td><td>واحد على الأقل desirable</td></tr><tr><td><bdi><code>LACP</code></bdi> (IEEE)</td><td>active / passive</td><td>واحد على الأقل active</td></tr><tr><td>Manual</td><td>on</td><td>on مع on</td></tr></table></div><div class="en" dir="ltr"><table><tr><th>Protocol</th><th>Modes</th><th>Forms if</th></tr><tr><td><bdi><code>PAgP</code></bdi> (Cisco)</td><td>desirable / auto</td><td>at least one is desirable</td></tr><tr><td><bdi><code>LACP</code></bdi> (IEEE)</td><td>active / passive</td><td>at least one is active</td></tr><tr><td>Manual</td><td>on</td><td>on with on</td></tr></table></div></section>
+<section data-sec="cfg" id="cfg"><h2><span class="ar">الإعداد</span><span class="en" dir="ltr">Configuration</span></h2><div class="ar"><pre dir="ltr">! PAgP
 SW1(config)# interface range gi0/1 - 2
 SW1(config-if-range)# channel-group 1 mode desirable
 SW2(config-if-range)# channel-group 1 mode auto
@@ -26,12 +26,24 @@ SW2(config-if-range)# channel-group 1 mode passive
 ! Manual
 SW1(config-if-range)# channel-group 1 mode on</pre><p>أي إعداد بعد كده على الـ <bdi><code>Port-channel</code></bdi>، وهو ينزل على الأعضاء:</p><pre dir="ltr">SW1(config)# interface port-channel 1
 SW1(config-if)# switchport trunk encapsulation dot1q
-SW1(config-if)# switchport mode trunk</pre></section>
+SW1(config-if)# switchport mode trunk</pre></div><div class="en" dir="ltr"><pre dir="ltr">! PAgP
+SW1(config)# interface range gi0/1 - 2
+SW1(config-if-range)# channel-group 1 mode desirable
+SW2(config-if-range)# channel-group 1 mode auto
+
+! LACP
+SW1(config-if-range)# channel-group 1 mode active
+SW2(config-if-range)# channel-group 1 mode passive
+
+! Manual
+SW1(config-if-range)# channel-group 1 mode on</pre><p>Configure the <bdi><code>Port-channel</code></bdi> afterwards and it applies to the members:</p><pre dir="ltr">SW1(config)# interface port-channel 1
+SW1(config-if)# switchport trunk encapsulation dot1q
+SW1(config-if)# switchport mode trunk</pre></div></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
-<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>سويتش Cisco مع سويتش شركة تانية؟</b></p><button type="button">LACP</button><button type="button">PAgP</button><button type="button">DTP</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>STP بيشوف الـ channel؟</b></p><button type="button">لينك واحد</button><button type="button">لينكين</button><button type="button">مش بيشوفه</button><p class="why" hidden>✅ </p></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>سويتش Cisco مع سويتش شركة تانية؟</b></p><button type="button">LACP</button><button type="button">PAgP</button><button type="button">DTP</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>STP بيشوف الـ channel؟</b></p><button type="button">لينك واحد</button><button type="button">لينكين</button><button type="button">مش بيشوفه</button><p class="why" hidden>✅ </p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>Cisco switch to another vendor's switch?</b></p><button type="button">LACP</button><button type="button">PAgP</button><button type="button">DTP</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>STP sees the channel as?</b></p><button type="button">one link</button><button type="button">two links</button><button type="button">it does not see it</button><p class="why" hidden>✅ </p></div></div></div>
 <nav class="pages"><a class="prev" href="v-09.html"><small>→ السابق</small><span>الدرس 17: حل مشاكل VLANs و Trunks</span></a><a class="next" href="v-10b.html"><small>التالي ←</small><span>الدرس 18 — حصة 2: التأكد و Load Balancing</span></a></nav>
 </main>
-<script>window.CARDS=[["passive مع passive؟","مفيش channel"],["auto مع auto؟","مفيش channel"],["المعيار المفتوح؟","LACP"],["تعدّل فين؟","Port-channel"]]</script>
+<script>window.CARDS=[["passive مع passive؟","مفيش channel"],["auto مع auto؟","مفيش channel"],["المعيار المفتوح؟","LACP"],["تعدّل فين؟","Port-channel"]];window.CARDS_EN=[["passive with passive?","no channel"],["auto with auto?","no channel"],["The open standard?","LACP"],["Where do you edit?","Port-channel"]]</script>
 <script src="terms.js"></script>
 <script src="study.js"></script>
 </body>

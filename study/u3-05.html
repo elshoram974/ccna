@@ -10,11 +10,11 @@
 <body data-page="u3-05">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>Network Access (LAN)</bdi></p><h1>الدرس 5: السويتش بيتعلم MAC إزاي</h1>
+<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>Network Access (LAN)</bdi></p><h1><span class="ar">الدرس 5: السويتش بيتعلم MAC إزاي</span><span class="en" dir="ltr">Lesson 5: How a switch learns MACs</span></h1>
 <p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
-<section data-sec="rule" id="rule"><h2>القاعدتين</h2><ul><li><b>يتعلم</b> من عنوان <b>المصدر</b>: يسجل (MAC ، port).</li><li><b>يوجّه</b> حسب عنوان <b>الوجهة</b>: يعرفه؟ يبعت على port بتاعه. ميعرفوش؟ <b>flood</b>.</li></ul></section>
-<section data-sec="story" id="story"><h2>مثال</h2><ol><li>H1 (<bdi><code>AAA</code></bdi>) يبعت لـ H2 (<bdi><code>BBB</code></bdi>). السويتش يسجل <bdi><code>AAA</code></bdi> على port 1.</li><li>مش عارف <bdi><code>BBB</code></bdi>: يبعت لـ H2 و H3.</li><li>H2 يقبل، و H3 يرمي.</li><li>H2 يرد: السويتش يسجل <bdi><code>BBB</code></bdi> على port 2.</li><li>من دلوقتي الفريمات بينهم بس، و H3 ميشوفهاش.</li></ol></section>
-<section data-sec="show" id="show"><h2>على السويتش</h2><pre dir="ltr">SW1# show interfaces status
+<section data-sec="rule" id="rule"><h2><span class="ar">القاعدتين</span><span class="en" dir="ltr">The two rules</span></h2><div class="ar"><ul><li><b>يتعلم</b> من عنوان <b>المصدر</b>: يسجل (MAC ، port).</li><li><b>يوجّه</b> حسب عنوان <b>الوجهة</b>: يعرفه؟ يبعت على port بتاعه. ميعرفوش؟ <b>flood</b>.</li></ul></div><div class="en" dir="ltr"><ul><li>It <b>learns</b> from the <b>source</b> address: records (MAC, port).</li><li>It <b>forwards</b> by the <b>destination</b> address: known? Send out its port. Unknown? <b>Flood</b>.</li></ul></div></section>
+<section data-sec="story" id="story"><h2><span class="ar">مثال</span><span class="en" dir="ltr">Example</span></h2><div class="ar"><ol><li>H1 (<bdi><code>AAA</code></bdi>) يبعت لـ H2 (<bdi><code>BBB</code></bdi>). السويتش يسجل <bdi><code>AAA</code></bdi> على port 1.</li><li>مش عارف <bdi><code>BBB</code></bdi>: يبعت لـ H2 و H3.</li><li>H2 يقبل، و H3 يرمي.</li><li>H2 يرد: السويتش يسجل <bdi><code>BBB</code></bdi> على port 2.</li><li>من دلوقتي الفريمات بينهم بس، و H3 ميشوفهاش.</li></ol></div><div class="en" dir="ltr"><ol><li>H1 (<bdi><code>AAA</code></bdi>) sends to H2 (<bdi><code>BBB</code></bdi>). The switch records <bdi><code>AAA</code></bdi> on port 1.</li><li><bdi><code>BBB</code></bdi> is unknown: it sends to H2 and H3.</li><li>H2 accepts, H3 drops.</li><li>H2 replies: the switch records <bdi><code>BBB</code></bdi> on port 2.</li><li>From now on the frames go only between them, and H3 does not see them.</li></ol></div></section>
+<section data-sec="show" id="show"><h2><span class="ar">على السويتش</span><span class="en" dir="ltr">On the switch</span></h2><div class="ar"><pre dir="ltr">SW1# show interfaces status
 SW1# show mac address-table dynamic
 Vlan  Mac Address      Type     Ports
 1     fa16.3e15.d86d   DYNAMIC  Gi0/1
@@ -22,16 +22,26 @@ Vlan  Mac Address      Type     Ports
 1     fa16.3ed2.c7c2   DYNAMIC  Gi0/3
 
 SW1# show mac address-table dynamic address fa16.3e15.d86d
-SW1# show mac address-table dynamic interface Gi0/2</pre></section>
-<section data-sec="age" id="age"><h2>Aging والمسح</h2><p>لو السويتش مشافش العنوان <b>300 ثانية</b>، يمسحه.</p><pre dir="ltr">SW1# show mac address-table aging-time
+SW1# show mac address-table dynamic interface Gi0/2</pre></div><div class="en" dir="ltr"><pre dir="ltr">SW1# show interfaces status
+SW1# show mac address-table dynamic
+Vlan  Mac Address      Type     Ports
+1     fa16.3e15.d86d   DYNAMIC  Gi0/1
+1     fa16.3e5c.bc0f   DYNAMIC  Gi0/2
+1     fa16.3ed2.c7c2   DYNAMIC  Gi0/3
+
+SW1# show mac address-table dynamic address fa16.3e15.d86d
+SW1# show mac address-table dynamic interface Gi0/2</pre></div></section>
+<section data-sec="age" id="age"><h2><span class="ar">Aging والمسح</span><span class="en" dir="ltr">Aging and clearing</span></h2><div class="ar"><p>لو السويتش مشافش العنوان <b>300 ثانية</b>، يمسحه.</p><pre dir="ltr">SW1# show mac address-table aging-time
 Global Aging Time: 300
-SW1# clear mac address-table dynamic        ! or: address / interface / vlan</pre></section>
-<section data-sec="two" id="two"><h2>سويتشين</h2><p>لو فيه SW1 و SW2 متوصلين على <bdi><code>Gi0/3</code></bdi>، SW1 هيسجل أجهزة SW2 <b>كلها</b> على <bdi><code>Gi0/3</code></bdi>. يعني port واحد ممكن يكون عليه MAC كتير.</p><p><b>تمرين (Packet Tracer):</b> switch و 3 أجهزة، <bdi><code>ping</code></bdi> ثم اعرض الجدول قبل وبعد.</p></section>
+SW1# clear mac address-table dynamic        ! or: address / interface / vlan</pre></div><div class="en" dir="ltr"><p>If the switch does not see an address for <b>300 seconds</b>, it removes it.</p><pre dir="ltr">SW1# show mac address-table aging-time
+Global Aging Time: 300
+SW1# clear mac address-table dynamic        ! or: address / interface / vlan</pre></div></section>
+<section data-sec="two" id="two"><h2><span class="ar">سويتشين</span><span class="en" dir="ltr">Two switches</span></h2><div class="ar"><p>لو فيه SW1 و SW2 متوصلين على <bdi><code>Gi0/3</code></bdi>، SW1 هيسجل أجهزة SW2 <b>كلها</b> على <bdi><code>Gi0/3</code></bdi>. يعني port واحد ممكن يكون عليه MAC كتير.</p><p><b>تمرين (Packet Tracer):</b> switch و 3 أجهزة، <bdi><code>ping</code></bdi> ثم اعرض الجدول قبل وبعد.</p></div><div class="en" dir="ltr"><p>If SW1 and SW2 connect on <bdi><code>Gi0/3</code></bdi>, SW1 records <b>all</b> of SW2's devices on <bdi><code>Gi0/3</code></bdi>. So one port can have many MACs.</p><p><b>Exercise (Packet Tracer):</b> a switch and 3 PCs, <bdi><code>ping</code></bdi>, then show the table before and after.</p></div></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
-<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>فريم لوجهة مش في الجدول؟</b></p><button type="button">يتبعت لكل الـ ports إلا المصدر</button><button type="button">يترمي</button><button type="button">يروح للراوتر بس</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>الأمر اللي يعرض الجدول؟</b></p><button type="button">show mac address-table</button><button type="button">show arp</button><button type="button">show ip route</button><p class="why" hidden>✅ </p></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>فريم لوجهة مش في الجدول؟</b></p><button type="button">يتبعت لكل الـ ports إلا المصدر</button><button type="button">يترمي</button><button type="button">يروح للراوتر بس</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>الأمر اللي يعرض الجدول؟</b></p><button type="button">show mac address-table</button><button type="button">show arp</button><button type="button">show ip route</button><p class="why" hidden>✅ </p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>A frame for a destination not in the table?</b></p><button type="button">sent out all ports except the source</button><button type="button">dropped</button><button type="button">sent to the router only</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>Command that shows the table?</b></p><button type="button">show mac address-table</button><button type="button">show arp</button><button type="button">show ip route</button><p class="why" hidden>✅ </p></div></div></div>
 <nav class="pages"><a class="prev" href="u3-04.html"><small>→ السابق</small><span>الدرس 4: Broadcast Domain</span></a><a class="next" href="u3-06.html"><small>التالي ←</small><span>الدرس 6: Power over Ethernet</span></a></nav>
 </main>
-<script>window.CARDS=[["بيتعلم من؟","Source MAC"],["بيوجّه حسب؟","Destination MAC"],["وجهة مجهولة؟","Flood"],["Aging الافتراضي؟","300 ثانية"]]</script>
+<script>window.CARDS=[["بيتعلم من؟","Source MAC"],["بيوجّه حسب؟","Destination MAC"],["وجهة مجهولة؟","Flood"],["Aging الافتراضي؟","300 ثانية"]];window.CARDS_EN=[["It learns from?","source MAC"],["It forwards by?","destination MAC"],["Unknown destination?","flood"],["Default aging?","300 seconds"]]</script>
 <script src="terms.js"></script>
 <script src="study.js"></script>
 </body>

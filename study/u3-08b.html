@@ -10,9 +10,9 @@
 <body data-page="u3-08b">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>Network Access (LAN)</bdi></p><h1>الدرس 8 — حصة 2: err-disabled و Encapsulation</h1>
+<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>Network Access (LAN)</bdi></p><h1><span class="ar">الدرس 8 — حصة 2: err-disabled و Encapsulation</span><span class="en" dir="ltr">Lesson 8, part 2: err-disabled and encapsulation</span></h1>
 <p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
-<section data-sec="ed" id="ed"><h2>Port Security</h2><pre dir="ltr">SW1# show interfaces fa0/1
+<section data-sec="ed" id="ed"><h2><span class="ar">Port Security</span><span class="en" dir="ltr">Port security</span></h2><div class="ar"><pre dir="ltr">SW1# show interfaces fa0/1
 FastEthernet0/1 is down, line protocol is down (err-disabled)
 
 SW1# show interfaces status err-disabled
@@ -25,13 +25,29 @@ Maximum MAC Addresses  : 1
 Last Source Address    : 000c.2928.5c6c
 
 SW1# show port-security interface fa0/1 address
-1  0019.569d.5742  SecureConfigured  Fa0/1</pre><p>الـ port مسموحله MAC واحد (<bdi><code>0019.569d.5742</code></bdi>) وجه جهاز تاني، فاتقفل.</p></section>
-<section data-sec="fix" id="fix"><h2>الإصلاح</h2><p>صلّح السبب (غيّر الـ MAC المسموح أو شيل port security)، وبعدين <b>اقفل وافتح</b> الـ port.</p><pre dir="ltr">SW1(config)# interface fa0/1
+1  0019.569d.5742  SecureConfigured  Fa0/1</pre><p>الـ port مسموحله MAC واحد (<bdi><code>0019.569d.5742</code></bdi>) وجه جهاز تاني، فاتقفل.</p></div><div class="en" dir="ltr"><pre dir="ltr">SW1# show interfaces fa0/1
+FastEthernet0/1 is down, line protocol is down (err-disabled)
+
+SW1# show interfaces status err-disabled
+Port   Status        Reason
+Fa0/1  err-disabled  psecure-violation
+
+SW1# show port-security interface fa0/1
+Port Status            : Secure-shutdown
+Maximum MAC Addresses  : 1
+Last Source Address    : 000c.2928.5c6c
+
+SW1# show port-security interface fa0/1 address
+1  0019.569d.5742  SecureConfigured  Fa0/1</pre><p>The port allows one MAC (<bdi><code>0019.569d.5742</code></bdi>); another device appeared, so it was shut.</p></div></section>
+<section data-sec="fix" id="fix"><h2><span class="ar">الإصلاح</span><span class="en" dir="ltr">The fix</span></h2><div class="ar"><p>صلّح السبب (غيّر الـ MAC المسموح أو شيل port security)، وبعدين <b>اقفل وافتح</b> الـ port.</p><pre dir="ltr">SW1(config)# interface fa0/1
 SW1(config-if)# no switchport port-security
 SW1(config-if)# shutdown
-SW1(config-if)# no shutdown</pre><p class="tip">في الشغل الأحسن تغيّر العنوان المسموح بدل ما تشيل الحماية.</p></section>
-<section data-sec="vio" id="vio"><h2>Violation modes</h2><table><tr><th>Mode</th><th>الـ port</th><th>Log</th></tr><tr><td><bdi><code>shutdown</code></bdi> (الافتراضي)</td><td>err-disabled</td><td>أيوه</td></tr><tr><td><bdi><code>restrict</code></bdi></td><td>يفضل up ويرمي الترافيك الغريب</td><td>أيوه</td></tr><tr><td><bdi><code>protect</code></bdi></td><td>يفضل up ويرمي</td><td>لأ</td></tr></table><p>يعني عدم وجود err-disabled <b>مش</b> معناه إن مفيش مشكلة port security. بص كمان على <bdi><code>show mac address-table</code></bdi>.</p></section>
-<section data-sec="enc" id="enc"><h2>Protocol mismatch</h2><p>خط <bdi><code>Serial</code></bdi> بين راوترين: الحالة <bdi><code>up / down</code></bdi>.</p><pre dir="ltr">R1# show ip interface brief | include 1/0
+SW1(config-if)# no shutdown</pre><p class="tip">في الشغل الأحسن تغيّر العنوان المسموح بدل ما تشيل الحماية.</p></div><div class="en" dir="ltr"><p>Remove the cause (change the allowed MAC or remove port security), then <b>shut and re-open</b> the port.</p><pre dir="ltr">SW1(config)# interface fa0/1
+SW1(config-if)# no switchport port-security
+SW1(config-if)# shutdown
+SW1(config-if)# no shutdown</pre><p class="tip">At work, better to change the allowed address than to remove the protection.</p></div></section>
+<section data-sec="vio" id="vio"><h2><span class="ar">Violation modes</span><span class="en" dir="ltr">Violation modes</span></h2><div class="ar"><table><tr><th>Mode</th><th>الـ port</th><th>Log</th></tr><tr><td><bdi><code>shutdown</code></bdi> (الافتراضي)</td><td>err-disabled</td><td>أيوه</td></tr><tr><td><bdi><code>restrict</code></bdi></td><td>يفضل up ويرمي الترافيك الغريب</td><td>أيوه</td></tr><tr><td><bdi><code>protect</code></bdi></td><td>يفضل up ويرمي</td><td>لأ</td></tr></table><p>يعني عدم وجود err-disabled <b>مش</b> معناه إن مفيش مشكلة port security. بص كمان على <bdi><code>show mac address-table</code></bdi>.</p></div><div class="en" dir="ltr"><table><tr><th>Mode</th><th>Port</th><th>Log</th></tr><tr><td><bdi><code>shutdown</code></bdi> (default)</td><td>err-disabled</td><td>yes</td></tr><tr><td><bdi><code>restrict</code></bdi></td><td>stays up, drops the foreign traffic</td><td>yes</td></tr><tr><td><bdi><code>protect</code></bdi></td><td>stays up and drops</td><td>no</td></tr></table><p>So no err-disabled does <b>not</b> mean there is no port security problem. Also check <bdi><code>show mac address-table</code></bdi>.</p></div></section>
+<section data-sec="enc" id="enc"><h2><span class="ar">Protocol mismatch</span><span class="en" dir="ltr">Protocol mismatch</span></h2><div class="ar"><p>خط <bdi><code>Serial</code></bdi> بين راوترين: الحالة <bdi><code>up / down</code></bdi>.</p><pre dir="ltr">R1# show ip interface brief | include 1/0
 Serial1/0  192.168.12.1  YES manual up  down
 R1# show interfaces serial 1/0
   Encapsulation HDLC
@@ -39,12 +55,20 @@ R2# show interfaces serial 1/0
   Encapsulation PPP
 
 R1(config)# interface serial 1/0
-R1(config-if)# encapsulation ppp</pre><p>الطرفين لازم نفس الـ encapsulation. معظم المشاكل بتبان من <bdi><code>show interfaces</code></bdi> على الطرفين ومقارنتهم.</p></section>
+R1(config-if)# encapsulation ppp</pre><p>الطرفين لازم نفس الـ encapsulation. معظم المشاكل بتبان من <bdi><code>show interfaces</code></bdi> على الطرفين ومقارنتهم.</p></div><div class="en" dir="ltr"><p>A <bdi><code>serial</code></bdi> link between two routers shows <bdi><code>up / down</code></bdi>.</p><pre dir="ltr">R1# show ip interface brief | include 1/0
+Serial1/0  192.168.12.1  YES manual up  down
+R1# show interfaces serial 1/0
+  Encapsulation HDLC
+R2# show interfaces serial 1/0
+  Encapsulation PPP
+
+R1(config)# interface serial 1/0
+R1(config-if)# encapsulation ppp</pre><p>Both ends need the same encapsulation. Most problems show up in <bdi><code>show interfaces</code></bdi> on both ends when compared.</p></div></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
-<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>serial up/down و encapsulation مختلف، طبقة؟</b></p><button type="button">2</button><button type="button">1</button><button type="button">4</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>يعرض سبب err-disabled؟</b></p><button type="button">show interfaces status err-disabled</button><button type="button">show ip route</button><button type="button">show vlan</button><p class="why" hidden>✅ </p></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>serial up/down و encapsulation مختلف، طبقة؟</b></p><button type="button">2</button><button type="button">1</button><button type="button">4</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>يعرض سبب err-disabled؟</b></p><button type="button">show interfaces status err-disabled</button><button type="button">show ip route</button><button type="button">show vlan</button><p class="why" hidden>✅ </p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>Serial up/down with different encapsulation: which layer?</b></p><button type="button">2</button><button type="button">1</button><button type="button">4</button><p class="why" hidden>✅ </p></div><div class="quiz"><p><b>Shows the err-disabled reason?</b></p><button type="button">show interfaces status err-disabled</button><button type="button">show ip route</button><button type="button">show vlan</button><p class="why" hidden>✅ </p></div></div></div>
 <nav class="pages"><a class="prev" href="u3-08a.html"><small>→ السابق</small><span>الدرس 8 — حصة 1: أعطال Speed و Duplex</span></a><a class="next" href="exam-5.html"><small>التالي ←</small><span>📝 امتحان 5: Network Access (LAN)</span></a></nav>
 </main>
-<script>window.CARDS=[["سبب err-disabled هنا؟","psecure-violation"],["ترجّع port من err-disabled؟","صلّح السبب ثم shutdown / no shutdown"],["الـ violation الافتراضي؟","shutdown"],["restrict و protect؟","الاتنين up، restrict بيسجل log"]]</script>
+<script>window.CARDS=[["سبب err-disabled هنا؟","psecure-violation"],["ترجّع port من err-disabled؟","صلّح السبب ثم shutdown / no shutdown"],["الـ violation الافتراضي؟","shutdown"],["restrict و protect؟","الاتنين up، restrict بيسجل log"]];window.CARDS_EN=[["Cause of err-disabled here?","psecure-violation"],["Recover a port from err-disabled?","fix the cause, then shutdown / no shutdown"],["Default violation?","shutdown"],["restrict vs protect?","both stay up, restrict logs"]]</script>
 <script src="terms.js"></script>
 <script src="study.js"></script>
 </body>

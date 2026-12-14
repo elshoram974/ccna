@@ -10,26 +10,37 @@
 <body data-page="v-10b">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>VLANs و Trunks</bdi></p><h1>الدرس 18 — حصة 2: التأكد و Load Balancing</h1>
+<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>VLANs و Trunks</bdi></p><h1><span class="ar">الدرس 18 — حصة 2: التأكد و Load Balancing</span><span class="en" dir="ltr">Lesson 18, part 2: Verification and load balancing</span></h1>
 <p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
-<section data-sec="ver" id="ver"><h2>التأكد</h2><pre dir="ltr">SW1# show etherchannel summary
+<section data-sec="ver" id="ver"><h2><span class="ar">التأكد</span><span class="en" dir="ltr">Verify</span></h2><div class="ar"><pre dir="ltr">SW1# show etherchannel summary
 Flags: P - bundled, S - Layer2, R - Layer3, U - in use
 Group  Port-channel  Protocol    Ports
 1      Po1(SU)       LACP        Gi0/1(P) Gi0/2(P)
 
 SW1# show etherchannel 1 port-channel
 SW1# show interfaces gi0/1 etherchannel
-SW1# show interfaces port-channel 1</pre><p><bdi><code>Po1(SU)</code></bdi> = Layer 2 وشغال. <bdi><code>(P)</code></bdi> = العضو داخل. لو manual، عمود البروتوكول <bdi><code>-</code></bdi>.</p></section>
-<section data-sec="lb" id="lb"><h2>Load Balancing</h2><pre dir="ltr">SW1# show etherchannel load-balance
+SW1# show interfaces port-channel 1</pre><p><bdi><code>Po1(SU)</code></bdi> = Layer 2 وشغال. <bdi><code>(P)</code></bdi> = العضو داخل. لو manual، عمود البروتوكول <bdi><code>-</code></bdi>.</p></div><div class="en" dir="ltr"><pre dir="ltr">SW1# show etherchannel summary
+Flags: P - bundled, S - Layer2, R - Layer3, U - in use
+Group  Port-channel  Protocol    Ports
+1      Po1(SU)       LACP        Gi0/1(P) Gi0/2(P)
+
+SW1# show etherchannel 1 port-channel
+SW1# show interfaces gi0/1 etherchannel
+SW1# show interfaces port-channel 1</pre><p><bdi><code>Po1(SU)</code></bdi> = Layer 2 and in use. <bdi><code>(P)</code></bdi> = the member is bundled. With manual, the protocol column is <bdi><code>-</code></bdi>.</p></div></section>
+<section data-sec="lb" id="lb"><h2><span class="ar">Load Balancing</span><span class="en" dir="ltr">Load balancing</span></h2><div class="ar"><pre dir="ltr">SW1# show etherchannel load-balance
   src-mac
 
 SW2(config)# port-channel load-balance ?
-  src-mac dst-mac src-dst-mac src-ip dst-ip src-dst-ip</pre><p>بـ <bdi><code>src-mac</code></bdi>، كل ترافيك نفس المصدر على لينك واحد. SW2 وراه <b>راوتر واحد</b> (MAC واحد): لينك هيفضل فاضي. الحل:</p><pre dir="ltr">SW2(config)# port-channel load-balance dst-mac</pre></section>
+  src-mac dst-mac src-dst-mac src-ip dst-ip src-dst-ip</pre><p>بـ <bdi><code>src-mac</code></bdi>، كل ترافيك نفس المصدر على لينك واحد. SW2 وراه <b>راوتر واحد</b> (MAC واحد): لينك هيفضل فاضي. الحل:</p><pre dir="ltr">SW2(config)# port-channel load-balance dst-mac</pre></div><div class="en" dir="ltr"><pre dir="ltr">SW1# show etherchannel load-balance
+  src-mac
+
+SW2(config)# port-channel load-balance ?
+  src-mac dst-mac src-dst-mac src-ip dst-ip src-dst-ip</pre><p>With <bdi><code>src-mac</code></bdi>, all traffic from one source uses one link. If SW2 has <b>one router</b> behind it (one MAC), a link stays empty. Fix:</p><pre dir="ltr">SW2(config)# port-channel load-balance dst-mac</pre></div></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
-<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>الافتراضي في المثال؟</b></p><button type="button">src-mac</button><button type="button">dst-ip</button><button type="button">round robin</button><p class="why" hidden>✅ </p></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>الافتراضي في المثال؟</b></p><button type="button">src-mac</button><button type="button">dst-ip</button><button type="button">round robin</button><p class="why" hidden>✅ </p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>The default in the example?</b></p><button type="button">src-mac</button><button type="button">dst-ip</button><button type="button">round robin</button><p class="why" hidden>✅ </p></div></div></div>
 <nav class="pages"><a class="prev" href="v-10a.html"><small>→ السابق</small><span>الدرس 18 — حصة 1: EtherChannel</span></a><a class="next" href="v-11.html"><small>التالي ←</small><span>الدرس 19: Layer 3 EtherChannel</span></a></nav>
 </main>
-<script>window.CARDS=[["(P) و (SU)؟","bundled / Layer2 شغال"],["راوتر واحد ورا السويتش؟","dst-mac"]]</script>
+<script>window.CARDS=[["(P) و (SU)؟","bundled / Layer2 شغال"],["راوتر واحد ورا السويتش؟","dst-mac"]];window.CARDS_EN=[["(P) and (SU)?","bundled / Layer 2 in use"],["One router behind the switch?","dst-mac"]]</script>
 <script src="terms.js"></script>
 <script src="study.js"></script>
 </body>

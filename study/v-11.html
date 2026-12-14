@@ -10,26 +10,36 @@
 <body data-page="v-11">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>VLANs و Trunks</bdi></p><h1>الدرس 19: Layer 3 EtherChannel</h1>
+<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>VLANs و Trunks</bdi></p><h1><span class="ar">الدرس 19: Layer 3 EtherChannel</span><span class="en" dir="ltr">Lesson 19: Layer 3 EtherChannel</span></h1>
 <p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
-<section data-sec="what" id="what"><h2>الفرق</h2><p>الـ <bdi><code>Port-channel</code></bdi> يبقى زي interface راوتر: بيعمل <b>routing</b> مش switching، وياخد IP.</p></section>
-<section data-sec="cfg" id="cfg"><h2>الإعداد</h2><pre dir="ltr">SW1(config)# interface range fa0/1 - 2
+<section data-sec="what" id="what"><h2><span class="ar">الفرق</span><span class="en" dir="ltr">The difference</span></h2><div class="ar"><p>الـ <bdi><code>Port-channel</code></bdi> يبقى زي interface راوتر: بيعمل <b>routing</b> مش switching، وياخد IP.</p></div><div class="en" dir="ltr"><p>The <bdi><code>Port-channel</code></bdi> becomes like a router interface: it <b>routes</b> instead of switching, and takes an IP.</p></div></section>
+<section data-sec="cfg" id="cfg"><h2><span class="ar">الإعداد</span><span class="en" dir="ltr">Configuration</span></h2><div class="ar"><pre dir="ltr">SW1(config)# interface range fa0/1 - 2
 SW1(config-if-range)# no switchport
 SW1(config-if-range)# channel-group 12 mode on
 SW1(config)# interface port-channel 12
 SW1(config-if)# ip address 192.168.12.1 255.255.255.0
-! SW2: same, with 192.168.12.2</pre><p class="tip">لو نسيت <bdi><code>no switchport</code></bdi> <b>قبل</b> <bdi><code>channel-group</code></bdi>، هيطلع Layer 2.</p></section>
-<section data-sec="ver" id="ver"><h2>التأكد</h2><pre dir="ltr">SW1# show etherchannel 12 summary
+! SW2: same, with 192.168.12.2</pre><p class="tip">لو نسيت <bdi><code>no switchport</code></bdi> <b>قبل</b> <bdi><code>channel-group</code></bdi>، هيطلع Layer 2.</p></div><div class="en" dir="ltr"><pre dir="ltr">SW1(config)# interface range fa0/1 - 2
+SW1(config-if-range)# no switchport
+SW1(config-if-range)# channel-group 12 mode on
+SW1(config)# interface port-channel 12
+SW1(config-if)# ip address 192.168.12.1 255.255.255.0
+! SW2: same, with 192.168.12.2</pre><p class="tip">Forget <bdi><code>no switchport</code></bdi> <b>before</b> <bdi><code>channel-group</code></bdi> and you get Layer 2.</p></div></section>
+<section data-sec="ver" id="ver"><h2><span class="ar">التأكد</span><span class="en" dir="ltr">Verify</span></h2><div class="ar"><pre dir="ltr">SW1# show etherchannel 12 summary
 12  Po12(RU)  -  Fa0/1(P) Fa0/2(P)
 SW1# ping 192.168.12.2
 !!!!!
 SW1# show ip route connected
-C 192.168.12.0/24 is directly connected, Port-channel12</pre><p><bdi><code>(RU)</code></bdi> = Layer 3 وشغال. الجدول محتاج <bdi><code>ip routing</code></bdi> متفعل.</p></section>
+C 192.168.12.0/24 is directly connected, Port-channel12</pre><p><bdi><code>(RU)</code></bdi> = Layer 3 وشغال. الجدول محتاج <bdi><code>ip routing</code></bdi> متفعل.</p></div><div class="en" dir="ltr"><pre dir="ltr">SW1# show etherchannel 12 summary
+12  Po12(RU)  -  Fa0/1(P) Fa0/2(P)
+SW1# ping 192.168.12.2
+!!!!!
+SW1# show ip route connected
+C 192.168.12.0/24 is directly connected, Port-channel12</pre><p><bdi><code>(RU)</code></bdi> = Layer 3 and in use. The routing table needs <bdi><code>ip routing</code></bdi> enabled.</p></div></section>
 <div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
-<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="quiz"><p><b>الـ IP يتحط على؟</b></p><button type="button">Port-channel</button><button type="button">كل port</button><button type="button">VLAN 1</button><p class="why" hidden>✅ </p></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>الـ IP يتحط على؟</b></p><button type="button">Port-channel</button><button type="button">كل port</button><button type="button">VLAN 1</button><p class="why" hidden>✅ </p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>The IP goes on?</b></p><button type="button">Port-channel</button><button type="button">each port</button><button type="button">VLAN 1</button><p class="why" hidden>✅ </p></div></div></div>
 <nav class="pages"><a class="prev" href="v-10b.html"><small>→ السابق</small><span>الدرس 18 — حصة 2: التأكد و Load Balancing</span></a><a class="next" href="exam-6.html"><small>التالي ←</small><span>📝 امتحان 6: VLANs و Trunks</span></a></nav>
 </main>
-<script>window.CARDS=[["L3 channel محتاج؟","no switchport"],["(RU)؟","Routed و in use"]]</script>
+<script>window.CARDS=[["L3 channel محتاج؟","no switchport"],["(RU)؟","Routed و in use"]];window.CARDS_EN=[["An L3 channel needs?","no switchport"],["(RU)?","routed and in use"]]</script>
 <script src="terms.js"></script>
 <script src="study.js"></script>
 </body>

@@ -1,6 +1,6 @@
 # CCNA study site
 
-Home: https://elshoram974.github.io/Network_Fundamentals/
+Home: https://elshoram974.github.io/ccna/
 
 | Folder | Content |
 |---|---|

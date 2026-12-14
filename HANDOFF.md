@@ -12,11 +12,11 @@ Give this file to a new chat and say: "Read this and continue".
 ## Links
 | What | URL |
 |---|---|
-| Home page | https://elshoram974.github.io/Network_Fundamentals/ |
-| CCNA lessons | https://elshoram974.github.io/Network_Fundamentals/study/index.html |
+| Home page | https://elshoram974.github.io/ccna/ |
+| CCNA lessons | https://elshoram974.github.io/ccna/study/index.html |
 
 ## CCNA
-- Local repo: `E:\courses\Network\learn\new Network lessons\01-CCNA 200-301\02-Network Fundamentals\lessons` (GitHub `elshoram974/Network_Fundamentals`, branch `main`, GitHub Pages).
+- Local repo: `E:\courses\Network\learn\new Network lessons\01-CCNA 200-301\02-Network Fundamentals\lessons` (GitHub `elshoram974/ccna`, branch `main`, GitHub Pages).
 - Source PDFs: the unit folders under `E:\courses\Network\learn\new Network lessons\01-CCNA 200-301\`.
 - Extract text with `pdftotext -layout file.pdf -` (available in Git Bash). Drop everything after "Forum Replies".
 

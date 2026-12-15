@@ -12,6 +12,7 @@
 <main>
 <p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3: <bdi>Network Access</bdi> ‹ <bdi>VLANs and Trunks</bdi></p><h1><span class="ar">الدرس 13: إعداد Trunk</span><span class="en" dir="ltr">Lesson 13: Configuring a trunk</span></h1>
 <p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="simple" id="simple"><h2><span class="ar">🧸 بالبسيط</span><span class="en" dir="ltr">🧸 In simple words</span></h2><div class="ar"><p>Trunk هو لينك بيشيل كذا VLAN بين سويتشين. <b>تفتكر:</b> <bdi><code>switchport mode trunk</code></bdi>.</p></div><div class="en" dir="ltr"><p>A trunk is a link carrying several VLANs between two switches. <b>Remember:</b> <bdi><code>switchport mode trunk</code></bdi>.</p></div></section>
 <section data-sec="cfg" id="cfg"><h2><span class="ar">الخطوات</span><span class="en" dir="ltr">Steps</span></h2><div class="ar"><pre dir="ltr">SW1(config)# interface fa0/14
 SW1(config-if)# switchport mode trunk
 Command rejected: An interface whose trunk encapsulation is "Auto" can not be configured to "trunk" mode.

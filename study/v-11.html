@@ -12,6 +12,7 @@
 <main>
 <p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3: <bdi>Network Access</bdi> ‹ <bdi>VLANs and Trunks</bdi></p><h1><span class="ar">الدرس 19: Layer 3 EtherChannel</span><span class="en" dir="ltr">Lesson 19: Layer 3 EtherChannel</span></h1>
 <p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="simple" id="simple"><h2><span class="ar">🧸 بالبسيط</span><span class="en" dir="ltr">🧸 In simple words</span></h2><div class="ar"><p>Layer 3 EtherChannel هو نفس الفكرة لكن البورت بقى routed بعنوان IP. <b>تفتكر:</b> <bdi><code>no switchport</code></bdi>.</p></div><div class="en" dir="ltr"><p>Layer 3 EtherChannel is the same idea, but the port is routed with an IP. <b>Remember:</b> <bdi><code>no switchport</code></bdi>.</p></div></section>
 <section data-sec="what" id="what"><h2><span class="ar">الفرق</span><span class="en" dir="ltr">The difference</span></h2><div class="ar"><p>الـ <bdi><code>Port-channel</code></bdi> يبقى زي interface راوتر: بيعمل <b>routing</b> مش switching، وياخد IP.</p></div><div class="en" dir="ltr"><p>The <bdi><code>Port-channel</code></bdi> becomes like a router interface: it <b>routes</b> instead of switching, and takes an IP.</p></div></section>
 <section data-sec="cfg" id="cfg"><h2><span class="ar">الإعداد</span><span class="en" dir="ltr">Configuration</span></h2><div class="ar"><pre dir="ltr">SW1(config)# interface range fa0/1 - 2
 SW1(config-if-range)# no switchport

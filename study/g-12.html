@@ -12,6 +12,7 @@
 <main>
 <p class="crumb nohl"><a href="index.html#u4">📚 الفهرس</a> ‹ الوحدة 4: <bdi>IP Connectivity</bdi> ‹ <bdi>IPv4 Subnetting</bdi></p><h1><span class="ar">الدرس 52: Route Summarization</span><span class="en" dir="ltr">Lesson 52: Route summarization</span></h1>
 <p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="simple" id="simple"><h2><span class="ar">🧸 بالبسيط</span><span class="en" dir="ltr">🧸 In simple words</span></h2><div class="ar"><p>التلخيص بيجمع شبكات كتير في سطر واحد، زي ما تقول «القاهرة» بدل كل حي. <b>تفتكر:</b> دوّر على الـ bits المشتركة.</p></div><div class="en" dir="ltr"><p>Summarization joins many networks in one line, like saying "Cairo" instead of every district. <b>Remember:</b> find the shared bits.</p></div></section>
 <section data-sec="what" id="what"><h2><span class="ar">الفكرة</span><span class="en" dir="ltr">The idea</span></h2><div class="ar"><p>بدل ما الراوتر يعلن 4 شبكات، يعلن <b>سطر واحد</b> يغطيهم: جدول أصغر.</p></div><div class="en" dir="ltr"><p>Instead of advertising 4 networks, a router advertises <b>one line</b> covering them: a smaller table.</p></div></section>
 <section data-sec="bin" id="bin"><h2><span class="ar">بالـ binary</span><span class="en" dir="ltr">In binary</span></h2><div class="ar"><p>دوّر على الـ bits <b>المشتركة</b> من الشمال.</p><pre dir="ltr">192.168.0.0   11000000.10101000.000000|00.00000000
 192.168.1.0   11000000.10101000.000000|01.00000000

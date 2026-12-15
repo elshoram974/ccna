@@ -109,7 +109,7 @@ ${extra}<script src="terms.js"></script>
 // English text, keyed by page or exam id; pages without it stay Arabic only
 const en = Object.assign({}, ...'0abcdefghijklmnopqrstuvwxyz'.split('').filter(x => fs.existsSync(out('en-' + x + '.js'))).map(x => require('./en-' + x + '.js')({ ...helpers, stack, wrap })));
 // the 'in simple words' box goes first in every lesson that has one
-const simple = fs.existsSync(out('simple.js')) ? require('./simple.js') : {};
+const simple = Object.assign({}, require('./simple-old.js'), fs.existsSync(out('simple.js')) ? require('./simple.js') : {});
 for (const p of pages) if (simple[p.id]) { p.secs.unshift(['simple', '🧸 بالبسيط', P(simple[p.id][0])]); if (en[p.id]) en[p.id].secs.simple = ['🧸 In simple words', P(simple[p.id][1])]; }
 for (const p of pages) if (en[p.id]) for (const [id] of p.secs) if (!en[p.id].secs[id]) throw new Error('no English for ' + p.id + '#' + id);
 const two = (tag, a, b) => b ? `<${tag} class="ar">${a}</${tag}><${tag} class="en" dir="ltr">${b}</${tag}>` : a;

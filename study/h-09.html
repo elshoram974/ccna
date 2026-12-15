@@ -12,6 +12,7 @@
 <main>
 <p class="crumb nohl"><a href="index.html#u4">📚 الفهرس</a> ‹ الوحدة 4: <bdi>IP Connectivity</bdi> ‹ <bdi>Routing</bdi></p><h1><span class="ar">الدرس 62: مزايا وعيوب Route Summarization</span><span class="en" dir="ltr">Lesson 62: Route Summarization, Pros and Cons</span></h1>
 <p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="simple" id="simple"><h2><span class="ar">🧸 بالبسيط</span><span class="en" dir="ltr">🧸 In simple words</span></h2><div class="ar"><p>التلخيص بيصغّر الجدول لكن ممكن يبعت الـ traffic لطريق مش الأحسن. <b>تفتكر:</b> الميزة جدول أصغر، العيب sub-optimal routing.</p></div><div class="en" dir="ltr"><p>Summarization shrinks the table but may send traffic on a path that is not the best. <b>Remember:</b> the plus is a smaller table, the minus is sub-optimal routing.</p></div></section>
 <section data-sec="what" id="what"><h2><span class="ar">الفكرة</span><span class="en" dir="ltr">The idea</span></h2><div class="ar"><p>سطر واحد يمثل شبكات كتير. اسمه كمان <bdi><code>aggregation</code></bdi> أو <bdi><code>supernetting</code></bdi>. الحساب اتشرح في الدرس 52.</p><pre dir="ltr">R1(config)# interface g0/1
 R1(config-if)# ip summary-address rip 172.16.0.0 255.255.0.0
 

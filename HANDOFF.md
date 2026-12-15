@@ -32,6 +32,7 @@ Give this file to a new chat and say: "Read this and continue".
 - Unit 4 OSPF (`content-i.js`), Gateway Redundancy + Unit 5 DHCP and SNMP (`content-j.js`), NAT and QoS (`content-k.js`), Unit 6 IPv6 (`content-l.js`), Unit 7 Security (`content-m.js`), Unit 8 Network Management (`content-n.js`), Units 9-11 (`content-o.js`), Unit 1 Introduction (`content-0.js`, always first). Every lesson has Arabic and English (`en-<letter>.js`).
 
 ### Left
+- Every lesson starts with a "بالبسيط / In simple words" box: text in `simple.js` (OSPF onward) and `simple-old.js` (first 97 pages), merged in build.js. Add one for each new page.
 - Nothing is unwritten. Exams 11-17 (one per new chapter) live in `study/content-exams-2.js` (Arabic) and `study/en-p.js` (English); both were generated from one list so the questions match, edit both by hand now.
 - Index and UI strings are Arabic only.
 

@@ -12,6 +12,7 @@
 <main>
 <p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3: <bdi>Network Access</bdi> ‹ <bdi>VLANs and Trunks</bdi></p><h1><span class="ar">الدرس 14: DTP</span><span class="en" dir="ltr">Lesson 14: DTP</span></h1>
 <p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="simple" id="simple"><h2><span class="ar">🧸 بالبسيط</span><span class="en" dir="ltr">🧸 In simple words</span></h2><div class="ar"><p>DTP بيخلّي البورتات تتفاوض لوحدها على trunk. <b>تفتكر:</b> الأفضل تقفله بـ <bdi><code>nonegotiate</code></bdi>.</p></div><div class="en" dir="ltr"><p>DTP lets ports negotiate a trunk on their own. <b>Remember:</b> better to turn it off with <bdi><code>nonegotiate</code></bdi>.</p></div></section>
 <section data-sec="what" id="what"><h2><span class="ar">DTP</span><span class="en" dir="ltr">DTP</span></h2><div class="ar"><p><bdi><code>Dynamic Trunking Protocol</code></bdi> (Cisco) بيتفاوض: الـ port يبقى access ولا trunk. شغال افتراضيًا (<bdi><code>dynamic auto</code></bdi> أو <bdi><code>desirable</code></bdi> حسب الموديل).</p><pre dir="ltr">SW1# show interfaces fa0/24 switchport
 Administrative Mode: dynamic auto
 Negotiation of Trunking: On</pre></div><div class="en" dir="ltr"><p><bdi><code>Dynamic Trunking Protocol</code></bdi> (Cisco) negotiates whether a port is access or trunk. On by default (<bdi><code>dynamic auto</code></bdi> or <bdi><code>desirable</code></bdi>, by model).</p><pre dir="ltr">SW1# show interfaces fa0/24 switchport

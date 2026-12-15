@@ -12,6 +12,7 @@
 <main>
 <p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3: <bdi>Network Access</bdi> ‹ <bdi>LAN</bdi></p><h1><span class="ar">الدرس 8 — حصة 1: أعطال Speed و Duplex</span><span class="en" dir="ltr">Lesson 8, part 1: Speed and duplex faults</span></h1>
 <p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="simple" id="simple"><h2><span class="ar">🧸 بالبسيط</span><span class="en" dir="ltr">🧸 In simple words</span></h2><div class="ar"><p>لو Speed أو Duplex مختلف على الطرفين، الاتصال بيبقى بطيء. <b>تفتكر:</b> <bdi><code>show interfaces</code></bdi> يوريك.</p></div><div class="en" dir="ltr"><p>If speed or duplex differs on the two ends, the link is slow. <b>Remember:</b> <bdi><code>show interfaces</code></bdi> shows it.</p></div></section>
 <section data-sec="start" id="start"><h2><span class="ar">أول خطوة</span><span class="en" dir="ltr">First step</span></h2><div class="ar"><p>ping فاشل بين جهازين على سويتش؟ ابدأ بالـ interfaces.</p><pre dir="ltr">SW1# show ip interface brief
 SW1# show interfaces fa0/1
 FastEthernet0/1 is down, line protocol is down (notconnect)

@@ -107,7 +107,7 @@ a.row:hover{background:var(--soft)}
 .chapter>summary::-webkit-details-marker{display:none}
 .chapter>summary::before{content:'▸';transition:transform .2s}
 .chapter[open]>summary::before{transform:rotate(90deg)}
-.chapter>summary small{margin-inline-start:auto;color:var(--muted);font-weight:400}
+.chapter>summary small{margin-inline-start:auto;color:var(--muted);font-weight:400;white-space:nowrap}
 .chapter.empty>summary{color:var(--muted)}
 .lesson h4{margin:0;padding:8px 14px 4px;font-size:.9rem;color:var(--muted);border-top:1px solid var(--line)}
 .lesson .row{padding-inline-start:30px;border-top:0}

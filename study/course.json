@@ -1,0 +1,336 @@
+[
+ {
+  "n": 1,
+  "name": "Introduction",
+  "chapters": [
+   {
+    "name": "Introduction",
+    "pdfs": [
+     "What is networking",
+     "How to study cisco and networking",
+     "How to study for cisco CCNA r/s",
+     "How to take networking notes",
+     "Recommended lab equipment for cisco CCNA"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 2,
+  "name": "Network Fundamentals",
+  "chapters": [
+   {
+    "name": "Network Fundamentals",
+    "pdfs": [
+     "Introduction to the OSI model",
+     "IP (internet protocol) v4 for CCNA r/s students",
+     "IPV4 packet header",
+     "ARP (address resolution protocol) explained",
+     "Introduction to TCP and UDP",
+     "TCP header",
+     "TCP window size scaling",
+     "ICMP (internet control message protocol)",
+     "Introduction to DNS",
+     "Introduction to cisco IOS CLI (command-line interface)",
+     "User mode and privileged mode security"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 3,
+  "name": "Network Access",
+  "chapters": [
+   {
+    "name": "LAN",
+    "pdfs": [
+     "Introduction to lans",
+     "Introduction to ethernet",
+     "Collision domain",
+     "Broadcast domain",
+     "How does a switch learn MAC addresses",
+     "Power over ethernet (poe)",
+     "Network topologies",
+     "Troubleshooting interfaces"
+    ]
+   },
+   {
+    "name": "VLANs and Trunks",
+    "pdfs": [
+     "Introduction to vlans",
+     "VLAN configuration on cisco IOS switch",
+     "Introduction to vtp (VLAN trunking protocol)",
+     "802.1q encapsulation explained",
+     "Trunking on cisco IOS switch",
+     "Cisco dtp (dynamic trunking protocol) negotiation",
+     "802.1q native VLAN on cisco IOS switch",
+     "Voice VLAN",
+     "Troubleshooting vlans   trunks",
+     "Etherchannel on cisco IOS catalyst switch",
+     "Layer 3 etherchannel on cisco IOS switch"
+    ]
+   },
+   {
+    "name": "Spanning-Tree",
+    "pdfs": [
+     "Introduction to spanning-tree",
+     "Per VLAN spanning tree (pvst)",
+     "Spanning tree port states",
+     "Spanning-tree root bridge configuration",
+     "Spanning-tree cost calculation",
+     "Cisco portfast configuration",
+     "Rapid spanning-tree (rstp)",
+     "Rapid spanning-tree configuration",
+     "Spanning-tree bpduguard"
+    ]
+   },
+   {
+    "name": "Wireless",
+    "pdfs": [
+     "Cisco wireless ap modes",
+     "Cisco wireless LAN controller (wlc) basic configuration",
+     "Cisco wireless network architectures",
+     "Cisco wlc deployment models",
+     "Cisco wlc wpa2 psk authentication",
+     "Introduction to wireless LAN",
+     "Introduction to wireless networks",
+     "Introduction to wireless security",
+     "Wi-fi protected access (wpa)",
+     "Wireless authentication methods",
+     "Wireless encryption and integrity",
+     "Wireless LAN 802.11 service sets"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 4,
+  "name": "IP Connectivity",
+  "chapters": [
+   {
+    "name": "Introduction",
+    "pdfs": [
+     "Cisco IOS router basic configuration",
+     "Introduction to metro ethernet",
+     "Introduction to routers and routing",
+     "Introduction to wans (wide area network)"
+    ]
+   },
+   {
+    "name": "IPv4 Subnetting",
+    "pdfs": [
+     "Basics of binary numbers",
+     "Classless interdomain routing (CIDR)",
+     "Create a subnetting cheat sheet",
+     "Hexadecimal to decimal and binary",
+     "Route summarization",
+     "Subnetting in binary",
+     "Subnetting in decimal (fast way)",
+     "Variable length subnet mask (VLSM)",
+     "What is subnetting"
+    ]
+   },
+   {
+    "name": "Routing",
+    "pdfs": [
+     "Floating static route",
+     "How to configure router on a stick",
+     "Intervlan routing",
+     "Introduction to administrative distance",
+     "Introduction to route summarization",
+     "IP routing explained",
+     "Static route on cisco IOS router",
+     "Traceroute",
+     "What is a default gateway"
+    ]
+   },
+   {
+    "name": "OSPF",
+    "pdfs": [
+     "Introduction to OSPF",
+     "Basic OSPF configuration",
+     "OSPF router id",
+     "OSPF hello and dead interval",
+     "OSPF packets and neighbor discovery",
+     "OSPF dr bdr election explained",
+     "OSPF passive interface",
+     "OSPF reference bandwidth",
+     "How to configure OSPF default route",
+     "OSPF multi-area configuration",
+     "Troubleshooting OSPF neighbor adjacency"
+    ]
+   },
+   {
+    "name": "Gateway Redundancy",
+    "pdfs": [
+     "Introduction to gateway redundancy"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 5,
+  "name": "IP Services",
+  "chapters": [
+   {
+    "name": "DHCP",
+    "pdfs": [
+     "Introduction to DHCP",
+     "How to configure DHCP server on cisco IOS",
+     "Cisco IOS DHCP relay agent",
+     "DHCP client on cisco IOS"
+    ]
+   },
+   {
+    "name": "SNMP",
+    "pdfs": [
+     "Introduction to SNMP",
+     "How to configure SNMPV2 on cisco IOS router",
+     "How to configure SNMPV3 on cisco IOS router"
+    ]
+   },
+   {
+    "name": "NAT",
+    "pdfs": [
+     "Introduction to NAT and PAT",
+     "Static NAT on cisco IOS",
+     "Cisco IOS dynamic NAT configuration",
+     "How to configure PAT on cisco IOS router",
+     "Troubleshooting NAT   PAT"
+    ]
+   },
+   {
+    "name": "Quality of Service (QoS)",
+    "pdfs": [
+     "Introduction to QOS (quality of service)",
+     "QOS classification on cisco IOS router",
+     "QOS marking on cisco IOS router",
+     "IP precedence and DSCP values",
+     "QOS trust boundary on cisco switches",
+     "QOS traffic policing explained",
+     "QOS traffic shaping explained",
+     "WRED (weighted random early detection)"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 6,
+  "name": "IPv6",
+  "chapters": [
+   {
+    "name": "IPv6",
+    "pdfs": [
+     "Introduction to IPV6",
+     "Shortening IPV6 addresses",
+     "IPV6 address types",
+     "How to find IPV6 prefix",
+     "IPV6 EUI-64 explained",
+     "IPV6 solicited node multicast address",
+     "IPV6 neighbor discovery protocol",
+     "Stateless autoconfiguration for IPV6",
+     "Cisco DHCPV6 server configuration",
+     "IPV6 address assignment example",
+     "IPV6 summarization example",
+     "How to configure IPV6 static route"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 7,
+  "name": "Security Fundamentals",
+  "chapters": [
+   {
+    "name": "Access Lists",
+    "pdfs": [
+     "Wildcard bits explained",
+     "Introduction to cisco IOS access-lists",
+     "Standard access-list example on cisco router",
+     "Extended access-list example on cisco router",
+     "Cisco IOS time based access-list"
+    ]
+   },
+   {
+    "name": "AAA, Layer 2 security and VPN",
+    "pdfs": [
+     "AAA and 802.1x authentication",
+     "AAA authentication on cisco IOS",
+     "AAA configuration on cisco switch",
+     "How to configure port-security on cisco switch",
+     "DHCP snooping",
+     "ARP poisoning",
+     "DAI (dynamic ARP inspection)",
+     "Introduction to firewalls",
+     "Introduction to VPNS"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 8,
+  "name": "Network Management",
+  "chapters": [
+   {
+    "name": "Network Management",
+    "pdfs": [
+     "Introduction to CDP (cisco discovery protocol)",
+     "Link layer discovery protocol (LLDP)",
+     "Cisco network time protocol (NTP)",
+     "Cisco IOS syslog messages",
+     "Cisco IOS telnet server and client",
+     "How to configure SSH on cisco IOS",
+     "Cisco IOS filesystem",
+     "How to upgrade cisco IOS image",
+     "Configuration register on cisco IOS",
+     "Cisco IOS router password recovery"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 9,
+  "name": "Network Design",
+  "chapters": [
+   {
+    "name": "Network Design",
+    "pdfs": [
+     "Cisco campus network design basics",
+     "Spine and leaf architecture"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 10,
+  "name": "Automation and Programmability",
+  "chapters": [
+   {
+    "name": "Automation and Programmability",
+    "pdfs": [
+     "Introduction to SDN (software defined networking)",
+     "Introduction to SDN Opendaylight",
+     "Introduction to SD-ACCESS",
+     "Data models and structures",
+     "Introduction to Rest API",
+     "Device programmability",
+     "Configuration management tools and version control systems"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 11,
+  "name": "Cloud Computing",
+  "chapters": [
+   {
+    "name": "Cloud Computing",
+    "pdfs": [
+     "Introduction to cloud computing",
+     "Compute virtualization (containers and virtual machines)",
+     "Cloud connectivity"
+    ]
+   }
+  ]
+ }
+]

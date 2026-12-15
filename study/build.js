@@ -81,7 +81,8 @@ const pages = [
 ];
 
 pages.push(...require('./content-a.js')(helpers), ...require('./content-b.js')(helpers), ...require('./content-c.js')(helpers), ...require('./content-d.js')(helpers), ...require('./content-e.js')(helpers), ...require('./content-f.js')(helpers), ...require('./content-g.js')(helpers), ...require('./content-h.js')(helpers));
-const units = { '01-1': 'الوحدة 2: Network Fundamentals', 'u3-01': 'الوحدة 3: Network Access (LAN)', 'v-01': 'الوحدة 3: VLANs و Trunks', 's-01a': 'الوحدة 3: Spanning-Tree', 'w-01a': 'الوحدة 3: Wireless', 'g-01': 'الوحدة 4: الأساسيات و Subnetting', 'h-01': 'الوحدة 4: Routing' };
+// first page of each chapter (PDF folder): 'unit: chapter'. Chapter names match course.json.
+const units = { '01-1': 'الوحدة 2: Network Fundamentals', 'u3-01': 'الوحدة 3: LAN', 'v-01': 'الوحدة 3: VLANs and Trunks', 's-01a': 'الوحدة 3: Spanning-Tree', 'w-01a': 'الوحدة 3: Wireless', 'g-01': 'الوحدة 4: Introduction', 'g-05': 'الوحدة 4: IPv4 Subnetting', 'h-01': 'الوحدة 4: Routing' };
 const exams = require('./content-exams.js');
 
 const shell = (page, title, body, extra = '') => `<!doctype html>
@@ -111,7 +112,9 @@ const two = (tag, a, b) => b ? `<${tag} class="ar">${a}</${tag}><${tag} class="e
 const quizHtml = list => list.map(([q, o, why]) => `<div class="quiz"><p><b>${q}</b></p>${o.map(x => `<button type="button">${x}</button>`).join('')}<p class="why" hidden>✅ ${why}</p></div>`).join('');
 
 // one linear reading order: each exam sits right after its last lesson, so prev/next crosses units
-const unitNames = { 2: 'Network Fundamentals', 3: 'Network Access', 4: 'IP Connectivity' };
+const course = require('./course.json');
+const unitNames = {};
+for (const u of course) unitNames[u.n] = u.name;
 const seq = [];
 let unit, topic;
 for (const p of pages) {
@@ -125,7 +128,7 @@ const nav = i => {
   const a = seq[i - 1], n = seq[i + 1];
   return `<nav class="pages">${a ? `<a class="prev" href="${a.id}.html"><small>→ السابق</small><span>${short(a)}</span></a>` : '<span></span>'}${n ? `<a class="next" href="${n.id}.html"><small>التالي ←</small><span>${short(n)}</span></a>` : '<a class="next" href="index.html"><small>خلصت المتاح</small><span>الفهرس</span></a>'}</nav>`;
 };
-const crumb = s => `<p class="crumb nohl"><a href="index.html#u${s.unit}">📚 الفهرس</a> ‹ الوحدة ${s.unit}${s.topic === unitNames[s.unit] ? '' : ` ‹ <bdi>${s.topic}</bdi>`}</p>`;
+const crumb = s => `<p class="crumb nohl"><a href="index.html#u${s.unit}">📚 الفهرس</a> ‹ الوحدة ${s.unit}: <bdi>${unitNames[s.unit]}</bdi>${s.topic === unitNames[s.unit] ? '' : ` ‹ <bdi>${s.topic}</bdi>`}</p>`;
 
 seq.forEach((s, i) => {
   if (s.page) {
@@ -147,30 +150,48 @@ ${nav(i)}`, `<script>window.EXAM=${JSON.stringify(e.q)}${eq ? ';window.EXAM_EN='
   }
 });
 
-// index: every unit of the course in order, finished lessons first, the rest marked as coming
-const todo = {};
-for (const [title, list] of require('./toc.json')) {
-  const [u, name] = title.split(': ');
-  const n = +u.replace(/\D/g, '');
-  todo[n] = list; unitNames[n] = unitNames[n] || name;
-}
+// index: every unit of the course in order. Unit > chapter (a PDF folder, expandable) > lesson > our parts.
+// The PDF lessons of a chapter are in teaching order, so the n-th lesson we wrote is the n-th PDF.
 const esc = x => x.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const row = s => s.exam
   ? `<a class="row exam" href="${s.id}.html"><i></i><span>📝 ${s.title}</span><small data-best="${s.id}"></small></a>`
   : `<a class="row" href="${s.id}.html" data-count="${s.id}" data-total="${s.page.secs.length}"><i></i><span>${s.title}</span><small></small></a>`;
-const unitBox = n => {
-  const mine = seq.filter(s => s.unit === n), rest = todo[n] || [];
-  let html = '', last;
+const lessonNo = s => { const m = s.page && s.page.title.match(/^الدرس (\d+)/); return m ? +m[1] : null; };
+const partRow = s => row({ ...s, title: s.title.replace(/^الدرس \d+ — /, '') });
+const chapterBox = (u, ch) => {
+  const mine = seq.filter(s => s.unit === u.n && s.topic === ch.name);
+  // group the pages by lesson number; exams stay where they are
+  const parts = [];
   for (const s of mine) {
-    if (s.topic !== last && s.topic !== unitNames[n]) html += `<h3><bdi>${s.topic}</bdi></h3>`;
-    last = s.topic;
-    html += row(s);
+    const no = lessonNo(s), last = parts[parts.length - 1];
+    if (no !== null && last && last.no === no) last.items.push(s); else parts.push({ no, items: [s], exam: !!s.exam });
   }
-  if (rest.length) html += (mine.length ? '<h3>لسه بتتجهز</h3>' : '') + rest.map(x => `<p class="row soon"><i></i><span><bdi>${esc(x)}</bdi></span></p>`).join('');
+  const lessons = parts.filter(p => !p.exam);
+  let html = '', k = 0;
+  for (const p of parts) {
+    if (p.exam) { html += row(p.items[0]); continue; }
+    k++;
+    html += p.items.length > 1 ? `<div class="lesson"><h4>الدرس ${p.no}</h4>${p.items.map(partRow).join('')}</div>` : row(p.items[0]);
+  }
+  const rest = ch.pdfs.slice(k);
+  html += rest.map(x => `<p class="row soon"><i></i><span><bdi>${esc(x)}</bdi></span><small>قريباً</small></p>`).join('');
   const ready = mine.filter(s => s.page).length;
-  return `<details class="unit${ready ? '' : ' empty'}" id="u${n}"><summary><b>${n}</b><span><bdi>${unitNames[n]}</bdi><small${ready ? ` data-unit="${n}"` : ''}>${ready ? ready + ' صفحة' : 'قريباً'}</small></span></summary>${html}</details>`;
+  return { html, ready, total: ready + rest.length, lessons: lessons.length, pdfs: ch.pdfs.length };
 };
-const numbers = [...new Set([...Object.keys(unitNames), ...seq.map(s => s.unit)].map(Number))].sort((a, b) => a - b);
+const unitBox = n => {
+  const u = course.find(x => x.n === n);
+  const single = u.chapters.length === 1;
+  let html = '', ready = 0, total = 0;
+  for (const ch of u.chapters) {
+    const c = chapterBox(u, ch);
+    ready += c.ready; total += c.pdfs;
+    if (single) html += c.html;
+    else html += `<details class="chapter${c.ready ? '' : ' empty'}"><summary><span><bdi>${esc(ch.name)}</bdi></span><small${c.ready ? ' data-unit' : ''}>${c.ready ? '' : c.pdfs + ' دروس: قريباً'}</small></summary>${c.html}</details>`;
+  }
+  const lessonsDone = u.chapters.reduce((a, ch) => a + chapterBox(u, ch).lessons, 0);
+  return `<details class="unit${ready ? '' : ' empty'}" id="u${n}"><summary><b>${n}</b><span><bdi>${unitNames[n]}</bdi><small${ready ? ' data-unit' : ''}>${ready ? '' : 'قريباً'}</small></span></summary><p class="lcount nohl">${lessonsDone} من ${total} درس جاهز</p>${html}</details>`;
+};
+const numbers = course.map(u => u.n);
 fs.writeFileSync(out('index.html'), shell('index', 'مذاكرة CCNA', `<h1>مذاكرة CCNA</h1>
 <div class="box nohl" id="start"><p id="overall"></p><div class="meter"><div></div></div><a id="resume" class="go" href="${seq[0].id}.html">▶ ابدأ من أول درس</a></div>
 <input id="search" type="search" placeholder="🔍 دوّر على درس... مثلًا VLAN أو subnet" aria-label="بحث في الدروس">

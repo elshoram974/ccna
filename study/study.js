@@ -277,7 +277,7 @@
     });
     $$('[data-unit]').forEach(s => {
       const all = $$('[data-count]', s.closest('details'));
-      s.textContent = 'خلصت ' + all.filter(a => a.classList.contains('done')).length + ' من ' + all.length;
+      s.textContent = 'خلصت ' + all.filter(a => a.classList.contains('done')).length + ' من ' + all.length + ' صفحة';
     });
     const all = $$('[data-count]'), n = all.filter(a => a.classList.contains('done')).length;
     if (!all.length) return;
@@ -291,19 +291,19 @@
       $('#resume').textContent = '▶ كمّل: ' + $('span', last).textContent;
       last.classList.add('here');
     }
-    const target = (location.hash && $(location.hash)) || (last && last.closest('details'));
-    if (target) { target.open = true; if (location.hash) target.scrollIntoView(); }
-    const units = $$('details.unit');
+    const target = (location.hash && $(location.hash)) || last;
+    if (target) { for (let d = target.closest('details'); d; d = d.parentElement.closest('details')) d.open = true; if (location.hash) target.scrollIntoView(); }
+    const units = $$('details.unit'), groups = $$('details.unit, details.chapter');
     let before = null;
     $('#search').addEventListener('input', ev => {
       const q = ev.target.value.trim().toLowerCase();
-      if (q && !before) before = units.map(u => u.open);
-      units.forEach((u, i) => {
-        let found = 0;
-        $$('.row', u).forEach(r => { const hit = !q || r.textContent.toLowerCase().includes(q); r.hidden = !hit; if (hit) found++; });
-        $$('h3', u).forEach(h => h.hidden = !!q);
-        u.hidden = !!q && !found;
-        if (q) u.open = found > 0; else if (before) u.open = before[i];
+      if (q && !before) before = groups.map(d => d.open);
+      $$('.row').forEach(r => { r.hidden = !!q && !r.textContent.toLowerCase().includes(q); });
+      $$('h3, h4, .lcount').forEach(h => h.hidden = !!q);
+      groups.forEach((d, i) => {
+        const found = $$('.row:not([hidden])', d).length;
+        d.hidden = !!q && !found;
+        if (q) d.open = found > 0; else if (before) d.open = before[i];
       });
       if (!q) before = null;
       $('#nothing').hidden = units.some(u => !u.hidden);

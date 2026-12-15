@@ -101,3 +101,14 @@ a.row:hover{background:var(--soft)}
 .trans{border-inline-start:3px solid var(--brand);padding:2px 12px;margin:0 0 12px;opacity:.92}
 .trans[dir=rtl],.trans[dir=rtl] th,.trans[dir=rtl] td{direction:rtl;text-align:right}
 .trans[dir=ltr],.trans[dir=ltr] th,.trans[dir=ltr] td{direction:ltr;text-align:left}
+
+.chapter{border-top:1px solid var(--line)}
+.chapter>summary{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;list-style:none;background:var(--soft);color:var(--brand);font-weight:700}
+.chapter>summary::-webkit-details-marker{display:none}
+.chapter>summary::before{content:'▸';transition:transform .2s}
+.chapter[open]>summary::before{transform:rotate(90deg)}
+.chapter>summary small{margin-inline-start:auto;color:var(--muted);font-weight:400}
+.chapter.empty>summary{color:var(--muted)}
+.lesson h4{margin:0;padding:8px 14px 4px;font-size:.9rem;color:var(--muted);border-top:1px solid var(--line)}
+.lesson .row{padding-inline-start:30px;border-top:0}
+.lcount{margin:0;padding:6px 14px;font-size:.85rem;color:var(--muted)}

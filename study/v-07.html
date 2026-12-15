@@ -10,7 +10,7 @@
 <body data-page="v-07">
 <header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
 <main>
-<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3 ‹ <bdi>VLANs و Trunks</bdi></p><h1><span class="ar">الدرس 15: Native VLAN</span><span class="en" dir="ltr">Lesson 15: Native VLAN</span></h1>
+<p class="crumb nohl"><a href="index.html#u3">📚 الفهرس</a> ‹ الوحدة 3: <bdi>Network Access</bdi> ‹ <bdi>VLANs and Trunks</bdi></p><h1><span class="ar">الدرس 15: Native VLAN</span><span class="en" dir="ltr">Lesson 15: Native VLAN</span></h1>
 <p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
 <section data-sec="what" id="what"><h2><span class="ar">يعني إيه</span><span class="en" dir="ltr">What it is</span></h2><div class="ar"><p>الـ <bdi><code>Native VLAN</code></bdi> على trunk <bdi><code>802.1Q</code></bdi> بتتبعت <b>من غير tag</b>. ولو فريم وصل من غير tag، السويتش يحسبه منها. الافتراضي <bdi><code>VLAN 1</code></bdi>، ولازم <b>تتطابق على الطرفين</b>.</p><p>بروتوكولات إدارة زي <bdi><code>CDP</code></bdi> بتعدي عليها.</p></div><div class="en" dir="ltr"><p>On an <bdi><code>802.1Q</code></bdi> trunk the <bdi><code>native VLAN</code></bdi> is sent <b>without a tag</b>. A frame arriving untagged is assigned to it. The default is <bdi><code>VLAN 1</code></bdi>, and it <b>must match on both ends</b>.</p><p>Management protocols such as <bdi><code>CDP</code></bdi> use it.</p></div></section>
 <section data-sec="cfg" id="cfg"><h2><span class="ar">تغييرها</span><span class="en" dir="ltr">Changing it</span></h2><div class="ar"><p>للأمان غيّرها من 1:</p><pre dir="ltr">SW1(config)# interface fa0/24

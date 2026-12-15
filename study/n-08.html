@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 128: ترقية صورة IOS</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="n-08">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u8">📚 الفهرس</a> ‹ الوحدة 8: <bdi>Network Management</bdi></p><h1><span class="ar">الدرس 128: ترقية صورة IOS</span><span class="en" dir="ltr">Lesson 128: Upgrading an IOS Image</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="plan" id="plan"><h2><span class="ar">الخطة</span><span class="en" dir="ltr">The plan</span></h2><div class="ar"><ol><li>احفظ نسخة من الإعداد.</li><li>تأكد إن في flash مساحة كفاية: <bdi><code>show flash:</code></bdi>.</li><li>انسخ الصورة الجديدة من TFTP لـ flash.</li><li>تأكد من الـ MD5.</li><li>قول للراوتر يبدأ منها.</li><li>اعمل reload وتأكد.</li></ol></div><div class="en" dir="ltr"><ol><li>Save a copy of the config.</li><li>Make sure the flash has enough space: <bdi><code>show flash:</code></bdi>.</li><li>Copy the new image from TFTP to flash.</li><li>Check the MD5.</li><li>Tell the router to boot from it.</li><li>Reload and verify.</li></ol></div></section>
+<section data-sec="cmd" id="cmd"><h2><span class="ar">الأوامر</span><span class="en" dir="ltr">The commands</span></h2><div class="ar"><pre dir="ltr">R1# copy running-config tftp:
+R1# show flash:
+R1# copy tftp: flash:
+Address or name of remote host? 192.168.1.10
+Source filename? c2900-universalk9-new.bin
+R1# verify /md5 flash:c2900-universalk9-new.bin
+R1(config)# boot system flash:c2900-universalk9-new.bin
+R1# copy running-config startup-config
+R1# reload
+R1# show version</pre></div><div class="en" dir="ltr"><pre dir="ltr">R1# copy running-config tftp:
+R1# show flash:
+R1# copy tftp: flash:
+Address or name of remote host? 192.168.1.10
+Source filename? c2900-universalk9-new.bin
+R1# verify /md5 flash:c2900-universalk9-new.bin
+R1(config)# boot system flash:c2900-universalk9-new.bin
+R1# copy running-config startup-config
+R1# reload
+R1# show version</pre></div></section>
+<section data-sec="safe" id="safe"><h2><span class="ar">احتياطات</span><span class="en" dir="ltr">Precautions</span></h2><div class="ar"><ul><li>متحذفش الصورة القديمة قبل ما تتأكد إن الجديدة شغّالة.</li><li>لو الـ MD5 مختلف، الملف تالف: نزّله تاني.</li><li>الـ <bdi><code>show version</code></bdi> بيظهر إصدار الـ IOS الشغّال حاليًا.</li></ul><p>✏️ <b>جرّب:</b> إيه اللي يحصل لو نسيت <bdi><code>copy running-config startup-config</code></bdi> بعد <bdi><code>boot system</code></bdi>؟</p><details><summary>الحل</summary><p>بعد الـ reload الراوتر هيرجع للصورة القديمة، لأن الإعداد الجديد ما اتحفظش.</p></details></div><div class="en" dir="ltr"><ul><li>Do not delete the old image until you are sure the new one works.</li><li>If the MD5 differs, the file is corrupted: download it again.</li><li><bdi><code>show version</code></bdi> shows the IOS version currently running.</li></ul><p>✏️ <b>Try it:</b> What happens if you forget <bdi><code>copy running-config startup-config</code></bdi> after <bdi><code>boot system</code></bdi>?</p><details><summary>Answer</summary><p>After the reload the router goes back to the old image, because the new setting was not saved.</p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>قبل الترقية؟</b></p><button type="button">backup للإعداد</button><button type="button">delete flash</button><button type="button">reload</button><p class="why" hidden>✅ احتياط.</p></div><div class="quiz"><p><b>ما حفظتش بعد boot system؟</b></p><button type="button">يرجع للقديمة</button><button type="button">يشتغل الجديدة</button><button type="button">يتجمّد</button><p class="why" hidden>✅ الإعداد ضاع.</p></div><div class="quiz"><p><b>verify /md5 مختلف؟</b></p><button type="button">الملف تالف</button><button type="button">تمام</button><button type="button">السرعة بطيئة</button><p class="why" hidden>✅ نزّله تاني.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>Before the upgrade?</b></p><button type="button">back up the config</button><button type="button">delete flash</button><button type="button">reload</button><p class="why" hidden>✅ A precaution.</p></div><div class="quiz"><p><b>You did not save after boot system?</b></p><button type="button">it returns to the old one</button><button type="button">the new one runs</button><button type="button">it freezes</button><p class="why" hidden>✅ The setting was lost.</p></div><div class="quiz"><p><b>A different verify /md5?</b></p><button type="button">the file is corrupted</button><button type="button">fine</button><button type="button">the speed is slow</button><p class="why" hidden>✅ Download it again.</p></div></div></div>
+<nav class="pages"><a class="prev" href="n-07.html"><small>→ السابق</small><span>الدرس 127: نظام ملفات Cisco IOS</span></a><a class="next" href="n-09.html"><small>التالي ←</small><span>الدرس 129: الـ Configuration Register</span></a></nav>
+</main>
+<script>window.CARDS=[["أمر نسخ الصورة؟","copy tftp: flash:"],["اختيار الصورة؟","boot system flash:"],["التأكد؟","verify /md5"],["الإصدار الحالي؟","show version"]];window.CARDS_EN=[["The command to copy the image?","copy tftp: flash:"],["Choose the image?","boot system flash:"],["To check?","verify /md5"],["The current version?","show version"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

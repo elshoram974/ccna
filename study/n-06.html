@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 126: إعداد SSH</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="n-06">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u8">📚 الفهرس</a> ‹ الوحدة 8: <bdi>Network Management</bdi></p><h1><span class="ar">الدرس 126: إعداد SSH</span><span class="en" dir="ltr">Lesson 126: SSH Configuration</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="what" id="what"><h2><span class="ar">الفكرة</span><span class="en" dir="ltr">The idea</span></h2><div class="ar"><p><bdi><code>SSH</code></bdi> بديل Telnet <b>مشفّر</b>، بيشتغل على <bdi><code>TCP 22</code></bdi>. محتاج الجهاز يكون عنده اسم ودومين ومفتاح RSA.</p></div><div class="en" dir="ltr"><p><bdi><code>SSH</code></bdi> is the <b>encrypted</b> replacement for Telnet, on <bdi><code>TCP 22</code></bdi>. The device needs a name, a domain and an RSA key.</p></div></section>
+<section data-sec="cfg" id="cfg"><h2><span class="ar">الإعداد</span><span class="en" dir="ltr">Configuration</span></h2><div class="ar"><pre dir="ltr">R1(config)# hostname R1
+R1(config)# ip domain-name example.com
+R1(config)# crypto key generate rsa modulus 2048
+R1(config)# ip ssh version 2
+R1(config)# username admin secret MyPass1
+R1(config)# line vty 0 4
+R1(config-line)# login local
+R1(config-line)# transport input ssh</pre><ol><li>اضبط <bdi><code>hostname</code></bdi> و <bdi><code>ip domain-name</code></bdi> (من غيرهم المفتاح مش هيتعمل).</li><li>اعمل المفتاح: <bdi><code>crypto key generate rsa</code></bdi>، و<bdi><code>2048</code></bdi> bit.</li><li>فعّل <bdi><code>version 2</code></bdi>.</li><li>اعمل user محلي.</li><li>على الـ vty: <bdi><code>login local</code></bdi> و <bdi><code>transport input ssh</code></bdi>.</li></ol></div><div class="en" dir="ltr"><pre dir="ltr">R1(config)# hostname R1
+R1(config)# ip domain-name example.com
+R1(config)# crypto key generate rsa modulus 2048
+R1(config)# ip ssh version 2
+R1(config)# username admin secret MyPass1
+R1(config)# line vty 0 4
+R1(config-line)# login local
+R1(config-line)# transport input ssh</pre><ol><li>Set the <bdi><code>hostname</code></bdi> and <bdi><code>ip domain-name</code></bdi> (without them the key cannot be made).</li><li>Make the key: <bdi><code>crypto key generate rsa</code></bdi>, <bdi><code>2048</code></bdi> bit.</li><li>Turn on <bdi><code>version 2</code></bdi>.</li><li>Create a local user.</li><li>On the vty: <bdi><code>login local</code></bdi> and <bdi><code>transport input ssh</code></bdi>.</li></ol></div></section>
+<section data-sec="verify" id="verify"><h2><span class="ar">التأكد</span><span class="en" dir="ltr">Verifying</span></h2><div class="ar"><pre dir="ltr">R1# show ip ssh
+R1# show ssh</pre><p class="tip">الـ <bdi><code>transport input ssh</code></bdi> بيقفل Telnet على الـ vty، فمفيش اتصال غير مشفّر.</p><p>✏️ <b>جرّب:</b> ليه لازم <bdi><code>ip domain-name</code></bdi> قبل الـ <bdi><code>crypto key</code></bdi>؟</p><details><summary>الحل</summary><p>اسم المفتاح بيتكوّن من الـ hostname والـ domain، فمن غير الدومين مش هيتولّد.</p></details></div><div class="en" dir="ltr"><pre dir="ltr">R1# show ip ssh
+R1# show ssh</pre><p class="tip"><bdi><code>transport input ssh</code></bdi> shuts Telnet off on the vty, so no unencrypted connection is possible.</p><p>✏️ <b>Try it:</b> Why is <bdi><code>ip domain-name</code></bdi> needed before the <bdi><code>crypto key</code></bdi>?</p><details><summary>Answer</summary><p>The key name is made from the hostname and the domain, so without the domain it cannot be generated.</p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>قبل المفتاح؟</b></p><button type="button">hostname و domain-name</button><button type="button">ip route</button><button type="button">ospf</button><p class="why" hidden>✅ عشان اسمه.</p></div><div class="quiz"><p><b>login local معناها؟</b></p><button type="button">استخدم users المحلية</button><button type="button">من غير باسورد</button><button type="button">RADIUS</button><p class="why" hidden>✅ username.</p></div><div class="quiz"><p><b>transport input ssh؟</b></p><button type="button">SSH بس</button><button type="button">Telnet بس</button><button type="button">الاتنين</button><p class="why" hidden>✅ يقفل Telnet.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>Before the key?</b></p><button type="button">hostname and domain-name</button><button type="button">ip route</button><button type="button">ospf</button><p class="why" hidden>✅ For its name.</p></div><div class="quiz"><p><b>login local means?</b></p><button type="button">use the local users</button><button type="button">no password</button><button type="button">RADIUS</button><p class="why" hidden>✅ username.</p></div><div class="quiz"><p><b>transport input ssh?</b></p><button type="button">SSH only</button><button type="button">Telnet only</button><button type="button">both</button><p class="why" hidden>✅ It shuts Telnet.</p></div></div></div>
+<nav class="pages"><a class="prev" href="n-05.html"><small>→ السابق</small><span>الدرس 125: Telnet</span></a><a class="next" href="n-07.html"><small>التالي ←</small><span>الدرس 127: نظام ملفات Cisco IOS</span></a></nav>
+</main>
+<script>window.CARDS=[["SSH بورت؟","TCP 22"],["إزاي تعمل المفتاح؟","crypto key generate rsa"],["تقفل Telnet؟","transport input ssh"],["إصدار؟","ssh version 2"]];window.CARDS_EN=[["SSH port?","TCP 22"],["How do you make the key?","crypto key generate rsa"],["Shut Telnet off?","transport input ssh"],["The version?","ssh version 2"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

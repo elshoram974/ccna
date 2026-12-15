@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 122: الـ LLDP</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="n-02">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u8">📚 الفهرس</a> ‹ الوحدة 8: <bdi>Network Management</bdi></p><h1><span class="ar">الدرس 122: الـ LLDP</span><span class="en" dir="ltr">Lesson 122: LLDP</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="what" id="what"><h2><span class="ar">الفكرة</span><span class="en" dir="ltr">The idea</span></h2><div class="ar"><p><bdi><code>LLDP</code></bdi> (<bdi><code>Link Layer Discovery Protocol</code></bdi>) زي CDP لكن <b>معياري</b> (<bdi><code>IEEE 802.1AB</code></bdi>)، فبيشتغل مع أجهزة أي شركة.</p></div><div class="en" dir="ltr"><p><bdi><code>LLDP</code></bdi> (<bdi><code>Link Layer Discovery Protocol</code></bdi>) is like CDP but <b>standard</b> (<bdi><code>IEEE 802.1AB</code></bdi>), so it works with any vendor.</p></div></section>
+<section data-sec="cmp" id="cmp"><h2><span class="ar">مقارنة</span><span class="en" dir="ltr">Comparison</span></h2><div class="ar"><table><tr><th></th><th>CDP</th><th>LLDP</th></tr><tr><td>المصدر</td><td>Cisco</td><td>IEEE (معياري)</td></tr><tr><td>الافتراضي على Cisco</td><td>شغّال</td><td>مقفول</td></tr><tr><td>Hello</td><td>60 ثانية</td><td>30 ثانية</td></tr><tr><td>Hold</td><td>180</td><td>120</td></tr></table></div><div class="en" dir="ltr"><table><tr><th></th><th>CDP</th><th>LLDP</th></tr><tr><td>Origin</td><td>Cisco</td><td>IEEE (standard)</td></tr><tr><td>Default on Cisco</td><td>on</td><td>off</td></tr><tr><td>Hello</td><td>60 seconds</td><td>30 seconds</td></tr><tr><td>Hold</td><td>180</td><td>120</td></tr></table></div></section>
+<section data-sec="cfg" id="cfg"><h2><span class="ar">الإعداد</span><span class="en" dir="ltr">Configuration</span></h2><div class="ar"><pre dir="ltr">SW1(config)# lldp run
+SW1(config)# interface g0/1
+SW1(config-if)# lldp transmit
+SW1(config-if)# lldp receive
+
+SW1# show lldp neighbors
+SW1# show lldp neighbors detail</pre><p class="tip">لازم تفتح LLDP على الطرفين، وإلا ما يظهرش. وتقدر تتحكم في الإرسال والاستقبال لكل interface.</p><p>✏️ <b>جرّب:</b> عندك سويتش Cisco وسويتش HP. أنهي بروتوكول تستخدم؟</p><details><summary>الحل</summary><p><bdi><code>LLDP</code></bdi>، لأن CDP خاص بـ Cisco.</p></details></div><div class="en" dir="ltr"><pre dir="ltr">SW1(config)# lldp run
+SW1(config)# interface g0/1
+SW1(config-if)# lldp transmit
+SW1(config-if)# lldp receive
+
+SW1# show lldp neighbors
+SW1# show lldp neighbors detail</pre><p class="tip">You must turn LLDP on at both ends or it will not show. You can also control sending and receiving per interface.</p><p>✏️ <b>Try it:</b> You have a Cisco switch and an HP switch. Which protocol do you use?</p><details><summary>Answer</summary><p><bdi><code>LLDP</code></bdi>, because CDP is Cisco only.</p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>LLDP مقابل CDP؟</b></p><button type="button">LLDP معياري</button><button type="button">LLDP Cisco</button><button type="button">سواء</button><p class="why" hidden>✅ IEEE 802.1AB.</p></div><div class="quiz"><p><b>الافتراضي على Cisco؟</b></p><button type="button">LLDP مقفول</button><button type="button">LLDP شغّال</button><button type="button">الاتنين مقفولين</button><p class="why" hidden>✅ تفتحه بـ lldp run.</p></div><div class="quiz"><p><b>مع جهاز HP؟</b></p><button type="button">LLDP</button><button type="button">CDP</button><button type="button">VTP</button><p class="why" hidden>✅ معياري.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>LLDP versus CDP?</b></p><button type="button">LLDP is standard</button><button type="button">LLDP is Cisco</button><button type="button">the same</button><p class="why" hidden>✅ IEEE 802.1AB.</p></div><div class="quiz"><p><b>The default on Cisco?</b></p><button type="button">LLDP is off</button><button type="button">LLDP is on</button><button type="button">both off</button><p class="why" hidden>✅ You turn it on with lldp run.</p></div><div class="quiz"><p><b>With an HP device?</b></p><button type="button">LLDP</button><button type="button">CDP</button><button type="button">VTP</button><p class="why" hidden>✅ It is standard.</p></div></div></div>
+<nav class="pages"><a class="prev" href="n-01.html"><small>→ السابق</small><span>الدرس 121: الـ CDP</span></a><a class="next" href="n-03.html"><small>التالي ←</small><span>الدرس 123: الـ NTP</span></a></nav>
+</main>
+<script>window.CARDS=[["LLDP؟","اكتشاف جيران معياري"],["الـ timers؟","30 و 120"],["تشغيله؟","lldp run"],["عرض الجيران؟","show lldp neighbors"]];window.CARDS_EN=[["LLDP?","standard neighbor discovery"],["The timers?","30 and 120"],["Turn it on?","lldp run"],["Show the neighbors?","show lldp neighbors"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

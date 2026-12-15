@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 121: الـ CDP</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="n-01">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u8">📚 الفهرس</a> ‹ الوحدة 8: <bdi>Network Management</bdi></p><h1><span class="ar">الدرس 121: الـ CDP</span><span class="en" dir="ltr">Lesson 121: CDP</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="what" id="what"><h2><span class="ar">يعني إيه CDP</span><span class="en" dir="ltr">What is CDP</span></h2><div class="ar"><p><bdi><code>CDP</code></bdi> (<bdi><code>Cisco Discovery Protocol</code></bdi>) بروتوكول Cisco على <b>Layer 2</b>: كل جهاز بيعلن عن نفسه لجيرانه المباشرين، فتعرف مين متوصل بمين من غير ما تلف على الكابلات.</p><ul><li>شغّال افتراضيًا على أجهزة Cisco.</li><li>بيبعت كل <bdi><code>60</code></bdi> ثانية، والـ hold <bdi><code>180</code></bdi>.</li><li>بيشتغل على Layer 2، فمش محتاج IP.</li></ul></div><div class="en" dir="ltr"><p><bdi><code>CDP</code></bdi> (<bdi><code>Cisco Discovery Protocol</code></bdi>) is a Cisco protocol at <b>Layer 2</b>: each device announces itself to its direct neighbors, so you can see who is connected to whom without tracing cables.</p><ul><li>On by default on Cisco devices.</li><li>It sends every <bdi><code>60</code></bdi> seconds, and the hold time is <bdi><code>180</code></bdi>.</li><li>It runs at Layer 2, so it needs no IP.</li></ul></div></section>
+<section data-sec="show" id="show"><h2><span class="ar">الأوامر</span><span class="en" dir="ltr">The commands</span></h2><div class="ar"><pre dir="ltr">SW1# show cdp neighbors
+Device ID  Local Intrfce  Holdtme  Capability  Platform   Port ID
+R1         Gig 0/1        150      R S I       ISR4331    Gig 0/0
+
+SW1# show cdp neighbors detail</pre><table><tr><th>العمود</th><th>معناه</th></tr><tr><td><bdi><code>Device ID</code></bdi></td><td>اسم الجار</td></tr><tr><td><bdi><code>Local Intrfce</code></bdi></td><td>البورت عندي</td></tr><tr><td><bdi><code>Port ID</code></bdi></td><td>البورت عند الجار</td></tr><tr><td><bdi><code>Capability</code></bdi></td><td>نوعه: R راوتر، S سويتش</td></tr><tr><td><bdi><code>Platform</code></bdi></td><td>الموديل</td></tr></table><p>الـ <bdi><code>detail</code></bdi> بيظهر كمان الـ IP والـ IOS version.</p></div><div class="en" dir="ltr"><pre dir="ltr">SW1# show cdp neighbors
+Device ID  Local Intrfce  Holdtme  Capability  Platform   Port ID
+R1         Gig 0/1        150      R S I       ISR4331    Gig 0/0
+
+SW1# show cdp neighbors detail</pre><table><tr><th>Column</th><th>Meaning</th></tr><tr><td><bdi><code>Device ID</code></bdi></td><td>the neighbor name</td></tr><tr><td><bdi><code>Local Intrfce</code></bdi></td><td>my port</td></tr><tr><td><bdi><code>Port ID</code></bdi></td><td>the neighbor port</td></tr><tr><td><bdi><code>Capability</code></bdi></td><td>its type: R router, S switch</td></tr><tr><td><bdi><code>Platform</code></bdi></td><td>the model</td></tr></table><p><bdi><code>detail</code></bdi> also shows the IP and the IOS version.</p></div></section>
+<section data-sec="sec" id="sec"><h2><span class="ar">الأمان</span><span class="en" dir="ltr">Security</span></h2><div class="ar"><pre dir="ltr">SW1(config)# no cdp run                 ! يقفل CDP على الجهاز كله
+SW1(config-if)# no cdp enable          ! على interface واحد</pre><p class="tip">CDP بيكشف معلومات عن الجهاز. اقفله على البورتات اللي ناحية الإنترنت أو المستخدمين.</p><p>✏️ <b>جرّب:</b> عايز تعرف مين متوصل بالبورت <bdi><code>Gi0/1</code></bdi> وإيه الـ IP بتاعه.</p><details><summary>الحل</summary><p><bdi><code>show cdp neighbors detail</code></bdi></p></details></div><div class="en" dir="ltr"><pre dir="ltr">SW1(config)# no cdp run                 ! turns CDP off on the whole device
+SW1(config-if)# no cdp enable          ! on one interface</pre><p class="tip">CDP reveals information about the device. Turn it off on ports facing the Internet or users.</p><p>✏️ <b>Try it:</b> You want to know who is connected to port <bdi><code>Gi0/1</code></bdi> and its IP.</p><details><summary>Answer</summary><p><bdi><code>show cdp neighbors detail</code></bdi></p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>CDP بيشتغل على؟</b></p><button type="button">Layer 2</button><button type="button">Layer 3</button><button type="button">Layer 4</button><p class="why" hidden>✅ فمحتاجش IP.</p></div><div class="quiz"><p><b>الـ IP للجار؟</b></p><button type="button">show cdp neighbors detail</button><button type="button">show cdp neighbors</button><button type="button">show ip cdp</button><p class="why" hidden>✅ detail.</p></div><div class="quiz"><p><b>لإيقافه على interface؟</b></p><button type="button">no cdp enable</button><button type="button">no cdp run</button><button type="button">cdp off</button><p class="why" hidden>✅ run للجهاز كله.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>CDP runs at?</b></p><button type="button">Layer 2</button><button type="button">Layer 3</button><button type="button">Layer 4</button><p class="why" hidden>✅ So it needs no IP.</p></div><div class="quiz"><p><b>The neighbor IP?</b></p><button type="button">show cdp neighbors detail</button><button type="button">show cdp neighbors</button><button type="button">show ip cdp</button><p class="why" hidden>✅ detail.</p></div><div class="quiz"><p><b>To turn it off on an interface?</b></p><button type="button">no cdp enable</button><button type="button">no cdp run</button><button type="button">cdp off</button><p class="why" hidden>✅ run is for the whole device.</p></div></div></div>
+<nav class="pages"><a class="prev" href="m-14.html"><small>→ السابق</small><span>الدرس 120: مقدمة في VPN</span></a><a class="next" href="n-02.html"><small>التالي ←</small><span>الدرس 122: الـ LLDP</span></a></nav>
+</main>
+<script>window.CARDS=[["CDP؟","اكتشاف الجيران، Cisco"],["الطبقة؟","Layer 2"],["الـ timers؟","60 و 180"],["إيقافه؟","no cdp run"]];window.CARDS_EN=[["CDP?","neighbor discovery, Cisco"],["The layer?","Layer 2"],["The timers?","60 and 180"],["Turn it off?","no cdp run"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

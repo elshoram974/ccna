@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 130: استرجاع باسورد الراوتر</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="n-10">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u8">📚 الفهرس</a> ‹ الوحدة 8: <bdi>Network Management</bdi></p><h1><span class="ar">الدرس 130: استرجاع باسورد الراوتر</span><span class="en" dir="ltr">Lesson 130: Router Password Recovery</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="idea" id="idea"><h2><span class="ar">الفكرة</span><span class="en" dir="ltr">The idea</span></h2><div class="ar"><p>لو نسيت باسورد الـ enable، تقدر ترجعه لو عندك <b>وصول فعلي</b> للجهاز (كابل console). ده السبب إن الأجهزة لازم تتأمّن فعليًا.</p></div><div class="en" dir="ltr"><p>If you forget the enable password you can recover it if you have <b>physical access</b> to the device (a console cable). That is why devices must be physically secured.</p></div></section>
+<section data-sec="steps" id="steps"><h2><span class="ar">الخطوات</span><span class="en" dir="ltr">The steps</span></h2><div class="ar"><ol><li>وصّل بالـ console، واعمل reload.</li><li>أثناء الإقلاع اضغط <b>Break</b> عشان تدخل <bdi><code>ROMMON</code></bdi>.</li><li>اكتب <bdi><code>confreg 0x2142</code></bdi> وبعدين <bdi><code>reset</code></bdi>.</li><li>الراوتر هيبدأ من غير config، ردّ <bdi><code>no</code></bdi> على الـ setup.</li><li>اكتب <bdi><code>enable</code></bdi> (من غير باسورد) وبعدين <bdi><code>copy startup-config running-config</code></bdi>.</li><li>غيّر الباسورد.</li><li>اضبط <bdi><code>config-register 0x2102</code></bdi> وبعدين <bdi><code>copy run start</code></bdi>.</li></ol></div><div class="en" dir="ltr"><ol><li>Connect with the console and reload.</li><li>During boot press <b>Break</b> to enter <bdi><code>ROMMON</code></bdi>.</li><li>Type <bdi><code>confreg 0x2142</code></bdi> then <bdi><code>reset</code></bdi>.</li><li>The router boots with no config. Answer <bdi><code>no</code></bdi> to the setup.</li><li>Type <bdi><code>enable</code></bdi> (no password) then <bdi><code>copy startup-config running-config</code></bdi>.</li><li>Change the password.</li><li>Set <bdi><code>config-register 0x2102</code></bdi> then <bdi><code>copy run start</code></bdi>.</li></ol></div></section>
+<section data-sec="cmd" id="cmd"><h2><span class="ar">الأوامر</span><span class="en" dir="ltr">The commands</span></h2><div class="ar"><pre dir="ltr">rommon 1 &gt; confreg 0x2142
+rommon 2 &gt; reset
+
+Router&gt; enable
+Router# copy startup-config running-config
+R1# configure terminal
+R1(config)# enable secret NewPass1
+R1(config)# config-register 0x2102
+R1(config)# end
+R1# copy running-config startup-config</pre><p class="tip">لازم ترجّع <bdi><code>0x2102</code></bdi>، وإلا الراوتر هيتجاهل الإعداد في كل restart.</p></div><div class="en" dir="ltr"><pre dir="ltr">rommon 1 &gt; confreg 0x2142
+rommon 2 &gt; reset
+
+Router&gt; enable
+Router# copy startup-config running-config
+R1# configure terminal
+R1(config)# enable secret NewPass1
+R1(config)# config-register 0x2102
+R1(config)# end
+R1# copy running-config startup-config</pre><p class="tip">You must restore <bdi><code>0x2102</code></bdi>, or the router will ignore the config on every restart.</p></div></section>
+<section data-sec="sec" id="sec"><h2><span class="ar">الأمان</span><span class="en" dir="ltr">Security</span></h2><div class="ar"><p>أي حد عنده وصول فعلي ممكن يعمل كده. فالراوترات بتتحط في <b>غرف مقفولة</b>.</p><p>✏️ <b>جرّب:</b> إيه أول حاجة تعملها بعد ما تدخل <bdi><code>enable</code></bdi> من غير باسورد؟</p><details><summary>الحل</summary><p><bdi><code>copy startup-config running-config</code></bdi> عشان ترجّع الإعداد قبل ما تغيّر الباسورد.</p></details></div><div class="en" dir="ltr"><p>Anyone with physical access can do this. So routers are kept in <b>locked rooms</b>.</p><p>✏️ <b>Try it:</b> What is the first thing to do after entering <bdi><code>enable</code></bdi> with no password?</p><details><summary>Answer</summary><p><bdi><code>copy startup-config running-config</code></bdi> to bring back the config before changing the password.</p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>الدخول لـ ROMMON؟</b></p><button type="button">Break أثناء الإقلاع</button><button type="button">reload عادي</button><button type="button">telnet</button><p class="why" hidden>✅ من الـ console.</p></div><div class="quiz"><p><b>ليه copy startup running؟</b></p><button type="button">نرجّع الإعداد</button><button type="button">نمسحه</button><button type="button">نحدّث IOS</button><p class="why" hidden>✅ قبل ما نغيّر الباسورد.</p></div><div class="quiz"><p><b>لو ما رجّعنا 0x2102؟</b></p><button type="button">يتجاهل الإعداد كل مرة</button><button type="button">مفيش مشكلة</button><button type="button">ينهار</button><p class="why" hidden>✅ بيبدأ فاضي.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>Entering ROMMON?</b></p><button type="button">Break during boot</button><button type="button">a normal reload</button><button type="button">telnet</button><p class="why" hidden>✅ From the console.</p></div><div class="quiz"><p><b>Why copy startup running?</b></p><button type="button">to bring back the config</button><button type="button">to erase it</button><button type="button">to update the IOS</button><p class="why" hidden>✅ Before changing the password.</p></div><div class="quiz"><p><b>If we do not restore 0x2102?</b></p><button type="button">it ignores the config each time</button><button type="button">no problem</button><button type="button">it crashes</button><p class="why" hidden>✅ It boots empty.</p></div></div></div>
+<nav class="pages"><a class="prev" href="n-09.html"><small>→ السابق</small><span>الدرس 129: الـ Configuration Register</span></a><a class="next" href="index.html"><small>خلصت المتاح</small><span>الفهرس</span></a></nav>
+</main>
+<script>window.CARDS=[["وضع الـ recovery؟","ROMMON"],["الأمر؟","confreg 0x2142"],["بعد التغيير؟","ارجّع 0x2102"],["شرط؟","وصول فعلي"]];window.CARDS_EN=[["The recovery mode?","ROMMON"],["The command?","confreg 0x2142"],["After the change?","restore 0x2102"],["A condition?","physical access"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

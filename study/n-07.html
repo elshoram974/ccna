@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 127: نظام ملفات Cisco IOS</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="n-07">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u8">📚 الفهرس</a> ‹ الوحدة 8: <bdi>Network Management</bdi></p><h1><span class="ar">الدرس 127: نظام ملفات Cisco IOS</span><span class="en" dir="ltr">Lesson 127: The Cisco IOS File System</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="mem" id="mem"><h2><span class="ar">أنواع الذاكرة</span><span class="en" dir="ltr">The memory types</span></h2><div class="ar"><table><tr><th>الذاكرة</th><th>فيها إيه</th><th>بتتمسح بعد الريستارت؟</th></tr><tr><td><bdi><code>RAM</code></bdi></td><td><bdi><code>running-config</code></bdi> والـ tables</td><td>أيوه</td></tr><tr><td><bdi><code>NVRAM</code></bdi></td><td><bdi><code>startup-config</code></bdi></td><td>لأ</td></tr><tr><td><bdi><code>Flash</code></bdi></td><td>صورة الـ IOS</td><td>لأ</td></tr><tr><td><bdi><code>ROM</code></bdi></td><td>بدء التشغيل (ROMMON)</td><td>لأ</td></tr></table></div><div class="en" dir="ltr"><table><tr><th>Memory</th><th>Holds</th><th>Erased after a restart?</th></tr><tr><td><bdi><code>RAM</code></bdi></td><td><bdi><code>running-config</code></bdi> and the tables</td><td>yes</td></tr><tr><td><bdi><code>NVRAM</code></bdi></td><td><bdi><code>startup-config</code></bdi></td><td>no</td></tr><tr><td><bdi><code>Flash</code></bdi></td><td>the IOS image</td><td>no</td></tr><tr><td><bdi><code>ROM</code></bdi></td><td>the boot code (ROMMON)</td><td>no</td></tr></table></div></section>
+<section data-sec="cmd" id="cmd"><h2><span class="ar">الأوامر</span><span class="en" dir="ltr">The commands</span></h2><div class="ar"><pre dir="ltr">R1# show file systems
+R1# dir flash:
+R1# show flash:
+R1# copy running-config startup-config
+R1# copy running-config tftp:
+R1# copy tftp: flash:
+R1# verify /md5 flash:image.bin
+R1# delete flash:old-image.bin</pre><p class="tip">الأمر <bdi><code>copy source destination</code></bdi>: الأول <b>من</b>، التاني <b>إلى</b>.</p></div><div class="en" dir="ltr"><pre dir="ltr">R1# show file systems
+R1# dir flash:
+R1# show flash:
+R1# copy running-config startup-config
+R1# copy running-config tftp:
+R1# copy tftp: flash:
+R1# verify /md5 flash:image.bin
+R1# delete flash:old-image.bin</pre><p class="tip">The command is <bdi><code>copy source destination</code></bdi>: first <b>from</b>, second <b>to</b>.</p></div></section>
+<section data-sec="save" id="save"><h2><span class="ar">أهم حاجة</span><span class="en" dir="ltr">The most important thing</span></h2><div class="ar"><p>أي تغيير بتعمله بيتحفظ في <bdi><code>running-config</code></bdi> في الـ RAM. لو الجهاز اتعمله reload ومحفظتش، <b>كله بيروح</b>.</p><pre dir="ltr">R1# copy running-config startup-config</pre><p>✏️ <b>جرّب:</b> عايز تحفظ نسخة من الإعداد على سيرفر TFTP.</p><details><summary>الحل</summary><p><bdi><code>copy running-config tftp:</code></bdi> وبعدين تكتب عنوان السيرفر.</p></details></div><div class="en" dir="ltr"><p>Every change you make is kept in <bdi><code>running-config</code></bdi> in the RAM. If the device reloads and you did not save, <b>it is all gone</b>.</p><pre dir="ltr">R1# copy running-config startup-config</pre><p>✏️ <b>Try it:</b> You want to save a copy of the config to a TFTP server.</p><details><summary>Answer</summary><p><bdi><code>copy running-config tftp:</code></bdi> then type the server address.</p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>أين الـ startup-config؟</b></p><button type="button">NVRAM</button><button type="button">RAM</button><button type="button">Flash</button><p class="why" hidden>✅ بيفضل بعد restart.</p></div><div class="quiz"><p><b>copy tftp: flash: بيعمل؟</b></p><button type="button">ينزّل ملف من السيرفر</button><button type="button">يرفع للسيرفر</button><button type="button">يمسح</button><p class="why" hidden>✅ من ← إلى.</p></div><div class="quiz"><p><b>verify /md5 بيتأكد من؟</b></p><button type="button">سلامة الملف</button><button type="button">السرعة</button><button type="button">الـ IP</button><p class="why" hidden>✅ checksum.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>Where is the startup-config?</b></p><button type="button">NVRAM</button><button type="button">RAM</button><button type="button">Flash</button><p class="why" hidden>✅ It stays after a restart.</p></div><div class="quiz"><p><b>copy tftp: flash: does?</b></p><button type="button">downloads a file from the server</button><button type="button">uploads to the server</button><button type="button">deletes</button><p class="why" hidden>✅ From to.</p></div><div class="quiz"><p><b>verify /md5 checks?</b></p><button type="button">file integrity</button><button type="button">speed</button><button type="button">the IP</button><p class="why" hidden>✅ A checksum.</p></div></div></div>
+<nav class="pages"><a class="prev" href="n-06.html"><small>→ السابق</small><span>الدرس 126: إعداد SSH</span></a><a class="next" href="n-08.html"><small>التالي ←</small><span>الدرس 128: ترقية صورة IOS</span></a></nav>
+</main>
+<script>window.CARDS=[["running-config في؟","RAM"],["startup-config في؟","NVRAM"],["IOS في؟","Flash"],["حفظ الإعداد؟","copy run start"]];window.CARDS_EN=[["running-config is in?","RAM"],["startup-config is in?","NVRAM"],["The IOS is in?","Flash"],["Save the config?","copy run start"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

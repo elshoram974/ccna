@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 125: Telnet</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="n-05">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u8">📚 الفهرس</a> ‹ الوحدة 8: <bdi>Network Management</bdi></p><h1><span class="ar">الدرس 125: Telnet</span><span class="en" dir="ltr">Lesson 125: Telnet</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="what" id="what"><h2><span class="ar">الفكرة</span><span class="en" dir="ltr">The idea</span></h2><div class="ar"><p><bdi><code>Telnet</code></bdi> بيخليك تدخل على جهاز بعيد وتشغّل أوامر عليه. بيشتغل على <bdi><code>TCP 23</code></bdi>، و<b>كل حاجة بتتبعت بنص عادي</b> حتى الباسورد.</p><p class="tip">بسبب كده في الواقع بنستخدم <bdi><code>SSH</code></bdi> بدله. Telnet للـ labs بس.</p></div><div class="en" dir="ltr"><p><bdi><code>Telnet</code></bdi> lets you log in to a remote device and run commands on it. It runs on <bdi><code>TCP 23</code></bdi>, and <b>everything is sent in plain text</b>, even the password.</p><p class="tip">That is why in the real world we use <bdi><code>SSH</code></bdi> instead. Telnet is for labs only.</p></div></section>
+<section data-sec="server" id="server"><h2><span class="ar">تشغيل الـ Telnet Server</span><span class="en" dir="ltr">Turning on the Telnet server</span></h2><div class="ar"><pre dir="ltr">R1(config)# line vty 0 4
+R1(config-line)# password cisco
+R1(config-line)# login
+R1(config-line)# transport input telnet</pre><p>بدون <bdi><code>password</code></bdi> و <bdi><code>login</code></bdi> الجهاز يرفض الاتصال.</p></div><div class="en" dir="ltr"><pre dir="ltr">R1(config)# line vty 0 4
+R1(config-line)# password cisco
+R1(config-line)# login
+R1(config-line)# transport input telnet</pre><p>Without <bdi><code>password</code></bdi> and <bdi><code>login</code></bdi> the device refuses the connection.</p></div></section>
+<section data-sec="client" id="client"><h2><span class="ar">الـ Client وإدارة الجلسات</span><span class="en" dir="ltr">The client and session handling</span></h2><div class="ar"><pre dir="ltr">R1# telnet 192.168.1.2
+(Ctrl+Shift+6 ثم x للرجوع من غير ما تقفل الجلسة)
+R1# show sessions
+R1# resume 1
+R1# disconnect 1</pre><table><tr><th>الأمر</th><th>بيعمل إيه</th></tr><tr><td><bdi><code>show sessions</code></bdi></td><td>الجلسات المفتوحة</td></tr><tr><td><bdi><code>resume</code></bdi></td><td>ارجع لجلسة</td></tr><tr><td><bdi><code>disconnect</code></bdi></td><td>اقفل جلسة</td></tr></table><p>✏️ <b>جرّب:</b> إزاي تخرج من جلسة Telnet من غير ما تقفلها؟</p><details><summary>الحل</summary><p><bdi><code>Ctrl+Shift+6</code></bdi> وبعدين <bdi><code>x</code></bdi>.</p></details></div><div class="en" dir="ltr"><pre dir="ltr">R1# telnet 192.168.1.2
+(Ctrl+Shift+6 then x to go back without closing the session)
+R1# show sessions
+R1# resume 1
+R1# disconnect 1</pre><table><tr><th>Command</th><th>What it does</th></tr><tr><td><bdi><code>show sessions</code></bdi></td><td>the open sessions</td></tr><tr><td><bdi><code>resume</code></bdi></td><td>go back to a session</td></tr><tr><td><bdi><code>disconnect</code></bdi></td><td>close a session</td></tr></table><p>✏️ <b>Try it:</b> How do you leave a Telnet session without closing it?</p><details><summary>Answer</summary><p><bdi><code>Ctrl+Shift+6</code></bdi> then <bdi><code>x</code></bdi>.</p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>Telnet بيشفّر؟</b></p><button type="button">لأ</button><button type="button">أيوه</button><button type="button">الباسورد بس</button><p class="why" hidden>✅ نص عادي.</p></div><div class="quiz"><p><b>بورت Telnet؟</b></p><button type="button">TCP 23</button><button type="button">TCP 22</button><button type="button">UDP 23</button><p class="why" hidden>✅ 23.</p></div><div class="quiz"><p><b>لقفل جلسة؟</b></p><button type="button">disconnect</button><button type="button">resume</button><button type="button">exit session</button><p class="why" hidden>✅ بالرقم.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>Does Telnet encrypt?</b></p><button type="button">no</button><button type="button">yes</button><button type="button">the password only</button><p class="why" hidden>✅ Plain text.</p></div><div class="quiz"><p><b>The Telnet port?</b></p><button type="button">TCP 23</button><button type="button">TCP 22</button><button type="button">UDP 23</button><p class="why" hidden>✅ 23.</p></div><div class="quiz"><p><b>To close a session?</b></p><button type="button">disconnect</button><button type="button">resume</button><button type="button">exit session</button><p class="why" hidden>✅ By number.</p></div></div></div>
+<nav class="pages"><a class="prev" href="n-04.html"><small>→ السابق</small><span>الدرس 124: Syslog</span></a><a class="next" href="n-06.html"><small>التالي ←</small><span>الدرس 126: إعداد SSH</span></a></nav>
+</main>
+<script>window.CARDS=[["Telnet بورت؟","TCP 23"],["مشكلته؟","نص عادي من غير تشفير"],["البديل؟","SSH"],["تعليق جلسة؟","Ctrl+Shift+6 ثم x"]];window.CARDS_EN=[["Telnet port?","TCP 23"],["Its problem?","plain text, no encryption"],["The alternative?","SSH"],["Suspend a session?","Ctrl+Shift+6 then x"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

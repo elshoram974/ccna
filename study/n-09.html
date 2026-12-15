@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 129: الـ Configuration Register</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="n-09">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u8">📚 الفهرس</a> ‹ الوحدة 8: <bdi>Network Management</bdi></p><h1><span class="ar">الدرس 129: الـ Configuration Register</span><span class="en" dir="ltr">Lesson 129: The Configuration Register</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="what" id="what"><h2><span class="ar">الفكرة</span><span class="en" dir="ltr">The idea</span></h2><div class="ar"><p>الـ <bdi><code>config-register</code></bdi> رقم من 16 bit بيقول للراوتر <b>يبدأ إزاي</b>: يحمّل الـ IOS منين، ويستخدم الـ <bdi><code>startup-config</code></bdi> ولا لأ.</p></div><div class="en" dir="ltr"><p>The <bdi><code>config-register</code></bdi> is a 16-bit number that tells the router <b>how to boot</b>: where to load the IOS from, and whether to use the <bdi><code>startup-config</code></bdi>.</p></div></section>
+<section data-sec="vals" id="vals"><h2><span class="ar">القيم المهمة</span><span class="en" dir="ltr">The important values</span></h2><div class="ar"><table><tr><th>القيمة</th><th>معناها</th></tr><tr><td><bdi><code>0x2102</code></bdi></td><td>الطبيعي: يحمّل IOS من flash، ويقرا startup-config</td></tr><tr><td><bdi><code>0x2142</code></bdi></td><td>يحمّل IOS لكن <b>يتجاهل startup-config</b> (للـ password recovery)</td></tr><tr><td><bdi><code>0x2101</code></bdi></td><td>يبدأ من ROM/بدون IOS كامل</td></tr></table></div><div class="en" dir="ltr"><table><tr><th>Value</th><th>Meaning</th></tr><tr><td><bdi><code>0x2102</code></bdi></td><td>normal: load the IOS from flash and read the startup-config</td></tr><tr><td><bdi><code>0x2142</code></bdi></td><td>load the IOS but <b>ignore the startup-config</b> (for password recovery)</td></tr><tr><td><bdi><code>0x2101</code></bdi></td><td>boot from ROM/without the full IOS</td></tr></table></div></section>
+<section data-sec="cmd" id="cmd"><h2><span class="ar">الأوامر</span><span class="en" dir="ltr">The commands</span></h2><div class="ar"><pre dir="ltr">R1# show version
+...
+Configuration register is 0x2102
+
+R1(config)# config-register 0x2102</pre><p class="tip">التغيير بيتطبق بعد <bdi><code>reload</code></bdi>. والـ 2102 في الآخر معناها الوضع العادي.</p><p>✏️ <b>جرّب:</b> الراوتر بيبدأ من غير أي إعدادات بعد restart. أنهي register متوقع؟</p><details><summary>الحل</summary><p><bdi><code>0x2142</code></bdi>: بيتجاهل الـ startup-config.</p></details></div><div class="en" dir="ltr"><pre dir="ltr">R1# show version
+...
+Configuration register is 0x2102
+
+R1(config)# config-register 0x2102</pre><p class="tip">The change applies after a <bdi><code>reload</code></bdi>. And the 2102 at the end means the normal mode.</p><p>✏️ <b>Try it:</b> The router starts with no settings after a restart. Which register do you expect?</p><details><summary>Answer</summary><p><bdi><code>0x2142</code></bdi>: it ignores the startup-config.</p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>0x2142 بيعمل؟</b></p><button type="button">يتجاهل startup-config</button><button type="button">يمسح الـ IOS</button><button type="button">يقفل الراوتر</button><p class="why" hidden>✅ للـ recovery.</p></div><div class="quiz"><p><b>القيمة العادية؟</b></p><button type="button">0x2102</button><button type="button">0x2142</button><button type="button">0x0000</button><p class="why" hidden>✅ ده الافتراضي.</p></div><div class="quiz"><p><b>لتغييره؟</b></p><button type="button">config-register</button><button type="button">boot-register</button><button type="button">ip register</button><p class="why" hidden>✅ في global config.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>What does 0x2142 do?</b></p><button type="button">ignores the startup-config</button><button type="button">erases the IOS</button><button type="button">shuts the router</button><p class="why" hidden>✅ For recovery.</p></div><div class="quiz"><p><b>The normal value?</b></p><button type="button">0x2102</button><button type="button">0x2142</button><button type="button">0x0000</button><p class="why" hidden>✅ The default.</p></div><div class="quiz"><p><b>To change it?</b></p><button type="button">config-register</button><button type="button">boot-register</button><button type="button">ip register</button><p class="why" hidden>✅ In global config.</p></div></div></div>
+<nav class="pages"><a class="prev" href="n-08.html"><small>→ السابق</small><span>الدرس 128: ترقية صورة IOS</span></a><a class="next" href="n-10.html"><small>التالي ←</small><span>الدرس 130: استرجاع باسورد الراوتر</span></a></nav>
+</main>
+<script>window.CARDS=[["الوضع الطبيعي؟","0x2102"],["يتجاهل startup؟","0x2142"],["أين تشوفه؟","show version"],["بيتطبق؟","بعد reload"]];window.CARDS_EN=[["The normal mode?","0x2102"],["Ignore the startup?","0x2142"],["Where do you see it?","show version"],["It takes effect?","after a reload"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 123: الـ NTP</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="n-03">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u8">📚 الفهرس</a> ‹ الوحدة 8: <bdi>Network Management</bdi></p><h1><span class="ar">الدرس 123: الـ NTP</span><span class="en" dir="ltr">Lesson 123: NTP</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="why" id="why"><h2><span class="ar">ليه الوقت مهم</span><span class="en" dir="ltr">Why time matters</span></h2><div class="ar"><p>الـ logs لازم تكون بوقت <b>صح ومتطابق</b> بين الأجهزة، وإلا مستحيل تربط الأحداث ببعض. وبعض الأمان (certificates و time-based ACL) بيعتمد على الساعة.</p></div><div class="en" dir="ltr"><p>Logs must carry the <b>correct and consistent</b> time across devices, or you cannot match events. Some security features (certificates, time-based ACLs) also depend on the clock.</p></div></section>
+<section data-sec="strat" id="strat"><h2><span class="ar">الـ Stratum</span><span class="en" dir="ltr">The stratum</span></h2><div class="ar"><p>الـ <bdi><code>NTP</code></bdi> بيشتغل بمستويات:</p><table><tr><th>Stratum</th><th>المصدر</th></tr><tr><td><bdi><code>0</code></bdi></td><td>ساعة ذرية أو GPS</td></tr><tr><td><bdi><code>1</code></bdi></td><td>سيرفر متوصل بـ stratum 0 مباشرة</td></tr><tr><td><bdi><code>2</code></bdi></td><td>بياخد من stratum 1</td></tr><tr><td>كل ما الرقم يزيد</td><td>الدقة تقل</td></tr></table><p>الـ NTP بيستخدم <bdi><code>UDP 123</code></bdi>.</p></div><div class="en" dir="ltr"><p><bdi><code>NTP</code></bdi> works in levels:</p><table><tr><th>Stratum</th><th>Source</th></tr><tr><td><bdi><code>0</code></bdi></td><td>an atomic clock or GPS</td></tr><tr><td><bdi><code>1</code></bdi></td><td>a server connected directly to stratum 0</td></tr><tr><td><bdi><code>2</code></bdi></td><td>takes from stratum 1</td></tr><tr><td>the higher the number</td><td>the less accurate</td></tr></table><p>NTP uses <bdi><code>UDP 123</code></bdi>.</p></div></section>
+<section data-sec="cfg" id="cfg"><h2><span class="ar">الإعداد</span><span class="en" dir="ltr">Configuration</span></h2><div class="ar"><pre dir="ltr">R1(config)# ntp server 192.168.1.10
+R1(config)# clock timezone EET 2
+
+R1# show ntp status
+R1# show ntp associations
+R1# show clock</pre><ul><li><bdi><code>ntp server</code></bdi>: اسحب الوقت من السيرفر ده.</li><li><bdi><code>ntp master 3</code></bdi>: خلي الراوتر نفسه مصدر الوقت (لو مفيش سيرفر).</li><li><bdi><code>show ntp status</code></bdi>: <bdi><code>synchronized</code></bdi> يعني تمام.</li></ul><p class="tip">لو الساعة غلط، الـ NTP ممكن ياخد وقت قبل ما يتزامن.</p></div><div class="en" dir="ltr"><pre dir="ltr">R1(config)# ntp server 192.168.1.10
+R1(config)# clock timezone EET 2
+
+R1# show ntp status
+R1# show ntp associations
+R1# show clock</pre><ul><li><bdi><code>ntp server</code></bdi>: pull the time from that server.</li><li><bdi><code>ntp master 3</code></bdi>: make the router itself the time source (if there is no server).</li><li><bdi><code>show ntp status</code></bdi>: <bdi><code>synchronized</code></bdi> means all is well.</li></ul><p class="tip">If the clock is far off, NTP can take a while to synchronize.</p></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>الـ stratum الأقل؟</b></p><button type="button">الأدق</button><button type="button">الأقل دقة</button><button type="button">مفيش فرق</button><p class="why" hidden>✅ 0 هو المصدر.</p></div><div class="quiz"><p><b>NTP بورت؟</b></p><button type="button">UDP 123</button><button type="button">TCP 123</button><button type="button">UDP 161</button><p class="why" hidden>✅ 123.</p></div><div class="quiz"><p><b>ليه النتائج لازم متطابقة؟</b></p><button type="button">ربط الـ logs</button><button type="button">السرعة</button><button type="button">الأمان بس</button><p class="why" hidden>✅ تحقيق الأحداث.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>The lower stratum is?</b></p><button type="button">more accurate</button><button type="button">less accurate</button><button type="button">no difference</button><p class="why" hidden>✅ 0 is the source.</p></div><div class="quiz"><p><b>The NTP port?</b></p><button type="button">UDP 123</button><button type="button">TCP 123</button><button type="button">UDP 161</button><p class="why" hidden>✅ 123.</p></div><div class="quiz"><p><b>Why must the time match?</b></p><button type="button">correlating logs</button><button type="button">speed</button><button type="button">security only</button><p class="why" hidden>✅ Investigating events.</p></div></div></div>
+<nav class="pages"><a class="prev" href="n-02.html"><small>→ السابق</small><span>الدرس 122: الـ LLDP</span></a><a class="next" href="n-04.html"><small>التالي ←</small><span>الدرس 124: Syslog</span></a></nav>
+</main>
+<script>window.CARDS=[["NTP بورت؟","UDP 123"],["stratum 0؟","ساعة ذرية/GPS"],["أمر السيرفر؟","ntp server"],["التأكد؟","show ntp status"]];window.CARDS_EN=[["NTP port?","UDP 123"],["stratum 0?","atomic clock/GPS"],["The server command?","ntp server"],["To verify?","show ntp status"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

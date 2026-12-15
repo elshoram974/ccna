@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 124: Syslog</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="n-04">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u8">📚 الفهرس</a> ‹ الوحدة 8: <bdi>Network Management</bdi></p><h1><span class="ar">الدرس 124: Syslog</span><span class="en" dir="ltr">Lesson 124: Syslog</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="what" id="what"><h2><span class="ar">الفكرة</span><span class="en" dir="ltr">The idea</span></h2><div class="ar"><p>الجهاز بيطلّع رسائل عن اللي بيحصل: interface وقع، حد دخل. الـ <bdi><code>syslog</code></bdi> بيجمعهم ويبعتهم لسيرفر مركزي.</p></div><div class="en" dir="ltr"><p>A device produces messages about what happens: an interface went down, someone logged in. <bdi><code>syslog</code></bdi> gathers them and sends them to a central server.</p></div></section>
+<section data-sec="levels" id="levels"><h2><span class="ar">مستويات الخطورة (0-7)</span><span class="en" dir="ltr">Severity levels (0-7)</span></h2><div class="ar"><table><tr><th>الرقم</th><th>الاسم</th><th>مثال</th></tr><tr><td>0</td><td>Emergency</td><td>النظام مش شغّال</td></tr><tr><td>1</td><td>Alert</td><td>لازم تتصرف فورًا</td></tr><tr><td>2</td><td>Critical</td><td>حالة حرجة</td></tr><tr><td>3</td><td>Error</td><td>خطأ</td></tr><tr><td>4</td><td>Warning</td><td>تحذير</td></tr><tr><td>5</td><td>Notification</td><td>حدث عادي مهم (interface up/down)</td></tr><tr><td>6</td><td>Informational</td><td>معلومة</td></tr><tr><td>7</td><td>Debugging</td><td>تفاصيل الـ debug</td></tr></table><p class="tip">تفتكرها: <b>E</b>very <b>A</b>wesome <b>C</b>isco <b>E</b>ngineer <b>W</b>ill <b>N</b>eed <b>I</b>ce cream <b>D</b>aily. وأقل رقم = أخطر.</p></div><div class="en" dir="ltr"><table><tr><th>Number</th><th>Name</th><th>Example</th></tr><tr><td>0</td><td>Emergency</td><td>the system is unusable</td></tr><tr><td>1</td><td>Alert</td><td>act at once</td></tr><tr><td>2</td><td>Critical</td><td>a critical condition</td></tr><tr><td>3</td><td>Error</td><td>an error</td></tr><tr><td>4</td><td>Warning</td><td>a warning</td></tr><tr><td>5</td><td>Notification</td><td>a normal but important event (interface up/down)</td></tr><tr><td>6</td><td>Informational</td><td>information</td></tr><tr><td>7</td><td>Debugging</td><td>debug details</td></tr></table><p class="tip">Remember it with: <b>E</b>very <b>A</b>wesome <b>C</b>isco <b>E</b>ngineer <b>W</b>ill <b>N</b>eed <b>I</b>ce cream <b>D</b>aily. The lower the number, the more severe.</p></div></section>
+<section data-sec="format" id="format"><h2><span class="ar">شكل الرسالة</span><span class="en" dir="ltr">The message format</span></h2><div class="ar"><pre dir="ltr">%LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to down
+  |    |    |
+facility severity mnemonic</pre><p>الـ <bdi><code>%FACILITY-SEVERITY-MNEMONIC</code></bdi> ثم النص.</p></div><div class="en" dir="ltr"><pre dir="ltr">%LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to down
+  |    |    |
+facility severity mnemonic</pre><p><bdi><code>%FACILITY-SEVERITY-MNEMONIC</code></bdi> then the text.</p></div></section>
+<section data-sec="cfg" id="cfg"><h2><span class="ar">الإعداد</span><span class="en" dir="ltr">Configuration</span></h2><div class="ar"><pre dir="ltr">R1(config)# service timestamps log datetime msec
+R1(config)# logging host 192.168.1.50
+R1(config)# logging trap warnings
+R1(config)# logging buffered 8192
+
+R1# show logging</pre><ul><li><bdi><code>logging host</code></bdi>: سيرفر الـ syslog (<bdi><code>UDP 514</code></bdi>).</li><li><bdi><code>logging trap warnings</code></bdi>: ابعت من مستوى 4 وأقل (أخطر).</li><li><bdi><code>logging buffered</code></bdi>: احتفظ بنسخة في الـ RAM.</li><li>الـ console و vty (<bdi><code>terminal monitor</code></bdi>) هما كمان أماكن.</li></ul><p>✏️ <b>جرّب:</b> <bdi><code>logging trap 3</code></bdi>: أنهي رسائل هتتبعت؟</p><details><summary>الحل</summary><p>مستوى 0 لـ 3: Emergency و Alert و Critical و Error.</p></details></div><div class="en" dir="ltr"><pre dir="ltr">R1(config)# service timestamps log datetime msec
+R1(config)# logging host 192.168.1.50
+R1(config)# logging trap warnings
+R1(config)# logging buffered 8192
+
+R1# show logging</pre><ul><li><bdi><code>logging host</code></bdi>: the syslog server (<bdi><code>UDP 514</code></bdi>).</li><li><bdi><code>logging trap warnings</code></bdi>: send level 4 and lower (more severe).</li><li><bdi><code>logging buffered</code></bdi>: keep a copy in RAM.</li><li>The console and vty (<bdi><code>terminal monitor</code></bdi>) are also places.</li></ul><p>✏️ <b>Try it:</b> <bdi><code>logging trap 3</code></bdi>: which messages are sent?</p><details><summary>Answer</summary><p>Levels 0 to 3: Emergency, Alert, Critical and Error.</p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>أخطر مستوى؟</b></p><button type="button">0</button><button type="button">7</button><button type="button">4</button><p class="why" hidden>✅ Emergency.</p></div><div class="quiz"><p><b>logging trap 4 بيبعت؟</b></p><button type="button">0 لـ 4</button><button type="button">4 لـ 7</button><button type="button">4 بس</button><p class="why" hidden>✅ الأخطر منه كمان.</p></div><div class="quiz"><p><b>بورت syslog؟</b></p><button type="button">UDP 514</button><button type="button">TCP 514</button><button type="button">UDP 123</button><p class="why" hidden>✅ 514.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>The most severe level?</b></p><button type="button">0</button><button type="button">7</button><button type="button">4</button><p class="why" hidden>✅ Emergency.</p></div><div class="quiz"><p><b>logging trap 4 sends?</b></p><button type="button">0 to 4</button><button type="button">4 to 7</button><button type="button">4 only</button><p class="why" hidden>✅ The more severe ones too.</p></div><div class="quiz"><p><b>The syslog port?</b></p><button type="button">UDP 514</button><button type="button">TCP 514</button><button type="button">UDP 123</button><p class="why" hidden>✅ 514.</p></div></div></div>
+<nav class="pages"><a class="prev" href="n-03.html"><small>→ السابق</small><span>الدرس 123: الـ NTP</span></a><a class="next" href="n-05.html"><small>التالي ←</small><span>الدرس 125: Telnet</span></a></nav>
+</main>
+<script>window.CARDS=[["مستويات syslog؟","0 (الأخطر) لـ 7"],["syslog بورت؟","UDP 514"],["logging trap warnings؟","مستوى 4 وأقل"],["شكل الرسالة؟","%FACILITY-SEVERITY-MNEMONIC"]];window.CARDS_EN=[["The syslog levels?","0 (most severe) to 7"],["The syslog port?","UDP 514"],["logging trap warnings?","level 4 and lower"],["The message format?","%FACILITY-SEVERITY-MNEMONIC"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

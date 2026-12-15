@@ -29,21 +29,26 @@ Give this file to a new chat and say: "Read this and continue".
 - Unit 4 IP Connectivity part 1: Introduction and IPv4 Subnetting (`content-g.js`), exam 9.
 - Unit 4 IP Connectivity part 2: Routing (`content-h.js`), exam 10.
 
-### Left (85 lessons, listed in `study/toc.json`)
-Next: IP Connectivity (OSPF, Gateway Redundancy), IP Services, IPv6, Security, Network Management, Network Design, Automation, Cloud, Introduction.
+- Unit 4 OSPF (`content-i.js`), Gateway Redundancy + Unit 5 DHCP and SNMP (`content-j.js`), NAT and QoS (`content-k.js`), Unit 6 IPv6 (`content-l.js`), Unit 7 Security (`content-m.js`), Unit 8 Network Management (`content-n.js`), Units 9-11 (`content-o.js`), Unit 1 Introduction (`content-0.js`, always first). Every lesson has Arabic and English (`en-<letter>.js`).
 
-### Adding a unit
-1. Create `study/content-i.js` with the same shape as `content-d.js`: page = `{id, title, secs: [[secId, heading, html]], cards: [[front, back]], quiz: [[question, [right, wrong, wrong], why]]}`. The first option is the right one. Helpers: `P, TIP, L, OL, T, FIG, flow, IMG, CODE`. Backticks become code, `**x**` becomes bold.
-2. In `build.js`: add it to `pages.push(...)` and add the unit heading to `units`.
-3. In `content-exams.js`: push an exam `{id, title, after: <last page id>, q, task, answer}`. One question per line: `text | right | wrong | wrong`.
-4. Remove that unit from `toc.json`.
-5. Run `node build.js` in `study/`, check links, check at 375px width, commit, push.
+### Left
+- Exams for the new chapters (OSPF, DHCP/SNMP, NAT/QoS, IPv6, Security, Management, Automation, Cloud). Only exams 1-10 exist. Add them in `content-exams.js` plus English in `en-exams.js`, with `after: <last page id>`.
+- Index and UI strings are Arabic only.
+
+### Index structure
+`study/course.json` mirrors the PDF folders: unit > chapter (one PDF folder) > PDF lessons, in teaching order. `build.js` shows each chapter as an expandable box, groups our pages by lesson number (`الدرس N`) and lists PDF lessons we have not written as "soon". The first page of each chapter must be in `units` (key = page id, value = `'الوحدة N: <chapter name from course.json>'`). Every `content-<letter>.js` and `en-<letter>.js` is loaded automatically.
+
+### Adding a page or chapter
+1. Create `study/content-<next letter>.js` (shape as `content-d.js`): page = `{id, title, secs: [[secId, heading, html]], cards: [[front, back]], quiz: [[question, [right, wrong, wrong], why]]}`. The first option is the right one. Helpers: `P, TIP, L, OL, T, FIG, flow, IMG, CODE`. Backticks become code, `**x**` becomes bold.
+2. Create `study/en-<same letter>.js`: `{id: {title, secs: {secId: [heading, html]}, cards, quiz}}`, same counts as the Arabic.
+3. In `build.js` add the first page of a new chapter to `units`.
+4. Run `node build.js` in `study/`, check links, check at 375px width, commit, push.
 
 ### Rules
 - Page ids are file names and keys for saved progress: do not rename existing ones.
 - Write explanations in your own words and draw diagrams with the helpers. The source is a paid course (NetworkLessons.com) and this repo is public: do not add more copies of its images or text. The user was told this.
 - Fix source mistakes rather than copying them.
-- English text lives in `study/en-<unit>.js` (`en-a` to `en-h`, every lesson and exam has one); `build.js` loads each `en-a..h.js` that exists, and fails if a section is missing its English. Term tooltips live in `study/terms.js`.
+- English text lives in `study/en-<letter>.js`; `build.js` loads every one that exists and fails if a section is missing its English. Term tooltips live in `study/terms.js`.
 
 ## Open items
 - A claude.ai GitHub connector did not give the desktop session any GitHub tools. `git push` works with the computer's saved login.

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 73: حل مشاكل OSPF Neighbors</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="i-11">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u4">📚 الفهرس</a> ‹ الوحدة 4: <bdi>IP Connectivity</bdi> ‹ <bdi>OSPF</bdi></p><h1><span class="ar">الدرس 73: حل مشاكل OSPF Neighbors</span><span class="en" dir="ltr">Lesson 73: Troubleshooting OSPF Neighbors</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="tools" id="tools"><h2><span class="ar">ابدأ بإيه</span><span class="en" dir="ltr">Where to start</span></h2><div class="ar"><pre dir="ltr">show ip ospf neighbor
+show ip ospf interface brief
+show ip protocols
+show ip ospf interface gi0/0</pre><p>لو الـ neighbor مش ظاهر خالص، المشكلة قبل <bdi><code>Init</code></bdi>. لو ظاهر بس مش <bdi><code>Full</code></bdi>، شوف الحالة العالقة.</p></div><div class="en" dir="ltr"><pre dir="ltr">show ip ospf neighbor
+show ip ospf interface brief
+show ip protocols
+show ip ospf interface gi0/0</pre><p>If the neighbor does not show up at all, the problem is before <bdi><code>Init</code></bdi>. If it shows up but is not <bdi><code>Full</code></bdi>, look at the state it is stuck in.</p></div></section>
+<section data-sec="checklist" id="checklist"><h2><span class="ar">القائمة الجاهزة</span><span class="en" dir="ltr">The ready checklist</span></h2><div class="ar"><table><tr><th>افحص</th><th>العرض</th></tr><tr><td>الـ IP والـ subnet mask على الطرفين</td><td>لازم نفس الشبكة</td></tr><tr><td>الـ <bdi><code>area</code></bdi> على الـ interface</td><td>نفس الرقم</td></tr><tr><td>الـ <bdi><code>hello</code></bdi> و <bdi><code>dead</code></bdi></td><td>متطابقين</td></tr><tr><td>الـ <bdi><code>authentication</code></bdi></td><td>نفس النوع والـ key</td></tr><tr><td>الـ <bdi><code>router ID</code></bdi></td><td>فريد</td></tr><tr><td>الـ <bdi><code>passive-interface</code></bdi></td><td>مش على الـ link</td></tr><tr><td>الـ <bdi><code>ACL</code></bdi></td><td>مش مانع Hello (<bdi><code>224.0.0.5</code></bdi>)</td></tr><tr><td>الـ <bdi><code>MTU</code></bdi></td><td>متطابق</td></tr><tr><td>الـ network type</td><td>متطابق</td></tr></table></div><div class="en" dir="ltr"><table><tr><th>Check</th><th>Expect</th></tr><tr><td>the IP and subnet mask on both ends</td><td>the same network</td></tr><tr><td>the <bdi><code>area</code></bdi> on the interface</td><td>the same number</td></tr><tr><td>the <bdi><code>hello</code></bdi> and <bdi><code>dead</code></bdi></td><td>matching</td></tr><tr><td>the <bdi><code>authentication</code></bdi></td><td>same type and key</td></tr><tr><td>the <bdi><code>router ID</code></bdi></td><td>unique</td></tr><tr><td>the <bdi><code>passive-interface</code></bdi></td><td>not on this link</td></tr><tr><td>the <bdi><code>ACL</code></bdi></td><td>not blocking Hello (<bdi><code>224.0.0.5</code></bdi>)</td></tr><tr><td>the <bdi><code>MTU</code></bdi></td><td>matching</td></tr><tr><td>the network type</td><td>matching</td></tr></table></div></section>
+<section data-sec="debug" id="debug"><h2><span class="ar">تتبع بالـ debug</span><span class="en" dir="ltr">Tracing with debug</span></h2><div class="ar"><pre dir="ltr">R1# debug ip ospf adj
+R1# debug ip ospf hello
+R1# undebug all</pre><p>الـ debug بيقولك السبب بالظبط: <bdi><code>mismatched hello parameters</code></bdi> أو <bdi><code>mismatched area</code></bdi> أو <bdi><code>mismatch in authentication</code></bdi>.</p><p class="tip">اقفل الـ debug بعد ما تخلص: بيحمّل الراوتر.</p></div><div class="en" dir="ltr"><pre dir="ltr">R1# debug ip ospf adj
+R1# debug ip ospf hello
+R1# undebug all</pre><p>The debug tells you the exact reason: <bdi><code>mismatched hello parameters</code></bdi>, <bdi><code>mismatched area</code></bdi> or <bdi><code>mismatch in authentication</code></bdi>.</p><p class="tip">Turn the debug off when you are done: it loads the router.</p></div></section>
+<section data-sec="lab" id="lab"><h2><span class="ar">تمرين</span><span class="en" dir="ltr">Exercise</span></h2><div class="ar"><p>✏️ <b>جرّب:</b> R1 و R2 على نفس الـ link، الحالة <bdi><code>Init</code></bdi> عند R1 بس. الشك؟</p><details><summary>الحل</summary><p>R1 بيسمع الـ Hello من R2 لكن R2 مش بيسمع R1. غالبًا ACL أو مشكلة في اتجاه واحد.</p></details></div><div class="en" dir="ltr"><p>✏️ <b>Try it:</b> R1 and R2 share a link and the state is <bdi><code>Init</code></bdi> on R1 only. What do you suspect?</p><details><summary>Answer</summary><p>R1 hears the Hello from R2, but R2 does not hear R1. Usually an ACL or a one-way problem.</p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>أول أمر عند عدم ظهور neighbor؟</b></p><button type="button">show ip ospf neighbor</button><button type="button">reload</button><button type="button">shutdown</button><p class="why" hidden>✅ تشوف الحالة.</p></div><div class="quiz"><p><b>Init ثابتة؟</b></p><button type="button">الجار مش بيسمعني</button><button type="button">الـ MTU</button><button type="button">الـ cost</button><p class="why" hidden>✅ الـ Hello بيروح في اتجاه واحد.</p></div><div class="quiz"><p><b>ID مكرر؟</b></p><button type="button">adjacency مبوظة</button><button type="button">مفيش مشكلة</button><button type="button">الـ cost يزيد</button><p class="why" hidden>✅ لازم كل router ID فريد.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>First command when no neighbor shows up?</b></p><button type="button">show ip ospf neighbor</button><button type="button">reload</button><button type="button">shutdown</button><p class="why" hidden>✅ Check the state.</p></div><div class="quiz"><p><b>Init that will not move?</b></p><button type="button">the neighbor does not hear me</button><button type="button">the MTU</button><button type="button">the cost</button><p class="why" hidden>✅ The Hello goes in one direction only.</p></div><div class="quiz"><p><b>A duplicate ID?</b></p><button type="button">a broken adjacency</button><button type="button">no problem</button><button type="button">the cost goes up</button><p class="why" hidden>✅ Every router ID must be unique.</p></div></div></div>
+<nav class="pages"><a class="prev" href="i-10.html"><small>→ السابق</small><span>الدرس 72: OSPF Multi-Area</span></a><a class="next" href="index.html"><small>خلصت المتاح</small><span>الفهرس</span></a></nav>
+</main>
+<script>window.CARDS=[["أمر الجيران؟","show ip ospf neighbor"],["mismatched area؟","الـ area مختلفة"],["ExStart علّق؟","MTU"],["أمر debug؟","debug ip ospf adj"]];window.CARDS_EN=[["The neighbor command?","show ip ospf neighbor"],["mismatched area?","different areas"],["Stuck in ExStart?","MTU"],["The debug command?","debug ip ospf adj"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

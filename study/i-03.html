@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 65: الـ OSPF Router ID</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="i-03">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u4">📚 الفهرس</a> ‹ الوحدة 4: <bdi>IP Connectivity</bdi> ‹ <bdi>OSPF</bdi></p><h1><span class="ar">الدرس 65: الـ OSPF Router ID</span><span class="en" dir="ltr">Lesson 65: The OSPF Router ID</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="what" id="what"><h2><span class="ar">الـ Router ID</span><span class="en" dir="ltr">The Router ID</span></h2><div class="ar"><p>كل راوتر OSPF محتاج <bdi><code>router ID</code></bdi> فريد، شكله زي عنوان IPv4. بيتعرف بيه في الـ <bdi><code>LSA</code></bdi> وفي <bdi><code>show ip ospf neighbor</code></bdi>.</p></div><div class="en" dir="ltr"><p>Every OSPF router needs a unique <bdi><code>router ID</code></bdi>, written like an IPv4 address. It identifies the router in the <bdi><code>LSA</code></bdi>s and in <bdi><code>show ip ospf neighbor</code></bdi>.</p></div></section>
+<section data-sec="order" id="order"><h2><span class="ar">الراوتر بيختاره إزاي</span><span class="en" dir="ltr">How the router picks it</span></h2><div class="ar"><ol><li>الـ <bdi><code>router-id</code></bdi> المكتوب بإيدك.</li><li>أعلى IP على أي <bdi><code>loopback</code></bdi> شغّال.</li><li>أعلى IP على أي interface فعلي شغّال.</li></ol><p class="tip">الـ loopback بيتحسب قبل أي interface حقيقي حتى لو IP بتاعه أصغر، لأنه ما بيقعش أبدًا.</p></div><div class="en" dir="ltr"><ol><li>The <bdi><code>router-id</code></bdi> you typed by hand.</li><li>The highest IP on any active <bdi><code>loopback</code></bdi>.</li><li>The highest IP on any active physical interface.</li></ol><p class="tip">A loopback beats every physical interface even if its IP is smaller, because a loopback never goes down.</p></div></section>
+<section data-sec="cfg" id="cfg"><h2><span class="ar">الإعداد</span><span class="en" dir="ltr">Configuration</span></h2><div class="ar"><pre dir="ltr">R3(config)# router ospf 1
+R3(config-router)# router-id 3.3.3.3
+
+R3# clear ip ospf process
+Reset ALL OSPF processes? [no]: yes
+
+R3# show ip protocols</pre><p>تغيير الـ ID مش بيشتغل غير بعد <bdi><code>clear ip ospf process</code></bdi> أو إعادة التشغيل.</p></div><div class="en" dir="ltr"><pre dir="ltr">R3(config)# router ospf 1
+R3(config-router)# router-id 3.3.3.3
+
+R3# clear ip ospf process
+Reset ALL OSPF processes? [no]: yes
+
+R3# show ip protocols</pre><p>A new ID only takes effect after <bdi><code>clear ip ospf process</code></bdi> or a reload.</p></div></section>
+<section data-sec="dup" id="dup"><h2><span class="ar">لو اتكرر</span><span class="en" dir="ltr">If it repeats</span></h2><div class="ar"><p>راوترين بنفس الـ router ID مش هيبقوا neighbors كويس والـ routes هتبوظ. ده سبب شائع للمشاكل، ولازم تتأكد إن كل ID فريد.</p><p>✏️ <b>جرّب:</b> راوتر عنده <bdi><code>Gi0/0 = 10.1.1.1</code></bdi> و <bdi><code>Loopback0 = 1.1.1.1</code></bdi> و <bdi><code>Gi0/1 = 192.168.1.1</code></bdi>. الـ router ID؟</p><details><summary>الحل</summary><p><bdi><code>1.1.1.1</code></bdi>. الـ loopback بيكسب حتى لو أصغر.</p></details></div><div class="en" dir="ltr"><p>Two routers with the same router ID will not become proper neighbors and the routes break. It is a common cause of trouble, so make sure each ID is unique.</p><p>✏️ <b>Try it:</b> A router has <bdi><code>Gi0/0 = 10.1.1.1</code></bdi>, <bdi><code>Loopback0 = 1.1.1.1</code></bdi> and <bdi><code>Gi0/1 = 192.168.1.1</code></bdi>. What is the router ID?</p><details><summary>Answer</summary><p><bdi><code>1.1.1.1</code></bdi>. The loopback wins even though it is smaller.</p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>loopback 1.1.1.1 و interface 192.168.1.1: الـ ID؟</b></p><button type="button">1.1.1.1</button><button type="button">192.168.1.1</button><button type="button">مفيش</button><p class="why" hidden>✅ الـ loopback قبل الـ interface.</p></div><div class="quiz"><p><b>الـ ID الأولوية فيه لـ؟</b></p><button type="button">الـ router-id اليدوي</button><button type="button">الـ loopback</button><button type="button">أعلى interface</button><p class="why" hidden>✅ اللي كتبته بإيدك أقوى.</p></div><div class="quiz"><p><b>بعد تغيير الـ ID؟</b></p><button type="button">clear ip ospf process</button><button type="button">مفيش حاجة</button><button type="button">shutdown</button><p class="why" hidden>✅ عشان يتفعّل.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>Loopback 1.1.1.1 and interface 192.168.1.1: the ID?</b></p><button type="button">1.1.1.1</button><button type="button">192.168.1.1</button><button type="button">none</button><p class="why" hidden>✅ The loopback comes before interfaces.</p></div><div class="quiz"><p><b>Highest priority for the ID?</b></p><button type="button">the manual router-id</button><button type="button">the loopback</button><button type="button">the highest interface</button><p class="why" hidden>✅ What you typed wins.</p></div><div class="quiz"><p><b>After changing the ID?</b></p><button type="button">clear ip ospf process</button><button type="button">nothing</button><button type="button">shutdown</button><p class="why" hidden>✅ So it takes effect.</p></div></div></div>
+<nav class="pages"><a class="prev" href="i-02.html"><small>→ السابق</small><span>الدرس 64: إعداد OSPF الأساسي</span></a><a class="next" href="i-04.html"><small>التالي ←</small><span>الدرس 66: Hello و Dead Interval</span></a></nav>
+</main>
+<script>window.CARDS=[["ترتيب اختيار الـ ID؟","يدوي، loopback، interface"],["لتفعيل ID جديد؟","clear ip ospf process"],["الـ ID شكله؟","زي IPv4"],["ID مكرر؟","مشاكل adjacency"]];window.CARDS_EN=[["Order for picking the ID?","manual, loopback, interface"],["To apply a new ID?","clear ip ospf process"],["What does the ID look like?","like an IPv4 address"],["Duplicate ID?","adjacency problems"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

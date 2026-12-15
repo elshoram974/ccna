@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 69: Passive Interface</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="i-07">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u4">📚 الفهرس</a> ‹ الوحدة 4: <bdi>IP Connectivity</bdi> ‹ <bdi>OSPF</bdi></p><h1><span class="ar">الدرس 69: Passive Interface</span><span class="en" dir="ltr">Lesson 69: Passive Interface</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="why" id="why"><h2><span class="ar">المشكلة</span><span class="en" dir="ltr">The problem</span></h2><div class="ar"><p>الـ interface اللي رايح لـ LAN فيه PCs بس، مفيش فيه راوترات. لو OSPF بعت Hello عليه: بتضيع بنده، وده <b>ثغرة أمان</b> لأن حد ممكن يوصّل راوتر ويبقى neighbor.</p></div><div class="en" dir="ltr"><p>An interface facing a LAN has only PCs, no routers. If OSPF sends Hellos on it, bandwidth is wasted, and it is a <b>security hole</b> because someone could plug in a router and become a neighbor.</p></div></section>
+<section data-sec="cmd" id="cmd"><h2><span class="ar">الحل</span><span class="en" dir="ltr">The fix</span></h2><div class="ar"><pre dir="ltr">R1(config)# router ospf 1
+R1(config-router)# passive-interface gigabitEthernet 0/0</pre><p>الـ interface ده بيفضل <b>معلن</b> في OSPF (الـ LAN متشافة عند الباقي)، لكن مش بيبعت ولا بيستقبل Hello، فمفيش neighbors عليه.</p></div><div class="en" dir="ltr"><pre dir="ltr">R1(config)# router ospf 1
+R1(config-router)# passive-interface gigabitEthernet 0/0</pre><p>That interface is still <b>advertised</b> in OSPF (the others can see the LAN), but it neither sends nor receives Hellos, so no neighbors form on it.</p></div></section>
+<section data-sec="default" id="default"><h2><span class="ar">الطريقة الأسلم</span><span class="en" dir="ltr">The safer way</span></h2><div class="ar"><pre dir="ltr">R1(config-router)# passive-interface default
+R1(config-router)# no passive-interface gigabitEthernet 0/1</pre><p>كل الـ interfaces passive، وتفتح بس اللي رايح لراوتر تاني.</p><p class="tip">لو ما فتحتش الـ uplink، الـ neighbor هيختفي وكل حاجة هتقع.</p></div><div class="en" dir="ltr"><pre dir="ltr">R1(config-router)# passive-interface default
+R1(config-router)# no passive-interface gigabitEthernet 0/1</pre><p>Everything is passive, and you open only the interfaces that face another router.</p><p class="tip">If you forget to open the uplink, the neighbor disappears and everything goes down.</p></div></section>
+<section data-sec="lab" id="lab"><h2><span class="ar">تمرين</span><span class="en" dir="ltr">Exercise</span></h2><div class="ar"><p>✏️ <b>جرّب:</b> ليه الـ passive-interface بيمنع الـ neighbors لكن الـ LAN لسه واصل؟</p><details><summary>الحل</summary><p>لأنه بيوقف الـ Hello بس، والشبكة نفسها لسه متعلنة بالـ <bdi><code>network</code></bdi> command.</p></details></div><div class="en" dir="ltr"><p>✏️ <b>Try it:</b> Why does passive-interface stop neighbors but the LAN is still reachable?</p><details><summary>Answer</summary><p>It only stops the Hellos. The network itself is still advertised by the <bdi><code>network</code></bdi> command.</p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>الـ passive بيوقف؟</b></p><button type="button">الـ Hello</button><button type="button">الإعلان عن الشبكة</button><button type="button">الـ routing table</button><p class="why" hidden>✅ الشبكة بتفضل معلنة.</p></div><div class="quiz"><p><b>LAN فيها PCs بس: الأنسب؟</b></p><button type="button">passive</button><button type="button">hello 1</button><button type="button">priority 255</button><p class="why" hidden>✅ مفيش جيران هناك.</p></div><div class="quiz"><p><b>اتعمل passive على الـ uplink بالغلط؟</b></p><button type="button">الـ neighbor يقع</button><button type="button">مفيش تغيير</button><button type="button">الـ cost يزيد</button><p class="why" hidden>✅ مفيش Hello يعني مفيش adjacency.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>Passive stops?</b></p><button type="button">the Hello</button><button type="button">advertising the network</button><button type="button">the routing table</button><p class="why" hidden>✅ The network stays advertised.</p></div><div class="quiz"><p><b>A LAN with only PCs: the best choice?</b></p><button type="button">passive</button><button type="button">hello 1</button><button type="button">priority 255</button><p class="why" hidden>✅ There are no neighbors there.</p></div><div class="quiz"><p><b>Passive set on the uplink by mistake?</b></p><button type="button">the neighbor drops</button><button type="button">no change</button><button type="button">the cost goes up</button><p class="why" hidden>✅ No Hello means no adjacency.</p></div></div></div>
+<nav class="pages"><a class="prev" href="i-06.html"><small>→ السابق</small><span>الدرس 68: انتخاب DR و BDR</span></a><a class="next" href="i-08.html"><small>التالي ←</small><span>الدرس 70: الـ Reference Bandwidth</span></a></nav>
+</main>
+<script>window.CARDS=[["passive-interface بيعمل؟","يوقف Hello على الـ interface"],["الشبكة لسه معلنة؟","أيوه"],["الكل passive؟","passive-interface default"],["يفتح interface؟","no passive-interface"]];window.CARDS_EN=[["What does passive-interface do?","stops Hellos on the interface"],["Is the network still advertised?","yes"],["Make everything passive?","passive-interface default"],["Open an interface?","no passive-interface"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

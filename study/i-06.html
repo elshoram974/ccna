@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 68: انتخاب DR و BDR</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="i-06">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u4">📚 الفهرس</a> ‹ الوحدة 4: <bdi>IP Connectivity</bdi> ‹ <bdi>OSPF</bdi></p><h1><span class="ar">الدرس 68: انتخاب DR و BDR</span><span class="en" dir="ltr">Lesson 68: DR and BDR Election</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="why" id="why"><h2><span class="ar">ليه DR</span><span class="en" dir="ltr">Why a DR</span></h2><div class="ar"><p>على شبكة Ethernet فيها 8 راوترات، لو كل واحد عمل adjacency مع كل واحد هيبقى زحمة. الحل: راوتر واحد <bdi><code>DR</code></bdi> (<bdi><code>Designated Router</code></bdi>) يستلم من الكل ويوزّع، وواحد احتياطي <bdi><code>BDR</code></bdi>. الباقي <bdi><code>DROther</code></bdi> بيعمل <bdi><code>Full</code></bdi> مع الاتنين بس.</p><p>الـ multicast: <bdi><code>224.0.0.6</code></bdi> للكلام مع DR و BDR، و <bdi><code>224.0.0.5</code></bdi> للكل.</p></div><div class="en" dir="ltr"><p>On an Ethernet segment with 8 routers, if every router formed an adjacency with every other one it would be crowded. The fix: one router is the <bdi><code>DR</code></bdi> (<bdi><code>Designated Router</code></bdi>), it receives from everyone and distributes, and another is the <bdi><code>BDR</code></bdi> as backup. The rest are <bdi><code>DROther</code></bdi> and go <bdi><code>Full</code></bdi> with those two only.</p><p>Multicast: <bdi><code>224.0.0.6</code></bdi> talks to the DR and BDR, <bdi><code>224.0.0.5</code></bdi> talks to everyone.</p></div></section>
+<section data-sec="elect" id="elect"><h2><span class="ar">الانتخاب</span><span class="en" dir="ltr">The election</span></h2><div class="ar"><ol><li>أعلى <bdi><code>priority</code></bdi> على الـ interface (الافتراضي <bdi><code>1</code></bdi>).</li><li>لو اتساووا: أعلى <bdi><code>router ID</code></bdi>.</li></ol><p>الـ priority = <bdi><code>0</code></bdi> يعني الراوتر <b>لا يشترك</b> في الانتخاب خالص.</p><pre dir="ltr">R1(config-if)# ip ospf priority 100
+
+R1# show ip ospf neighbor
+2.2.2.2  1  FULL/DR   ...
+3.3.3.3  1  FULL/BDR  ...</pre></div><div class="en" dir="ltr"><ol><li>The highest <bdi><code>priority</code></bdi> on the interface (default <bdi><code>1</code></bdi>).</li><li>If tied: the highest <bdi><code>router ID</code></bdi>.</li></ol><p>A priority of <bdi><code>0</code></bdi> means the router <b>does not take part</b> in the election at all.</p><pre dir="ltr">R1(config-if)# ip ospf priority 100
+
+R1# show ip ospf neighbor
+2.2.2.2  1  FULL/DR   ...
+3.3.3.3  1  FULL/BDR  ...</pre></div></section>
+<section data-sec="nopre" id="nopre"><h2><span class="ar">مفيش preempt</span><span class="en" dir="ltr">No preempt</span></h2><div class="ar"><p class="tip">الـ DR <b>ما بيتغيرش</b> لو جه راوتر بـ priority أعلى بعد الانتخاب. التغيير يحصل لما الـ DR يقع، أو لما تعمل <bdi><code>clear ip ospf process</code></bdi>.</p><p>والانتخاب بيحصل بس على الـ <bdi><code>multi-access</code></bdi> زي Ethernet. على <bdi><code>point-to-point</code></bdi> مفيش DR.</p></div><div class="en" dir="ltr"><p class="tip">The DR does <b>not</b> change if a router with a higher priority shows up after the election. A change happens when the DR fails, or when you run <bdi><code>clear ip ospf process</code></bdi>.</p><p>Also, the election only happens on <bdi><code>multi-access</code></bdi> networks like Ethernet. On <bdi><code>point-to-point</code></bdi> there is no DR.</p></div></section>
+<section data-sec="lab" id="lab"><h2><span class="ar">تمرين</span><span class="en" dir="ltr">Exercise</span></h2><div class="ar"><p>✏️ <b>جرّب:</b> R1 priority 1 و ID <bdi><code>1.1.1.1</code></bdi>، R2 priority 1 و ID <bdi><code>2.2.2.2</code></bdi>، R3 priority 0. مين DR ومين BDR؟</p><details><summary>الحل</summary><p>R2 الـ DR (أعلى ID)، R1 الـ BDR. R3 مبيشتركش.</p></details></div><div class="en" dir="ltr"><p>✏️ <b>Try it:</b> R1 has priority 1 and ID <bdi><code>1.1.1.1</code></bdi>, R2 has priority 1 and ID <bdi><code>2.2.2.2</code></bdi>, R3 has priority 0. Who is DR and who is BDR?</p><details><summary>Answer</summary><p>R2 is the DR (highest ID), R1 is the BDR. R3 does not take part.</p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>الـ priority الافتراضي؟</b></p><button type="button">1</button><button type="button">0</button><button type="button">100</button><p class="why" hidden>✅ ولو صفر الراوتر ما بيشتركش.</p></div><div class="quiz"><p><b>راوتر بـ priority أعلى جه بعد الانتخاب؟</b></p><button type="button">يفضل DR القديم</button><button type="button">يبقى DR فورًا</button><button type="button">الشبكة تقع</button><p class="why" hidden>✅ مفيش preemption.</p></div><div class="quiz"><p><b>الانتخاب على؟</b></p><button type="button">Ethernet</button><button type="button">point-to-point</button><button type="button">loopback</button><p class="why" hidden>✅ multi-access بس.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>The default priority?</b></p><button type="button">1</button><button type="button">0</button><button type="button">100</button><p class="why" hidden>✅ And at zero the router does not take part.</p></div><div class="quiz"><p><b>A router with a higher priority arrives after the election?</b></p><button type="button">the old DR stays</button><button type="button">it becomes DR at once</button><button type="button">the network goes down</button><p class="why" hidden>✅ There is no preemption.</p></div><div class="quiz"><p><b>The election happens on?</b></p><button type="button">Ethernet</button><button type="button">point-to-point</button><button type="button">loopback</button><p class="why" hidden>✅ multi-access only.</p></div></div></div>
+<nav class="pages"><a class="prev" href="i-05.html"><small>→ السابق</small><span>الدرس 67: الـ OSPF Packets والـ Neighbors</span></a><a class="next" href="i-07.html"><small>التالي ←</small><span>الدرس 69: Passive Interface</span></a></nav>
+</main>
+<script>window.CARDS=[["DR بيتختار بإيه؟","أعلى priority ثم router ID"],["priority 0؟","يطلع من الانتخاب"],["DR multicast؟","224.0.0.6"],["preempt؟","لأ"]];window.CARDS_EN=[["How is the DR chosen?","highest priority, then router ID"],["Priority 0?","leaves the election"],["DR multicast?","224.0.0.6"],["Preempt?","no"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 66: Hello و Dead Interval</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="i-04">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u4">📚 الفهرس</a> ‹ الوحدة 4: <bdi>IP Connectivity</bdi> ‹ <bdi>OSPF</bdi></p><h1><span class="ar">الدرس 66: Hello و Dead Interval</span><span class="en" dir="ltr">Lesson 66: Hello and Dead Interval</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="hello" id="hello"><h2><span class="ar">الـ Hello</span><span class="en" dir="ltr">The Hello</span></h2><div class="ar"><p>كل راوتر OSPF بيبعت <bdi><code>Hello</code></bdi> بشكل دوري على multicast <bdi><code>224.0.0.5</code></bdi> عشان يقول «أنا هنا». الـ <bdi><code>Dead interval</code></bdi> هو الوقت اللي لو معداش فيه Hello من الجار، الراوتر يعتبره مات.</p><table><tr><th>نوع الشبكة</th><th>Hello</th><th>Dead</th></tr><tr><td>Ethernet / point-to-point</td><td>10 ثانية</td><td>40 ثانية</td></tr><tr><td>NBMA (زي Frame Relay)</td><td>30 ثانية</td><td>120 ثانية</td></tr></table><p class="tip">الـ Dead بيبقى افتراضيًا <b>4 أضعاف</b> الـ Hello.</p></div><div class="en" dir="ltr"><p>Every OSPF router sends a <bdi><code>Hello</code></bdi> regularly to the multicast address <bdi><code>224.0.0.5</code></bdi> to say: I am here. The <bdi><code>Dead interval</code></bdi> is how long the router waits without a Hello before it decides the neighbor is gone.</p><table><tr><th>Network type</th><th>Hello</th><th>Dead</th></tr><tr><td>Ethernet / point-to-point</td><td>10 seconds</td><td>40 seconds</td></tr><tr><td>NBMA (like Frame Relay)</td><td>30 seconds</td><td>120 seconds</td></tr></table><p class="tip">The Dead interval is <b>4 times</b> the Hello by default.</p></div></section>
+<section data-sec="match" id="match"><h2><span class="ar">لازم يتطابقوا</span><span class="en" dir="ltr">They must match</span></h2><div class="ar"><p>الراوترين مش هيبقوا neighbors لو الـ <bdi><code>hello</code></bdi> أو الـ <bdi><code>dead</code></bdi> مختلف بينهم. الـ timers دول على الـ interface نفسه:</p><pre dir="ltr">R2(config-if)# ip ospf hello-interval 5
+R2(config-if)# ip ospf dead-interval 15
+
+R2# show ip ospf interface fa1/0</pre></div><div class="en" dir="ltr"><p>Two routers will not become neighbors if their <bdi><code>hello</code></bdi> or <bdi><code>dead</code></bdi> values differ. The timers are set on the interface:</p><pre dir="ltr">R2(config-if)# ip ospf hello-interval 5
+R2(config-if)# ip ospf dead-interval 15
+
+R2# show ip ospf interface fa1/0</pre></div></section>
+<section data-sec="why" id="why"><h2><span class="ar">ليه نغيّرهم</span><span class="en" dir="ltr">Why change them</span></h2><div class="ar"><p>عشان تلاقي العطل أسرع: Hello قصير = الراوتر يكتشف الجار الميت أسرع. الثمن: traffic أكتر وحمل على الـ CPU.</p><p>✏️ <b>جرّب:</b> R1 hello 10 و dead 40، و R2 hello 5 و dead 15. هيبقوا neighbors؟</p><details><summary>الحل</summary><p>لأ. الـ timers لازم يتطابقوا على الطرفين.</p></details></div><div class="en" dir="ltr"><p>To detect failures faster: a short Hello means a dead neighbor is noticed sooner. The price is more traffic and more CPU load.</p><p>✏️ <b>Try it:</b> R1 has hello 10 and dead 40, R2 has hello 5 and dead 15. Will they become neighbors?</p><details><summary>Answer</summary><p>No. The timers must match on both ends.</p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>الـ Dead interval الافتراضي؟</b></p><button type="button">4× الـ Hello</button><button type="button">2× الـ Hello</button><button type="button">مساوي الـ Hello</button><p class="why" hidden>✅ 10 × 4 = 40.</p></div><div class="quiz"><p><b>hello مختلف بين راوترين؟</b></p><button type="button">مفيش adjacency</button><button type="button">تنجح عادي</button><button type="button">تنجح بس بدون routes</button><p class="why" hidden>✅ لازم يتطابقوا.</p></div><div class="quiz"><p><b>الـ Hello بيروح لـ؟</b></p><button type="button">224.0.0.5</button><button type="button">224.0.0.6</button><button type="button">255.255.255.255</button><p class="why" hidden>✅ كل راوترات OSPF.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>The default Dead interval?</b></p><button type="button">4x the Hello</button><button type="button">2x the Hello</button><button type="button">same as the Hello</button><p class="why" hidden>✅ 10 x 4 = 40.</p></div><div class="quiz"><p><b>Different hello between two routers?</b></p><button type="button">no adjacency</button><button type="button">works normally</button><button type="button">works but no routes</button><p class="why" hidden>✅ They must match.</p></div><div class="quiz"><p><b>The Hello goes to?</b></p><button type="button">224.0.0.5</button><button type="button">224.0.0.6</button><button type="button">255.255.255.255</button><p class="why" hidden>✅ All OSPF routers.</p></div></div></div>
+<nav class="pages"><a class="prev" href="i-03.html"><small>→ السابق</small><span>الدرس 65: الـ OSPF Router ID</span></a><a class="next" href="i-05.html"><small>التالي ←</small><span>الدرس 67: الـ OSPF Packets والـ Neighbors</span></a></nav>
+</main>
+<script>window.CARDS=[["الـ Hello الافتراضي؟","10 ثواني"],["الـ Dead الافتراضي؟","40 ثانية"],["multicast الـ OSPF؟","224.0.0.5"],["الـ timers مختلفة؟","مفيش neighbor"]];window.CARDS_EN=[["Default Hello?","10 seconds"],["Default Dead?","40 seconds"],["OSPF multicast?","224.0.0.5"],["Different timers?","no neighbor"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 64: إعداد OSPF الأساسي</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="i-02">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u4">📚 الفهرس</a> ‹ الوحدة 4: <bdi>IP Connectivity</bdi> ‹ <bdi>OSPF</bdi></p><h1><span class="ar">الدرس 64: إعداد OSPF الأساسي</span><span class="en" dir="ltr">Lesson 64: Basic OSPF Configuration</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="cmd" id="cmd"><h2><span class="ar">الأوامر</span><span class="en" dir="ltr">The commands</span></h2><div class="ar"><p>الإعداد خطوتين: ادخل الـ process، وبعدين قول أنهي شبكات تشترك.</p><pre dir="ltr">R2(config)# router ospf 1
+R2(config-router)# network 192.168.23.0 0.0.0.255 area 0</pre><table><tr><th>الجزء</th><th>معناه</th></tr><tr><td><bdi><code>ospf 1</code></bdi></td><td>رقم الـ process. محلي، مش لازم يتطابق مع الجيران.</td></tr><tr><td><bdi><code>192.168.23.0</code></bdi></td><td>الشبكة</td></tr><tr><td><bdi><code>0.0.0.255</code></bdi></td><td>الـ <bdi><code>wildcard mask</code></bdi> (عكس الـ subnet mask)</td></tr><tr><td><bdi><code>area 0</code></bdi></td><td>رقم الـ area</td></tr></table><p class="tip">الـ <bdi><code>network</code></bdi> بيعمل حاجتين: يشغّل OSPF على أي interface داخل المدى ده، وبيعلن الشبكة.</p></div><div class="en" dir="ltr"><p>Two steps: enter the process, then say which networks take part.</p><pre dir="ltr">R2(config)# router ospf 1
+R2(config-router)# network 192.168.23.0 0.0.0.255 area 0</pre><table><tr><th>Part</th><th>Meaning</th></tr><tr><td><bdi><code>ospf 1</code></bdi></td><td>the process number. Local only, no need to match the neighbors.</td></tr><tr><td><bdi><code>192.168.23.0</code></bdi></td><td>the network</td></tr><tr><td><bdi><code>0.0.0.255</code></bdi></td><td>the <bdi><code>wildcard mask</code></bdi> (the reverse of a subnet mask)</td></tr><tr><td><bdi><code>area 0</code></bdi></td><td>the area number</td></tr></table><p class="tip"><bdi><code>network</code></bdi> does two things: it turns OSPF on for any interface inside that range, and it advertises the network.</p></div></section>
+<section data-sec="verify" id="verify"><h2><span class="ar">التأكد</span><span class="en" dir="ltr">Verifying</span></h2><div class="ar"><pre dir="ltr">R3# show ip ospf neighbor
+Neighbor ID  Pri  State     Dead Time  Address        Interface
+192.168.23.2   1  FULL/BDR  00:00:36   192.168.23.2   Fa0/0
+
+R2# show ip route ospf
+O  192.168.13.0/24 [110/2] via 192.168.23.3, Fa1/0</pre><p><bdi><code>FULL</code></bdi> يعني الراوتر خلّص تبادل المعلومات. الـ <bdi><code>O</code></bdi> يعني اتعلّم من OSPF، و <bdi><code>110</code></bdi> الـ AD، و <bdi><code>2</code></bdi> الـ cost.</p><ul><li><bdi><code>show ip ospf neighbor</code></bdi></li><li><bdi><code>show ip protocols</code></bdi></li><li><bdi><code>show ip ospf interface</code></bdi></li></ul></div><div class="en" dir="ltr"><pre dir="ltr">R3# show ip ospf neighbor
+Neighbor ID  Pri  State     Dead Time  Address        Interface
+192.168.23.2   1  FULL/BDR  00:00:36   192.168.23.2   Fa0/0
+
+R2# show ip route ospf
+O  192.168.13.0/24 [110/2] via 192.168.23.3, Fa1/0</pre><p><bdi><code>FULL</code></bdi> means the routers finished exchanging information. <bdi><code>O</code></bdi> means learned from OSPF, <bdi><code>110</code></bdi> is the AD and <bdi><code>2</code></bdi> is the cost.</p><ul><li><bdi><code>show ip ospf neighbor</code></bdi></li><li><bdi><code>show ip protocols</code></bdi></li><li><bdi><code>show ip ospf interface</code></bdi></li></ul></div></section>
+<section data-sec="cost" id="cost"><h2><span class="ar">الـ Cost بيتحسب إزاي</span><span class="en" dir="ltr">How the cost is calculated</span></h2><div class="ar"><p><bdi><code>FastEthernet</code></bdi> الـ cost بتاعه <bdi><code>1</code></bdi>، و <bdi><code>Ethernet</code></bdi> <bdi><code>10</code></bdi>. الراوتر يجمع الـ cost كل الـ interfaces في الطريق.</p><table><tr><th>الطريق</th><th>الحساب</th><th>المجموع</th></tr><tr><td>من R2 عبر R3</td><td>1 + 1</td><td>2</td></tr><tr><td>من R2 عبر R1</td><td>10 + 1</td><td>11</td></tr></table><p>لو عايز تغيّر الطريق من غير ما تقفل لينك:</p><pre dir="ltr">R2(config)# interface fa1/0
+R2(config-if)# ip ospf cost 50</pre></div><div class="en" dir="ltr"><p><bdi><code>FastEthernet</code></bdi> has a cost of <bdi><code>1</code></bdi>, <bdi><code>Ethernet</code></bdi> has <bdi><code>10</code></bdi>. The router adds up the cost of every interface on the path.</p><table><tr><th>Path</th><th>Calculation</th><th>Total</th></tr><tr><td>R2 via R3</td><td>1 + 1</td><td>2</td></tr><tr><td>R2 via R1</td><td>10 + 1</td><td>11</td></tr></table><p>To change the path without shutting a link:</p><pre dir="ltr">R2(config)# interface fa1/0
+R2(config-if)# ip ospf cost 50</pre></div></section>
+<section data-sec="lab" id="lab"><h2><span class="ar">تمرين</span><span class="en" dir="ltr">Exercise</span></h2><div class="ar"><p>✏️ <b>جرّب:</b> راوتر عنده <bdi><code>10.1.1.0/24</code></bdi> على <bdi><code>Gi0/0</code></bdi> وعايز يعلنها في area 0. اكتب الأمر.</p><details><summary>الحل</summary><p><bdi><code>router ospf 1</code></bdi> وبعدين <bdi><code>network 10.1.1.0 0.0.0.255 area 0</code></bdi>.</p></details></div><div class="en" dir="ltr"><p>✏️ <b>Try it:</b> A router has <bdi><code>10.1.1.0/24</code></bdi> on <bdi><code>Gi0/0</code></bdi> and wants to advertise it in area 0. Write the command.</p><details><summary>Answer</summary><p><bdi><code>router ospf 1</code></bdi>, then <bdi><code>network 10.1.1.0 0.0.0.255 area 0</code></bdi>.</p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>الـ process id لازم يتطابق مع الجيران؟</b></p><button type="button">لأ</button><button type="button">أيوه</button><button type="button">في الـ area 0 بس</button><p class="why" hidden>✅ ده رقم محلي.</p></div><div class="quiz"><p><b>الـ network 10.0.0.0 0.0.0.255 معناه؟</b></p><button type="button">wildcard</button><button type="button">subnet mask</button><button type="button">AD</button><p class="why" hidden>✅ 0.0.0.255 هو عكس 255.255.255.0.</p></div><div class="quiz"><p><b>الـ AD بتاع OSPF؟</b></p><button type="button">110</button><button type="button">90</button><button type="button">120</button><p class="why" hidden>✅ ومنه O [110/cost].</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>Must the process id match the neighbors?</b></p><button type="button">No</button><button type="button">Yes</button><button type="button">Only in area 0</button><p class="why" hidden>✅ It is a local number.</p></div><div class="quiz"><p><b>network 10.0.0.0 0.0.0.255 uses a?</b></p><button type="button">wildcard</button><button type="button">subnet mask</button><button type="button">AD</button><p class="why" hidden>✅ 0.0.0.255 is the reverse of 255.255.255.0.</p></div><div class="quiz"><p><b>The AD of OSPF?</b></p><button type="button">110</button><button type="button">90</button><button type="button">120</button><p class="why" hidden>✅ That is where O [110/cost] comes from.</p></div></div></div>
+<nav class="pages"><a class="prev" href="i-01.html"><small>→ السابق</small><span>الدرس 63: مقدمة في OSPF</span></a><a class="next" href="i-03.html"><small>التالي ←</small><span>الدرس 65: الـ OSPF Router ID</span></a></nav>
+</main>
+<script>window.CARDS=[["أمر تشغيل OSPF؟","router ospf <id>"],["الـ wildcard لـ /24؟","0.0.0.255"],["الحالة المطلوبة؟","FULL"],["تغيير الـ cost؟","ip ospf cost"],["رمز OSPF في الجدول؟","O"]];window.CARDS_EN=[["Command to start OSPF?","router ospf <id>"],["Wildcard for /24?","0.0.0.255"],["The state you want?","FULL"],["Change the cost?","ip ospf cost"],["OSPF code in the table?","O"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

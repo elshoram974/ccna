@@ -12,6 +12,7 @@
 <main>
 <p class="crumb nohl"><a href="index.html#u5">📚 الفهرس</a> ‹ الوحدة 5: <bdi>IP Services</bdi> ‹ <bdi>DHCP</bdi></p><h1><span class="ar">الدرس 78: الراوتر كـ DHCP Client</span><span class="en" dir="ltr">Lesson 78: A Router as a DHCP Client</span></h1>
 <p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="simple" id="simple"><h2><span class="ar">🧸 بالبسيط</span><span class="en" dir="ltr">🧸 In simple words</span></h2><div class="ar"><p>راوتر البيت عنده ISP هو اللي يدّيه عنوان، زي ما أنت بتاخد IP من الـ DHCP. <b>تفتكر:</b> <bdi><code>ip address dhcp</code></bdi>.</p></div><div class="en" dir="ltr"><p>The home router gets its address from the ISP, just like your PC gets one from DHCP. <b>Remember:</b> <bdi><code>ip address dhcp</code></bdi>.</p></div></section>
 <section data-sec="why" id="why"><h2><span class="ar">الحالة</span><span class="en" dir="ltr">The case</span></h2><div class="ar"><p>أحيانًا الراوتر نفسه يحتاج عنوان من الـ ISP، زي راوتر البيت اللي بياخد IP من مزوّد الإنترنت.</p></div><div class="en" dir="ltr"><p>Sometimes the router itself needs an address from the ISP, like a home router that gets its IP from the internet provider.</p></div></section>
 <section data-sec="cfg" id="cfg"><h2><span class="ar">الإعداد</span><span class="en" dir="ltr">Configuration</span></h2><div class="ar"><pre dir="ltr">R1(config)# interface gigabitEthernet 0/1
 R1(config-if)# ip address dhcp

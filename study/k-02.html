@@ -12,6 +12,7 @@
 <main>
 <p class="crumb nohl"><a href="index.html#u5">📚 الفهرس</a> ‹ الوحدة 5: <bdi>IP Services</bdi> ‹ <bdi>NAT</bdi></p><h1><span class="ar">الدرس 83: Static NAT</span><span class="en" dir="ltr">Lesson 83: Static NAT</span></h1>
 <p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="simple" id="simple"><h2><span class="ar">🧸 بالبسيط</span><span class="en" dir="ltr">🧸 In simple words</span></h2><div class="ar"><p>زي رقم تليفون مخصوص لمدير معيّن: ثابت ودايمًا نفس الشخص. <b>تفتكر:</b> static = واحد لواحد، وعلّم inside و outside.</p></div><div class="en" dir="ltr"><p>It is like a direct phone number for one manager: fixed, always the same person. <b>Remember:</b> static = one to one, and mark inside and outside.</p></div></section>
 <section data-sec="when" id="when"><h2><span class="ar">امتى</span><span class="en" dir="ltr">When</span></h2><div class="ar"><p>لما سيرفر داخلي (web مثلًا) لازم <b>الإنترنت يوصله</b> على عنوان عام ثابت.</p></div><div class="en" dir="ltr"><p>When an internal server (a web server, say) must be <b>reachable from the Internet</b> on a fixed public address.</p></div></section>
 <section data-sec="cfg" id="cfg"><h2><span class="ar">الإعداد</span><span class="en" dir="ltr">Configuration</span></h2><div class="ar"><pre dir="ltr">R1(config)# ip nat inside source static 192.168.1.10 203.0.113.10
 R1(config)# interface g0/0

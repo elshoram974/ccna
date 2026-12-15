@@ -12,6 +12,7 @@
 <main>
 <p class="crumb nohl"><a href="index.html#u8">📚 الفهرس</a> ‹ الوحدة 8: <bdi>Network Management</bdi></p><h1><span class="ar">الدرس 126: إعداد SSH</span><span class="en" dir="ltr">Lesson 126: SSH Configuration</span></h1>
 <p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="simple" id="simple"><h2><span class="ar">🧸 بالبسيط</span><span class="en" dir="ltr">🧸 In simple words</span></h2><div class="ar"><p>SSH زي نفس المكالمة بس بكود سري. <b>تفتكر:</b> hostname + domain-name + crypto key.</p></div><div class="en" dir="ltr"><p>SSH is the same call but in a secret code. <b>Remember:</b> hostname + domain-name + crypto key.</p></div></section>
 <section data-sec="what" id="what"><h2><span class="ar">الفكرة</span><span class="en" dir="ltr">The idea</span></h2><div class="ar"><p><bdi><code>SSH</code></bdi> بديل Telnet <b>مشفّر</b>، بيشتغل على <bdi><code>TCP 22</code></bdi>. محتاج الجهاز يكون عنده اسم ودومين ومفتاح RSA.</p></div><div class="en" dir="ltr"><p><bdi><code>SSH</code></bdi> is the <b>encrypted</b> replacement for Telnet, on <bdi><code>TCP 22</code></bdi>. The device needs a name, a domain and an RSA key.</p></div></section>
 <section data-sec="cfg" id="cfg"><h2><span class="ar">الإعداد</span><span class="en" dir="ltr">Configuration</span></h2><div class="ar"><pre dir="ltr">R1(config)# hostname R1
 R1(config)# ip domain-name example.com

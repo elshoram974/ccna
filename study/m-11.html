@@ -12,6 +12,7 @@
 <main>
 <p class="crumb nohl"><a href="index.html#u7">📚 الفهرس</a> ‹ الوحدة 7: <bdi>Security Fundamentals</bdi> ‹ <bdi>AAA, Layer 2 security and VPN</bdi></p><h1><span class="ar">الدرس 117: AAA Authentication على الراوتر</span><span class="en" dir="ltr">Lesson 117: AAA Authentication on a Router</span></h1>
 <p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="simple" id="simple"><h2><span class="ar">🧸 بالبسيط</span><span class="en" dir="ltr">🧸 In simple words</span></h2><div class="ar"><p>بتخلي الراوتر يسأل سيرفر «ده مسموح له؟» بدل ما يحفظ كل الباسوردات. <b>تفتكر:</b> حط <bdi><code>local</code></bdi> كـ fallback.</p></div><div class="en" dir="ltr"><p>You make the router ask a server "is this person allowed?" instead of storing every password. <b>Remember:</b> keep <bdi><code>local</code></bdi> as a fallback.</p></div></section>
 <section data-sec="local" id="local"><h2><span class="ar">بالـ local database</span><span class="en" dir="ltr">With the local database</span></h2><div class="ar"><pre dir="ltr">R1(config)# username admin secret MyPass1
 R1(config)# aaa new-model
 R1(config)# aaa authentication login default local

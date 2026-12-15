@@ -12,6 +12,7 @@
 <main>
 <p class="crumb nohl"><a href="index.html#u5">📚 الفهرس</a> ‹ الوحدة 5: <bdi>IP Services</bdi> ‹ <bdi>DHCP</bdi></p><h1><span class="ar">الدرس 76: إعداد DHCP Server على Cisco</span><span class="en" dir="ltr">Lesson 76: DHCP Server on Cisco</span></h1>
 <p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="simple" id="simple"><h2><span class="ar">🧸 بالبسيط</span><span class="en" dir="ltr">🧸 In simple words</span></h2><div class="ar"><p>بتجهّز للموظف قايمة أوض متاحة، وبتستثني الأوض المحجوزة (الـ gateway). <b>تفتكر:</b> <bdi><code>excluded-address</code></bdi> الأول، وبعدين <bdi><code>ip dhcp pool</code></bdi>.</p></div><div class="en" dir="ltr"><p>You prepare a list of free rooms for the receptionist, and skip the reserved ones (the gateway). <b>Remember:</b> <bdi><code>excluded-address</code></bdi> first, then <bdi><code>ip dhcp pool</code></bdi>.</p></div></section>
 <section data-sec="cfg" id="cfg"><h2><span class="ar">الإعداد</span><span class="en" dir="ltr">Configuration</span></h2><div class="ar"><pre dir="ltr">R1(config)# ip dhcp excluded-address 192.168.1.1 192.168.1.10
 R1(config)# ip dhcp pool LAN
 R1(dhcp-config)# network 192.168.1.0 255.255.255.0

@@ -12,6 +12,7 @@
 <main>
 <p class="crumb nohl"><a href="index.html#u6">📚 الفهرس</a> ‹ الوحدة 6: <bdi>IPv6</bdi></p><h1><span class="ar">الدرس 98: إزاي تلاقي الـ Prefix</span><span class="en" dir="ltr">Lesson 98: Finding the Prefix</span></h1>
 <p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="simple" id="simple"><h2><span class="ar">🧸 بالبسيط</span><span class="en" dir="ltr">🧸 In simple words</span></h2><div class="ar"><p>الـ /64 زي العنوان: أول نص هو الشارع (الشبكة)، وتاني نص رقم البيت (الجهاز). <b>تفتكر:</b> صفّر الباقي بعد الـ bits المطلوبة.</p></div><div class="en" dir="ltr"><p>A /64 is like an address: the first half is the street (network), the second half is the house number (device). <b>Remember:</b> zero the rest after the bits you need.</p></div></section>
 <section data-sec="what" id="what"><h2><span class="ar">الـ prefix</span><span class="en" dir="ltr">The prefix</span></h2><div class="ar"><p>الـ <bdi><code>/64</code></bdi> معناها: أول 64 bit هما <b>الشبكة</b>، وآخر 64 هما الجهاز. تقريبًا كل الـ LANs <bdi><code>/64</code></bdi>.</p><pre dir="ltr">2001:db8:abcd:12:3456:789a:bcde:f012 /64
 |---- network (64) ----|---- host (64) ----|</pre></div><div class="en" dir="ltr"><p><bdi><code>/64</code></bdi> means the first 64 bits are the <b>network</b> and the last 64 are the device. Almost every LAN is a <bdi><code>/64</code></bdi>.</p><pre dir="ltr">2001:db8:abcd:12:3456:789a:bcde:f012 /64
 |---- network (64) ----|---- host (64) ----|</pre></div></section>

@@ -12,6 +12,7 @@
 <main>
 <p class="crumb nohl"><a href="index.html#u7">📚 الفهرس</a> ‹ الوحدة 7: <bdi>Security Fundamentals</bdi> ‹ <bdi>AAA, Layer 2 security and VPN</bdi></p><h1><span class="ar">الدرس 118: AAA على السويتش و 802.1X</span><span class="en" dir="ltr">Lesson 118: AAA on a Switch and 802.1X</span></h1>
 <p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="simple" id="simple"><h2><span class="ar">🧸 بالبسيط</span><span class="en" dir="ltr">🧸 In simple words</span></h2><div class="ar"><p>802.1X زي دخول بالبطاقة: البورت مقفول لحد ما الجهاز يثبت هويته. <b>تفتكر:</b> قبل الإثبات يعدّي EAPOL بس.</p></div><div class="en" dir="ltr"><p>802.1X is like entering with a badge: the port stays closed until the device proves who it is. <b>Remember:</b> before that only EAPOL passes.</p></div></section>
 <section data-sec="login" id="login"><h2><span class="ar">الدخول للسويتش</span><span class="en" dir="ltr">Logging in to the switch</span></h2><div class="ar"><p>نفس الراوتر: <bdi><code>aaa new-model</code></bdi> و <bdi><code>aaa authentication login default group radius local</code></bdi>.</p></div><div class="en" dir="ltr"><p>Same as the router: <bdi><code>aaa new-model</code></bdi> and <bdi><code>aaa authentication login default group radius local</code></bdi>.</p></div></section>
 <section data-sec="dot1x" id="dot1x"><h2><span class="ar">إعداد 802.1X على البورتات</span><span class="en" dir="ltr">802.1X on the ports</span></h2><div class="ar"><pre dir="ltr">SW1(config)# aaa new-model
 SW1(config)# radius server RAD1

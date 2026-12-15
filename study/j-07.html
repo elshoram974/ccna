@@ -12,6 +12,7 @@
 <main>
 <p class="crumb nohl"><a href="index.html#u5">📚 الفهرس</a> ‹ الوحدة 5: <bdi>IP Services</bdi> ‹ <bdi>SNMP</bdi></p><h1><span class="ar">الدرس 80: إعداد SNMPv2</span><span class="en" dir="ltr">Lesson 80: SNMPv2 Configuration</span></h1>
 <p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="simple" id="simple"><h2><span class="ar">🧸 بالبسيط</span><span class="en" dir="ltr">🧸 In simple words</span></h2><div class="ar"><p>الـ community string زي كلمة سر بسيطة على الكاميرا: <bdi><code>ro</code></bdi> تتفرج بس، <bdi><code>rw</code></bdi> تغيّر الإعدادات. <b>تفتكر:</b> v2 بيبعتها بنص مكشوف.</p></div><div class="en" dir="ltr"><p>The community string is like a simple password on the camera: <bdi><code>ro</code></bdi> lets you only watch, <bdi><code>rw</code></bdi> lets you change settings. <b>Remember:</b> v2 sends it in clear text.</p></div></section>
 <section data-sec="cfg" id="cfg"><h2><span class="ar">الإعداد</span><span class="en" dir="ltr">Configuration</span></h2><div class="ar"><pre dir="ltr">R1(config)# snmp-server community SECRET1 ro
 R1(config)# snmp-server community SECRET2 rw
 R1(config)# snmp-server host 192.168.1.100 version 2c SECRET1

@@ -12,6 +12,7 @@
 <main>
 <p class="crumb nohl"><a href="index.html#u7">📚 الفهرس</a> ‹ الوحدة 7: <bdi>Security Fundamentals</bdi> ‹ <bdi>AAA, Layer 2 security and VPN</bdi></p><h1><span class="ar">الدرس 112: Port Security</span><span class="en" dir="ltr">Lesson 112: Port Security</span></h1>
 <p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="simple" id="simple"><h2><span class="ar">🧸 بالبسيط</span><span class="en" dir="ltr">🧸 In simple words</span></h2><div class="ar"><p>زي أوضة مفتاحها لـ 2 أشخاص بس. لو دخل غريب، الباب يقفل. <b>تفتكر:</b> الـ violation الافتراضي shutdown.</p></div><div class="en" dir="ltr"><p>It is like a room whose key is for 2 people only. If a stranger comes in, the door locks. <b>Remember:</b> the default violation is shutdown.</p></div></section>
 <section data-sec="what" id="what"><h2><span class="ar">الفكرة</span><span class="en" dir="ltr">The idea</span></h2><div class="ar"><p>الـ <bdi><code>port-security</code></bdi> بيحدد <b>مين يقدر يستخدم</b> البورت: عدد معين من الـ MAC addresses. حد جاب جهاز غريب: البورت يتصرف.</p></div><div class="en" dir="ltr"><p><bdi><code>port-security</code></bdi> decides <b>who may use</b> the port: a set number of MAC addresses. If someone plugs in an unknown device, the port reacts.</p></div></section>
 <section data-sec="cfg" id="cfg"><h2><span class="ar">الإعداد</span><span class="en" dir="ltr">Configuration</span></h2><div class="ar"><pre dir="ltr">SW1(config)# interface fa0/1
 SW1(config-if)# switchport mode access

@@ -12,6 +12,7 @@
 <main>
 <p class="crumb nohl"><a href="index.html#u6">📚 الفهرس</a> ‹ الوحدة 6: <bdi>IPv6</bdi></p><h1><span class="ar">الدرس 99: الـ EUI-64</span><span class="en" dir="ltr">Lesson 99: EUI-64</span></h1>
 <p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="simple" id="simple"><h2><span class="ar">🧸 بالبسيط</span><span class="en" dir="ltr">🧸 In simple words</span></h2><div class="ar"><p>الجهاز يبني رقم بيته من رقم الـ MAC بتاعه، زي ما تعمل رقم من رقم الشاسيه. <b>تفتكر:</b> حط FFFE في النص واقلب الـ bit السابع.</p></div><div class="en" dir="ltr"><p>The device builds its house number from its MAC, like making a number from a chassis number. <b>Remember:</b> put FFFE in the middle and flip the seventh bit.</p></div></section>
 <section data-sec="what" id="what"><h2><span class="ar">الفكرة</span><span class="en" dir="ltr">The idea</span></h2><div class="ar"><p>الجهاز يبني الـ 64 bit الأخيرة من الـ <b>MAC address</b> تلقائي: ده <bdi><code>EUI-64</code></bdi>.</p></div><div class="en" dir="ltr"><p>The device builds the last 64 bits from the <b>MAC address</b> automatically. That is <bdi><code>EUI-64</code></bdi>.</p></div></section>
 <section data-sec="steps" id="steps"><h2><span class="ar">الخطوات</span><span class="en" dir="ltr">The steps</span></h2><div class="ar"><ol><li>قسّم الـ MAC نصين.</li><li>حط <bdi><code>FF:FE</code></bdi> في النص.</li><li>اقلب الـ bit السابع (الـ <bdi><code>U/L bit</code></bdi>) في أول byte.</li></ol><pre dir="ltr">MAC:   0050.56AB.CDEF
 1) 00:50:56 | AB:CD:EF

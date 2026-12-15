@@ -12,6 +12,7 @@
 <main>
 <p class="crumb nohl"><a href="index.html#u7">📚 الفهرس</a> ‹ الوحدة 7: <bdi>Security Fundamentals</bdi> ‹ <bdi>Access Lists</bdi></p><h1><span class="ar">الدرس 111: Time-Based ACL</span><span class="en" dir="ltr">Lesson 111: Time-Based ACL</span></h1>
 <p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="simple" id="simple"><h2><span class="ar">🧸 بالبسيط</span><span class="en" dir="ltr">🧸 In simple words</span></h2><div class="ar"><p>زي ما الحارس يسمح بالزوار بس في ساعات العمل. <b>تفتكر:</b> ساعة الراوتر لازم تكون صح (NTP).</p></div><div class="en" dir="ltr"><p>It is like a guard who lets visitors in only during working hours. <b>Remember:</b> the router clock must be right (NTP).</p></div></section>
 <section data-sec="what" id="what"><h2><span class="ar">الفكرة</span><span class="en" dir="ltr">The idea</span></h2><div class="ar"><p>ACL بيشتغل في <b>أوقات معينة</b> بس: مثلًا يمنع الـ social media في ساعات الشغل.</p></div><div class="en" dir="ltr"><p>An ACL that works <b>only at certain times</b>: for example, block social media during working hours.</p></div></section>
 <section data-sec="cfg" id="cfg"><h2><span class="ar">الإعداد</span><span class="en" dir="ltr">Configuration</span></h2><div class="ar"><pre dir="ltr">R1(config)# time-range WORKHOURS
 R1(config-time-range)# periodic weekdays 8:00 to 17:00

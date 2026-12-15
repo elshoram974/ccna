@@ -80,9 +80,10 @@ const pages = [
   },
 ];
 
+if (fs.existsSync(out('content-0.js'))) pages.unshift(...require('./content-0.js')(helpers)); // Introduction comes first
 for (const x of 'abcdefghijklmnopqrstuvwxyz') if (fs.existsSync(out('content-' + x + '.js'))) pages.push(...require('./content-' + x + '.js')(helpers));
 // first page of each chapter (PDF folder): 'unit: chapter'. Chapter names match course.json.
-const units = { '01-1': 'الوحدة 2: Network Fundamentals', 'u3-01': 'الوحدة 3: LAN', 'v-01': 'الوحدة 3: VLANs and Trunks', 's-01a': 'الوحدة 3: Spanning-Tree', 'w-01a': 'الوحدة 3: Wireless', 'g-01': 'الوحدة 4: Introduction', 'g-05': 'الوحدة 4: IPv4 Subnetting', 'h-01': 'الوحدة 4: Routing', 'i-01': 'الوحدة 4: OSPF', 'j-01': 'الوحدة 4: Gateway Redundancy', 'j-02': 'الوحدة 5: DHCP', 'j-06': 'الوحدة 5: SNMP', 'k-01': 'الوحدة 5: NAT', 'k-06': 'الوحدة 5: Quality of Service (QoS)', 'l-01': 'الوحدة 6: IPv6', 'm-01': 'الوحدة 7: Access Lists', 'm-06': 'الوحدة 7: AAA, Layer 2 security and VPN', 'n-01': 'الوحدة 8: Network Management' };
+const units = { '00-1': 'الوحدة 1: Introduction', '01-1': 'الوحدة 2: Network Fundamentals', 'u3-01': 'الوحدة 3: LAN', 'v-01': 'الوحدة 3: VLANs and Trunks', 's-01a': 'الوحدة 3: Spanning-Tree', 'w-01a': 'الوحدة 3: Wireless', 'g-01': 'الوحدة 4: Introduction', 'g-05': 'الوحدة 4: IPv4 Subnetting', 'h-01': 'الوحدة 4: Routing', 'i-01': 'الوحدة 4: OSPF', 'j-01': 'الوحدة 4: Gateway Redundancy', 'j-02': 'الوحدة 5: DHCP', 'j-06': 'الوحدة 5: SNMP', 'k-01': 'الوحدة 5: NAT', 'k-06': 'الوحدة 5: Quality of Service (QoS)', 'l-01': 'الوحدة 6: IPv6', 'm-01': 'الوحدة 7: Access Lists', 'm-06': 'الوحدة 7: AAA, Layer 2 security and VPN', 'n-01': 'الوحدة 8: Network Management', 'o-01': 'الوحدة 9: Network Design', 'o-03': 'الوحدة 10: Automation and Programmability', 'o-10': 'الوحدة 11: Cloud Computing' };
 const exams = require('./content-exams.js');
 
 const shell = (page, title, body, extra = '') => `<!doctype html>
@@ -106,7 +107,7 @@ ${extra}<script src="terms.js"></script>
 `;
 
 // English text, keyed by page or exam id; pages without it stay Arabic only
-const en = Object.assign({}, ...'abcdefghijklmnopqrstuvwxyz'.split('').filter(x => fs.existsSync(out('en-' + x + '.js'))).map(x => require('./en-' + x + '.js')({ ...helpers, stack, wrap })));
+const en = Object.assign({}, ...'0abcdefghijklmnopqrstuvwxyz'.split('').filter(x => fs.existsSync(out('en-' + x + '.js'))).map(x => require('./en-' + x + '.js')({ ...helpers, stack, wrap })));
 for (const p of pages) if (en[p.id]) for (const [id] of p.secs) if (!en[p.id].secs[id]) throw new Error('no English for ' + p.id + '#' + id);
 const two = (tag, a, b) => b ? `<${tag} class="ar">${a}</${tag}><${tag} class="en" dir="ltr">${b}</${tag}>` : a;
 const quizHtml = list => list.map(([q, o, why]) => `<div class="quiz"><p><b>${q}</b></p>${o.map(x => `<button type="button">${x}</button>`).join('')}<p class="why" hidden>✅ ${why}</p></div>`).join('');

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 137: مقدمة في REST API</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="o-07">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u10">📚 الفهرس</a> ‹ الوحدة 10: <bdi>Automation and Programmability</bdi></p><h1><span class="ar">الدرس 137: مقدمة في REST API</span><span class="en" dir="ltr">Lesson 137: Introduction to REST APIs</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="what" id="what"><h2><span class="ar">الفكرة</span><span class="en" dir="ltr">The idea</span></h2><div class="ar"><p>الـ <bdi><code>REST API</code></bdi> بيخلّي برنامج يكلّم نظام (controller أو جهاز) عبر <bdi><code>HTTP</code></bdi>، وبيتبادلوا داتا بصيغة JSON.</p></div><div class="en" dir="ltr"><p>A <bdi><code>REST API</code></bdi> lets a program talk to a system (a controller or a device) over <bdi><code>HTTP</code></bdi>, exchanging data in JSON.</p></div></section>
+<section data-sec="methods" id="methods"><h2><span class="ar">الـ HTTP Methods</span><span class="en" dir="ltr">The HTTP methods</span></h2><div class="ar"><table><tr><th>الـ method</th><th>CRUD</th><th>بيعمل إيه</th></tr><tr><td><bdi><code>GET</code></bdi></td><td>Read</td><td>اقرا</td></tr><tr><td><bdi><code>POST</code></bdi></td><td>Create</td><td>اعمل جديد</td></tr><tr><td><bdi><code>PUT</code></bdi></td><td>Update</td><td>استبدل كامل</td></tr><tr><td><bdi><code>PATCH</code></bdi></td><td>Update</td><td>عدّل جزء</td></tr><tr><td><bdi><code>DELETE</code></bdi></td><td>Delete</td><td>امسح</td></tr></table></div><div class="en" dir="ltr"><table><tr><th>Method</th><th>CRUD</th><th>What it does</th></tr><tr><td><bdi><code>GET</code></bdi></td><td>Read</td><td>read</td></tr><tr><td><bdi><code>POST</code></bdi></td><td>Create</td><td>create something new</td></tr><tr><td><bdi><code>PUT</code></bdi></td><td>Update</td><td>replace completely</td></tr><tr><td><bdi><code>PATCH</code></bdi></td><td>Update</td><td>change a part</td></tr><tr><td><bdi><code>DELETE</code></bdi></td><td>Delete</td><td>remove</td></tr></table></div></section>
+<section data-sec="codes" id="codes"><h2><span class="ar">أكواد الرد</span><span class="en" dir="ltr">Response codes</span></h2><div class="ar"><table><tr><th>الكود</th><th>معناه</th></tr><tr><td><bdi><code>200</code></bdi></td><td>تمام</td></tr><tr><td><bdi><code>201</code></bdi></td><td>اتعمل</td></tr><tr><td><bdi><code>204</code></bdi></td><td>تمام من غير محتوى</td></tr><tr><td><bdi><code>400</code></bdi></td><td>طلب غلط</td></tr><tr><td><bdi><code>401</code></bdi></td><td>مش مسجّل دخول</td></tr><tr><td><bdi><code>403</code></bdi></td><td>مفيش صلاحية</td></tr><tr><td><bdi><code>404</code></bdi></td><td>مش موجود</td></tr><tr><td><bdi><code>500</code></bdi></td><td>عطل في السيرفر</td></tr></table><p class="tip"><bdi><code>2xx</code></bdi> نجاح، <bdi><code>4xx</code></bdi> غلطتك، <bdi><code>5xx</code></bdi> غلطة السيرفر.</p></div><div class="en" dir="ltr"><table><tr><th>Code</th><th>Meaning</th></tr><tr><td><bdi><code>200</code></bdi></td><td>OK</td></tr><tr><td><bdi><code>201</code></bdi></td><td>created</td></tr><tr><td><bdi><code>204</code></bdi></td><td>OK with no content</td></tr><tr><td><bdi><code>400</code></bdi></td><td>bad request</td></tr><tr><td><bdi><code>401</code></bdi></td><td>not logged in</td></tr><tr><td><bdi><code>403</code></bdi></td><td>no permission</td></tr><tr><td><bdi><code>404</code></bdi></td><td>not found</td></tr><tr><td><bdi><code>500</code></bdi></td><td>a server fault</td></tr></table><p class="tip"><bdi><code>2xx</code></bdi> is success, <bdi><code>4xx</code></bdi> is your mistake, <bdi><code>5xx</code></bdi> is the server mistake.</p></div></section>
+<section data-sec="ex" id="ex"><h2><span class="ar">مثال</span><span class="en" dir="ltr">An example</span></h2><div class="ar"><pre dir="ltr">GET https://controller/api/v1/devices
+Authorization: Bearer &lt;token&gt;
+
+200 OK
+{ "devices": [ {"name": "R1"}, {"name": "R2"} ] }</pre><p>بيستخدم <bdi><code>URI</code></bdi> يحدد المورد، و <b>stateless</b>: كل طلب مستقل.</p><p>✏️ <b>جرّب:</b> عايز تمسح VLAN: أنهي method؟</p><details><summary>الحل</summary><p><bdi><code>DELETE</code></bdi>.</p></details></div><div class="en" dir="ltr"><pre dir="ltr">GET https://controller/api/v1/devices
+Authorization: Bearer &lt;token&gt;
+
+200 OK
+{ "devices": [ {"name": "R1"}, {"name": "R2"} ] }</pre><p>It uses a <bdi><code>URI</code></bdi> to name the resource, and it is <b>stateless</b>: each request stands alone.</p><p>✏️ <b>Try it:</b> You want to delete a VLAN: which method?</p><details><summary>Answer</summary><p><bdi><code>DELETE</code></bdi>.</p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>إنشاء شيء جديد؟</b></p><button type="button">POST</button><button type="button">GET</button><button type="button">DELETE</button><p class="why" hidden>✅ Create.</p></div><div class="quiz"><p><b>401؟</b></p><button type="button">مش مسجّل</button><button type="button">مش موجود</button><button type="button">عطل سيرفر</button><p class="why" hidden>✅ authentication.</p></div><div class="quiz"><p><b>REST بيعتمد على؟</b></p><button type="button">HTTP</button><button type="button">SSH</button><button type="button">SNMP</button><p class="why" hidden>✅ JSON غالبًا.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>Creating something new?</b></p><button type="button">POST</button><button type="button">GET</button><button type="button">DELETE</button><p class="why" hidden>✅ Create.</p></div><div class="quiz"><p><b>401?</b></p><button type="button">not logged in</button><button type="button">not found</button><button type="button">a server fault</button><p class="why" hidden>✅ Authentication.</p></div><div class="quiz"><p><b>REST depends on?</b></p><button type="button">HTTP</button><button type="button">SSH</button><button type="button">SNMP</button><p class="why" hidden>✅ Usually with JSON.</p></div></div></div>
+<nav class="pages"><a class="prev" href="o-06.html"><small>→ السابق</small><span>الدرس 136: Data Models و Data Structures</span></a><a class="next" href="o-08.html"><small>التالي ←</small><span>الدرس 138: Device Programmability</span></a></nav>
+</main>
+<script>window.CARDS=[["CRUD؟","Create, Read, Update, Delete"],["GET؟","اقرا"],["POST؟","اعمل"],["404؟","مش موجود"]];window.CARDS_EN=[["CRUD?","Create, Read, Update, Delete"],["GET?","read"],["POST?","create"],["404?","not found"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

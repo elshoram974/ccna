@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 136: Data Models و Data Structures</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="o-06">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u10">📚 الفهرس</a> ‹ الوحدة 10: <bdi>Automation and Programmability</bdi></p><h1><span class="ar">الدرس 136: Data Models و Data Structures</span><span class="en" dir="ltr">Lesson 136: Data Models and Data Structures</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="why" id="why"><h2><span class="ar">ليه</span><span class="en" dir="ltr">Why</span></h2><div class="ar"><p>عشان البرامج تتكلم مع الأجهزة لازم نتفق على <b>شكل الداتا</b>. الـ APIs بتتبادل داتا بصيغ ثابتة.</p></div><div class="en" dir="ltr"><p>For programs to talk to devices we must agree on the <b>shape of the data</b>. APIs exchange data in fixed formats.</p></div></section>
+<section data-sec="formats" id="formats"><h2><span class="ar">التلات صيغ</span><span class="en" dir="ltr">The three formats</span></h2><div class="ar"><pre dir="ltr">JSON:  {"name": "R1", "ports": ["g0/0", "g0/1"], "up": true}
+
+XML:   &lt;device&gt;&lt;name&gt;R1&lt;/name&gt;&lt;up&gt;true&lt;/up&gt;&lt;/device&gt;
+
+YAML:  name: R1
+       ports:
+         - g0/0
+         - g0/1</pre><table><tr><th>الصيغة</th><th>ملاحظة</th></tr><tr><td><bdi><code>JSON</code></bdi></td><td>الأشهر في الـ REST، بسيط</td></tr><tr><td><bdi><code>XML</code></bdi></td><td>tags، بيستخدمها <bdi><code>NETCONF</code></bdi></td></tr><tr><td><bdi><code>YAML</code></bdi></td><td>مقروء، بتستخدمه <bdi><code>Ansible</code></bdi></td></tr></table></div><div class="en" dir="ltr"><pre dir="ltr">JSON:  {"name": "R1", "ports": ["g0/0", "g0/1"], "up": true}
+
+XML:   &lt;device&gt;&lt;name&gt;R1&lt;/name&gt;&lt;up&gt;true&lt;/up&gt;&lt;/device&gt;
+
+YAML:  name: R1
+       ports:
+         - g0/0
+         - g0/1</pre><table><tr><th>Format</th><th>Note</th></tr><tr><td><bdi><code>JSON</code></bdi></td><td>the most common in REST, simple</td></tr><tr><td><bdi><code>XML</code></bdi></td><td>tags, used by <bdi><code>NETCONF</code></bdi></td></tr><tr><td><bdi><code>YAML</code></bdi></td><td>readable, used by <bdi><code>Ansible</code></bdi></td></tr></table></div></section>
+<section data-sec="json" id="json"><h2><span class="ar">مكونات JSON</span><span class="en" dir="ltr">The parts of JSON</span></h2><div class="ar"><table><tr><th>النوع</th><th>مثال</th></tr><tr><td><bdi><code>Key-value</code></bdi></td><td><bdi><code>"name": "R1"</code></bdi></td></tr><tr><td><bdi><code>Object</code></bdi></td><td><bdi><code>{ ... }</code></bdi> مجموعة key-value</td></tr><tr><td><bdi><code>Array</code></bdi></td><td><bdi><code>[ ... ]</code></bdi> قايمة</td></tr><tr><td>القيم</td><td>string، number، <bdi><code>true/false</code></bdi>، <bdi><code>null</code></bdi></td></tr></table><p class="tip">الـ string جوّا <bdi><code>"</code></bdi> والـ key كمان. والـ array بـ <bdi><code>[ ]</code></bdi> والـ object بـ <bdi><code>{ }</code></bdi>.</p></div><div class="en" dir="ltr"><table><tr><th>Type</th><th>Example</th></tr><tr><td><bdi><code>Key-value</code></bdi></td><td><bdi><code>"name": "R1"</code></bdi></td></tr><tr><td><bdi><code>Object</code></bdi></td><td><bdi><code>{ ... }</code></bdi> a group of key-values</td></tr><tr><td><bdi><code>Array</code></bdi></td><td><bdi><code>[ ... ]</code></bdi> a list</td></tr><tr><td>The values</td><td>string, number, <bdi><code>true/false</code></bdi>, <bdi><code>null</code></bdi></td></tr></table><p class="tip">A string goes in <bdi><code>"</code></bdi> and so does the key. An array uses <bdi><code>[ ]</code></bdi> and an object uses <bdi><code>{ }</code></bdi>.</p></div></section>
+<section data-sec="yang" id="yang"><h2><span class="ar">YANG</span><span class="en" dir="ltr">YANG</span></h2><div class="ar"><p><bdi><code>YANG</code></bdi> لغة تصف <b>هيكل</b> الداتا (إيه اللي ممكن أضبطه على الجهاز وأنواعه). الـ data model ده زي «النموذج»، والداتا الفعلية بصيغة JSON أو XML.</p><p>✏️ <b>جرّب:</b> <bdi><code>{"vlan": 10, "name": "Sales"}</code></bdi> ده object ولا array؟</p><details><summary>الحل</summary><p><bdi><code>object</code></bdi>: بين <bdi><code>{ }</code></bdi> وفيه key-value.</p></details></div><div class="en" dir="ltr"><p><bdi><code>YANG</code></bdi> is a language that describes the <b>structure</b> of the data (what you can configure on a device and its types). The data model is like the "template", and the real data is in JSON or XML.</p><p>✏️ <b>Try it:</b> Is <bdi><code>{"vlan": 10, "name": "Sales"}</code></bdi> an object or an array?</p><details><summary>Answer</summary><p>An <bdi><code>object</code></bdi>: it is inside <bdi><code>{ }</code></bdi> and holds key-values.</p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>الـ array في JSON؟</b></p><button type="button">[ ]</button><button type="button">{ }</button><button type="button">< ></button><p class="why" hidden>✅ قايمة.</p></div><div class="quiz"><p><b>NETCONF بيستخدم؟</b></p><button type="button">XML</button><button type="button">YAML</button><button type="button">CSV</button><p class="why" hidden>✅ بالـ YANG.</p></div><div class="quiz"><p><b>YANG؟</b></p><button type="button">data model</button><button type="button">بروتوكول</button><button type="button">OS</button><p class="why" hidden>✅ يصف الهيكل.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>An array in JSON?</b></p><button type="button">[ ]</button><button type="button">{ }</button><button type="button">< ></button><p class="why" hidden>✅ A list.</p></div><div class="quiz"><p><b>NETCONF uses?</b></p><button type="button">XML</button><button type="button">YAML</button><button type="button">CSV</button><p class="why" hidden>✅ With YANG.</p></div><div class="quiz"><p><b>YANG?</b></p><button type="button">a data model</button><button type="button">a protocol</button><button type="button">an OS</button><p class="why" hidden>✅ It describes the structure.</p></div></div></div>
+<nav class="pages"><a class="prev" href="o-05.html"><small>→ السابق</small><span>الدرس 135: Cisco SD-Access</span></a><a class="next" href="o-07.html"><small>التالي ←</small><span>الدرس 137: مقدمة في REST API</span></a></nav>
+</main>
+<script>window.CARDS=[["JSON؟","key-value بين { }"],["array؟","[ ]"],["YAML؟","للـ Ansible"],["YANG؟","يصف هيكل الداتا"]];window.CARDS_EN=[["JSON?","key-value inside { }"],["An array?","[ ]"],["YAML?","for Ansible"],["YANG?","describes the data structure"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

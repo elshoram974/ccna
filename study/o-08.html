@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 138: Device Programmability</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="o-08">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u10">📚 الفهرس</a> ‹ الوحدة 10: <bdi>Automation and Programmability</bdi></p><h1><span class="ar">الدرس 138: Device Programmability</span><span class="en" dir="ltr">Lesson 138: Device Programmability</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="why" id="why"><h2><span class="ar">المشكلة</span><span class="en" dir="ltr">The problem</span></h2><div class="ar"><p>الـ CLI يدوي ويتكرر: نفس الأمر على 100 جهاز. الحل: نبرمج الأجهزة بـ APIs بدل ما نكتب CLI.</p></div><div class="en" dir="ltr"><p>The CLI is manual and repetitive: the same command on 100 devices. The fix: program the devices through APIs instead of typing CLI.</p></div></section>
+<section data-sec="proto" id="proto"><h2><span class="ar">بروتوكولات الإدارة</span><span class="en" dir="ltr">The management protocols</span></h2><div class="ar"><table><tr><th>البروتوكول</th><th>بيشتغل على</th><th>الداتا</th></tr><tr><td><bdi><code>NETCONF</code></bdi></td><td>SSH بورت 830</td><td>XML</td></tr><tr><td><bdi><code>RESTCONF</code></bdi></td><td>HTTPS</td><td>JSON أو XML</td></tr><tr><td><bdi><code>gNMI</code></bdi></td><td>gRPC</td><td>protobuf</td></tr></table><p>الاتنين بيستخدموا <bdi><code>YANG</code></bdi> models: وفيه عمليات <bdi><code>get</code></bdi> و <bdi><code>edit-config</code></bdi>.</p></div><div class="en" dir="ltr"><table><tr><th>Protocol</th><th>Runs on</th><th>The data</th></tr><tr><td><bdi><code>NETCONF</code></bdi></td><td>SSH port 830</td><td>XML</td></tr><tr><td><bdi><code>RESTCONF</code></bdi></td><td>HTTPS</td><td>JSON or XML</td></tr><tr><td><bdi><code>gNMI</code></bdi></td><td>gRPC</td><td>protobuf</td></tr></table><p>The first two use <bdi><code>YANG</code></bdi> models, with operations like <bdi><code>get</code></bdi> and <bdi><code>edit-config</code></bdi>.</p></div></section>
+<section data-sec="py" id="py"><h2><span class="ar">Python</span><span class="en" dir="ltr">Python</span></h2><div class="ar"><pre dir="ltr">import requests
+r = requests.get("https://r1/restconf/data/interfaces",
+                 headers={"Accept": "application/yang-data+json"},
+                 auth=("admin", "pass"), verify=False)
+print(r.json())</pre><p>سكريبت بسيط يقرا الـ interfaces. نفس الفكرة بتتكرر على أي عدد من الأجهزة.</p></div><div class="en" dir="ltr"><pre dir="ltr">import requests
+r = requests.get("https://r1/restconf/data/interfaces",
+                 headers={"Accept": "application/yang-data+json"},
+                 auth=("admin", "pass"), verify=False)
+print(r.json())</pre><p>A simple script that reads the interfaces. The same idea repeats across any number of devices.</p></div></section>
+<section data-sec="tele" id="tele"><h2><span class="ar">Telemetry</span><span class="en" dir="ltr">Telemetry</span></h2><div class="ar"><p>بدل ما تسأل الجهاز كل شوية (<bdi><code>SNMP polling</code></bdi>)، الجهاز <b>يدفع</b> البيانات للسيرفر باستمرار (<bdi><code>streaming telemetry</code></bdi>): أسرع وأدق.</p><p>✏️ <b>جرّب:</b> الفرق بين NETCONF و RESTCONF؟</p><details><summary>الحل</summary><p><bdi><code>NETCONF</code></bdi> على SSH بـ XML. <bdi><code>RESTCONF</code></bdi> على HTTP بـ JSON أو XML.</p></details></div><div class="en" dir="ltr"><p>Instead of asking the device again and again (<bdi><code>SNMP polling</code></bdi>), the device <b>pushes</b> data to the server continuously (<bdi><code>streaming telemetry</code></bdi>): faster and more accurate.</p><p>✏️ <b>Try it:</b> The difference between NETCONF and RESTCONF?</p><details><summary>Answer</summary><p><bdi><code>NETCONF</code></bdi> runs on SSH with XML. <bdi><code>RESTCONF</code></bdi> runs on HTTP with JSON or XML.</p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>NETCONF بيستخدم؟</b></p><button type="button">XML</button><button type="button">JSON فقط</button><button type="button">CSV</button><p class="why" hidden>✅ على SSH.</p></div><div class="quiz"><p><b>RESTCONF على؟</b></p><button type="button">HTTPS</button><button type="button">SSH</button><button type="button">SNMP</button><p class="why" hidden>✅ زي REST.</p></div><div class="quiz"><p><b>streaming telemetry؟</b></p><button type="button">الجهاز يبعت</button><button type="button">السيرفر يسأل</button><button type="button">يدوي</button><p class="why" hidden>✅ push.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>NETCONF uses?</b></p><button type="button">XML</button><button type="button">JSON only</button><button type="button">CSV</button><p class="why" hidden>✅ Over SSH.</p></div><div class="quiz"><p><b>RESTCONF runs on?</b></p><button type="button">HTTPS</button><button type="button">SSH</button><button type="button">SNMP</button><p class="why" hidden>✅ Like REST.</p></div><div class="quiz"><p><b>Streaming telemetry?</b></p><button type="button">the device sends</button><button type="button">the server asks</button><button type="button">manual</button><p class="why" hidden>✅ Push.</p></div></div></div>
+<nav class="pages"><a class="prev" href="o-07.html"><small>→ السابق</small><span>الدرس 137: مقدمة في REST API</span></a><a class="next" href="o-09.html"><small>التالي ←</small><span>الدرس 139: أدوات Configuration Management و Version Control</span></a></nav>
+</main>
+<script>window.CARDS=[["NETCONF؟","SSH 830 و XML"],["RESTCONF؟","HTTP و JSON/XML"],["الاتنين بيستخدموا؟","YANG"],["telemetry؟","الجهاز يدفع البيانات"]];window.CARDS_EN=[["NETCONF?","SSH 830 and XML"],["RESTCONF?","HTTP and JSON/XML"],["Both use?","YANG"],["telemetry?","the device pushes the data"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

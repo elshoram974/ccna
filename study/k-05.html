@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 86: حل مشاكل NAT و PAT</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="k-05">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u5">📚 الفهرس</a> ‹ الوحدة 5: <bdi>IP Services</bdi> ‹ <bdi>NAT</bdi></p><h1><span class="ar">الدرس 86: حل مشاكل NAT و PAT</span><span class="en" dir="ltr">Lesson 86: Troubleshooting NAT and PAT</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="check" id="check"><h2><span class="ar">القائمة</span><span class="en" dir="ltr">The checklist</span></h2><div class="ar"><table><tr><th>افحص</th><th>السبب الشائع</th></tr><tr><td><bdi><code>inside</code></bdi> / <bdi><code>outside</code></bdi></td><td>اتنسى أو اتعكس</td></tr><tr><td>الـ ACL</td><td>مش ماسك شبكة الـ LAN</td></tr><tr><td>الـ pool</td><td>خلص أو الـ mask غلط</td></tr><tr><td>الـ routing</td><td>مفيش route للخارج أو الرجوع</td></tr><tr><td>الـ translation</td><td>اتمسح أو انتهى</td></tr></table></div><div class="en" dir="ltr"><table><tr><th>Check</th><th>Common cause</th></tr><tr><td><bdi><code>inside</code></bdi> / <bdi><code>outside</code></bdi></td><td>forgotten or swapped</td></tr><tr><td>the ACL</td><td>does not match the LAN</td></tr><tr><td>the pool</td><td>used up, or the wrong mask</td></tr><tr><td>routing</td><td>no route out or back</td></tr><tr><td>the translation</td><td>cleared or expired</td></tr></table></div></section>
+<section data-sec="cmd" id="cmd"><h2><span class="ar">الأوامر</span><span class="en" dir="ltr">The commands</span></h2><div class="ar"><pre dir="ltr">show ip nat translations
+show ip nat statistics
+clear ip nat translation *
+debug ip nat</pre><p>الـ <bdi><code>statistics</code></bdi> بيوري <bdi><code>hits</code></bdi> و <bdi><code>misses</code></bdi>. لو الـ misses بتزيد: الراوتر مش لاقي ترجمة.</p><p class="tip">لو غيّرت إعداد، امسح الجدول القديم بـ <bdi><code>clear ip nat translation *</code></bdi>.</p></div><div class="en" dir="ltr"><pre dir="ltr">show ip nat translations
+show ip nat statistics
+clear ip nat translation *
+debug ip nat</pre><p><bdi><code>statistics</code></bdi> shows <bdi><code>hits</code></bdi> and <bdi><code>misses</code></bdi>. If the misses keep growing, the router is not finding a translation.</p><p class="tip">If you change the setup, clear the old table with <bdi><code>clear ip nat translation *</code></bdi>.</p></div></section>
+<section data-sec="lab" id="lab"><h2><span class="ar">تمرين</span><span class="en" dir="ltr">Exercise</span></h2><div class="ar"><p>✏️ <b>جرّب:</b> PAT مظبوط بس مفيش إنترنت. أول حاجة تشوفها؟</p><details><summary>الحل</summary><p>الـ interfaces: <bdi><code>inside</code></bdi> على الـ LAN و <bdi><code>outside</code></bdi> على الـ ISP، وبعدين الـ ACL.</p></details></div><div class="en" dir="ltr"><p>✏️ <b>Try it:</b> PAT is set up but there is no Internet. What do you look at first?</p><details><summary>Answer</summary><p>The interfaces: <bdi><code>inside</code></bdi> on the LAN and <bdi><code>outside</code></bdi> on the ISP side, then the ACL.</p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>أول فحص لـ NAT؟</b></p><button type="button">inside/outside</button><button type="button">الـ DNS</button><button type="button">الـ MTU</button><p class="why" hidden>✅ الأكتر نسيانًا.</p></div><div class="quiz"><p><b>ACL مش ماسك الشبكة؟</b></p><button type="button">مفيش ترجمة</button><button type="button">ترجمة جزئية</button><button type="button">PAT</button><p class="why" hidden>✅ ما بيترجمش.</p></div><div class="quiz"><p><b>debug NAT؟</b></p><button type="button">debug ip nat</button><button type="button">debug nat</button><button type="button">show debug</button><p class="why" hidden>✅ اقفله بعدها.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>The first NAT check?</b></p><button type="button">inside/outside</button><button type="button">DNS</button><button type="button">MTU</button><p class="why" hidden>✅ The one forgotten most.</p></div><div class="quiz"><p><b>The ACL does not match the network?</b></p><button type="button">no translation</button><button type="button">partial translation</button><button type="button">PAT</button><p class="why" hidden>✅ It will not translate.</p></div><div class="quiz"><p><b>NAT debug?</b></p><button type="button">debug ip nat</button><button type="button">debug nat</button><button type="button">show debug</button><p class="why" hidden>✅ Turn it off afterwards.</p></div></div></div>
+<nav class="pages"><a class="prev" href="k-04.html"><small>→ السابق</small><span>الدرس 85: PAT على الراوتر</span></a><a class="next" href="k-06.html"><small>التالي ←</small><span>الدرس 87: مقدمة في QoS</span></a></nav>
+</main>
+<script>window.CARDS=[["أمر مسح الترجمات؟","clear ip nat translation *"],["Misses بتزيد؟","مفيش ترجمة"],["أول فحص؟","inside/outside"]];window.CARDS_EN=[["Clear the translations?","clear ip nat translation *"],["Misses keep growing?","no translation found"],["The first check?","inside/outside"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

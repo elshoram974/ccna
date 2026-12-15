@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 93: Traffic Shaping</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="k-12">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u5">📚 الفهرس</a> ‹ الوحدة 5: <bdi>IP Services</bdi> ‹ <bdi>Quality of Service (QoS)</bdi></p><h1><span class="ar">الدرس 93: Traffic Shaping</span><span class="en" dir="ltr">Lesson 93: Traffic Shaping</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="what" id="what"><h2><span class="ar">الفكرة</span><span class="en" dir="ltr">The idea</span></h2><div class="ar"><p>الـ <bdi><code>shaping</code></bdi> بيحدّ الـ traffic برضه، لكن الزيادة <b>بتتخزّن</b> في buffer وتتبعت بعدين. يعني تأخير بدل حذف.</p></div><div class="en" dir="ltr"><p><bdi><code>Shaping</code></bdi> also limits traffic, but the excess is <b>stored</b> in a buffer and sent later. So you get delay instead of dropping.</p></div></section>
+<section data-sec="diff" id="diff"><h2><span class="ar">الفرق عن Policing</span><span class="en" dir="ltr">The difference from policing</span></h2><div class="ar"><table><tr><th></th><th>Policing</th><th>Shaping</th></tr><tr><td>الزيادة</td><td>تتحذف</td><td>تتخزّن وتتأخر</td></tr><tr><td><bdi><code>delay</code></bdi></td><td>مفيش</td><td>في</td></tr><tr><td>الاتجاه</td><td>input و output</td><td>output بس</td></tr><tr><td>الشكل</td><td>حاد</td><td>ناعم</td></tr></table><p class="tip">الـ shaping بتعمله <b>أنت</b> عشان تتفادى إن الـ ISP يحذف عليك.</p></div><div class="en" dir="ltr"><table><tr><th></th><th>Policing</th><th>Shaping</th></tr><tr><td>The excess</td><td>dropped</td><td>stored and delayed</td></tr><tr><td><bdi><code>delay</code></bdi></td><td>none</td><td>yes</td></tr><tr><td>Direction</td><td>input and output</td><td>output only</td></tr><tr><td>The result</td><td>sharp</td><td>smooth</td></tr></table><p class="tip">You do the shaping <b>yourself</b> so the ISP does not drop your traffic.</p></div></section>
+<section data-sec="cfg" id="cfg"><h2><span class="ar">الإعداد</span><span class="en" dir="ltr">Configuration</span></h2><div class="ar"><pre dir="ltr">R1(config)# policy-map SHAPE
+R1(config-pmap)# class class-default
+R1(config-pmap-c)# shape average 1000000
+R1(config)# interface g0/1
+R1(config-if)# service-policy output SHAPE</pre><p>✏️ <b>جرّب:</b> عندك لينك 1 Gbps و ISP بيدّيك 100 Mbps ويحذف الزيادة. إيه الحل؟</p><details><summary>الحل</summary><p><bdi><code>shape average 100000000</code></bdi> على الـ output عشان تبعت على قد العقد.</p></details></div><div class="en" dir="ltr"><pre dir="ltr">R1(config)# policy-map SHAPE
+R1(config-pmap)# class class-default
+R1(config-pmap-c)# shape average 1000000
+R1(config)# interface g0/1
+R1(config-if)# service-policy output SHAPE</pre><p>✏️ <b>Try it:</b> You have a 1 Gbps link and the ISP gives you 100 Mbps and drops the excess. What is the fix?</p><details><summary>Answer</summary><p><bdi><code>shape average 100000000</code></bdi> on the output, so you send only what the contract allows.</p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>الزيادة في shaping؟</b></p><button type="button">تتخزّن</button><button type="button">تتحذف فورًا</button><button type="button">تتشفّر</button><p class="why" hidden>✅ في الـ buffer.</p></div><div class="quiz"><p><b>shaping بيسبب؟</b></p><button type="button">delay</button><button type="button">loss فوري</button><button type="button">تشفير</button><p class="why" hidden>✅ بيخزّن.</p></div><div class="quiz"><p><b>بيتطبّق على؟</b></p><button type="button">output</button><button type="button">input</button><button type="button">الاتنين</button><p class="why" hidden>✅ بس الـ output.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>The excess in shaping?</b></p><button type="button">is stored</button><button type="button">is dropped at once</button><button type="button">is encrypted</button><p class="why" hidden>✅ In the buffer.</p></div><div class="quiz"><p><b>Shaping causes?</b></p><button type="button">delay</button><button type="button">instant loss</button><button type="button">encryption</button><p class="why" hidden>✅ It stores packets.</p></div><div class="quiz"><p><b>It is applied on?</b></p><button type="button">output</button><button type="button">input</button><button type="button">both</button><p class="why" hidden>✅ Output only.</p></div></div></div>
+<nav class="pages"><a class="prev" href="k-11.html"><small>→ السابق</small><span>الدرس 92: Traffic Policing</span></a><a class="next" href="k-13.html"><small>التالي ←</small><span>الدرس 94: WRED وتفادي الزحمة</span></a></nav>
+</main>
+<script>window.CARDS=[["shaping؟","يحدّ السرعة وبيخزّن الزيادة"],["الفرق عن policing؟","تأخير مش حذف"],["الاتجاه؟","output بس"]];window.CARDS_EN=[["shaping?","limits the rate and buffers the excess"],["Difference from policing?","delay, not dropping"],["Direction?","output only"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

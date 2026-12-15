@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 88: Classification في QoS</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="k-07">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u5">📚 الفهرس</a> ‹ الوحدة 5: <bdi>IP Services</bdi> ‹ <bdi>Quality of Service (QoS)</bdi></p><h1><span class="ar">الدرس 88: Classification في QoS</span><span class="en" dir="ltr">Lesson 88: Classification in QoS</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="what" id="what"><h2><span class="ar">الفكرة</span><span class="en" dir="ltr">The idea</span></h2><div class="ar"><p>قبل ما نديّ أولوية لازم <b>نعرف</b> الـ traffic ده إيه. الـ <bdi><code>classification</code></bdi> هي تحديد نوع الـ packet.</p></div><div class="en" dir="ltr"><p>Before giving priority we must <b>know</b> what the traffic is. <bdi><code>Classification</code></bdi> identifies the type of the packet.</p></div></section>
+<section data-sec="how" id="how"><h2><span class="ar">بنصنّف بإيه</span><span class="en" dir="ltr">What we classify with</span></h2><div class="ar"><ul><li><b>ACL</b>: الـ IP و الـ port.</li><li><b>الـ Protocol</b>: <bdi><code>NBAR</code></bdi> بيعرف التطبيق (مثل RTP, HTTP).</li><li><b>الـ Marking</b> الموجود في الـ packet (<bdi><code>DSCP</code></bdi> / <bdi><code>CoS</code></bdi>).</li></ul></div><div class="en" dir="ltr"><ul><li><b>ACL</b>: the IP and the port.</li><li><b>The protocol</b>: <bdi><code>NBAR</code></bdi> recognizes the application (such as RTP or HTTP).</li><li><b>The marking</b> already in the packet (<bdi><code>DSCP</code></bdi> / <bdi><code>CoS</code></bdi>).</li></ul></div></section>
+<section data-sec="mqc" id="mqc"><h2><span class="ar">الإعداد: class-map</span><span class="en" dir="ltr">Configuration: class-map</span></h2><div class="ar"><pre dir="ltr">R1(config)# access-list 100 permit udp any any range 16384 32767
+R1(config)# class-map match-all VOICE
+R1(config-cmap)# match access-group 100</pre><p class="tip">الـ class-map بيصنّف بس. العمل نفسه (marking أو queue) في الـ <bdi><code>policy-map</code></bdi>.</p></div><div class="en" dir="ltr"><pre dir="ltr">R1(config)# access-list 100 permit udp any any range 16384 32767
+R1(config)# class-map match-all VOICE
+R1(config-cmap)# match access-group 100</pre><p class="tip">The class-map only classifies. The action itself (marking or queueing) goes in the <bdi><code>policy-map</code></bdi>.</p></div></section>
+<section data-sec="lab" id="lab"><h2><span class="ar">تمرين</span><span class="en" dir="ltr">Exercise</span></h2><div class="ar"><p>✏️ <b>جرّب:</b> إيه الفرق بين الـ classification والـ marking؟</p><details><summary>الحل</summary><p>الـ classification تعرف نوع الـ traffic، والـ marking تكتب علامة عليه.</p></details></div><div class="en" dir="ltr"><p>✏️ <b>Try it:</b> What is the difference between classification and marking?</p><details><summary>Answer</summary><p>Classification finds out the traffic type, and marking writes a label on it.</p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>class-map بيعمل؟</b></p><button type="button">يصنّف</button><button type="button">يعلّم</button><button type="button">يقيّد</button><p class="why" hidden>✅ policy-map هو اللي يتصرف.</p></div><div class="quiz"><p><b>NBAR بيعرف؟</b></p><button type="button">التطبيق</button><button type="button">الـ MAC</button><button type="button">الـ cable</button><p class="why" hidden>✅ بالفحص العميق.</p></div><div class="quiz"><p><b>الـ classification بتيجي؟</b></p><button type="button">الأول</button><button type="button">الآخر</button><button type="button">في النص</button><p class="why" hidden>✅ قبل أي إجراء.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>class-map does?</b></p><button type="button">classifies</button><button type="button">marks</button><button type="button">limits</button><p class="why" hidden>✅ The policy-map takes the action.</p></div><div class="quiz"><p><b>NBAR recognizes?</b></p><button type="button">the application</button><button type="button">the MAC</button><button type="button">the cable</button><p class="why" hidden>✅ By deep inspection.</p></div><div class="quiz"><p><b>Classification comes?</b></p><button type="button">first</button><button type="button">last</button><button type="button">in the middle</button><p class="why" hidden>✅ Before any action.</p></div></div></div>
+<nav class="pages"><a class="prev" href="k-06.html"><small>→ السابق</small><span>الدرس 87: مقدمة في QoS</span></a><a class="next" href="k-08.html"><small>التالي ←</small><span>الدرس 89: Marking في QoS</span></a></nav>
+</main>
+<script>window.CARDS=[["Classification؟","تحديد نوع الـ traffic"],["بنصنّف بإيه؟","ACL أو NBAR أو الـ marking"],["class-map؟","بيصنّف"]];window.CARDS_EN=[["Classification?","identifying the traffic type"],["What do we classify with?","ACL, NBAR or the marking"],["class-map?","it classifies"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

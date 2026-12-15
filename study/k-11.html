@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 92: Traffic Policing</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="k-11">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u5">📚 الفهرس</a> ‹ الوحدة 5: <bdi>IP Services</bdi> ‹ <bdi>Quality of Service (QoS)</bdi></p><h1><span class="ar">الدرس 92: Traffic Policing</span><span class="en" dir="ltr">Lesson 92: Traffic Policing</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="what" id="what"><h2><span class="ar">الفكرة</span><span class="en" dir="ltr">The idea</span></h2><div class="ar"><p>الـ <bdi><code>policing</code></bdi> بيحدّ الـ traffic عند سرعة معينة (<bdi><code>CIR</code></bdi>). الزيادة: بتتحذف، أو يتغيّر الـ marking بتاعها.</p><p>مفيش buffering: الزيادة بتتحذف <b>على طول</b>. فمفيش delay لكن في loss.</p></div><div class="en" dir="ltr"><p><bdi><code>Policing</code></bdi> limits traffic to a set rate (the <bdi><code>CIR</code></bdi>). The excess is dropped, or its marking is changed.</p><p>There is no buffering: the excess is dropped <b>at once</b>. So no delay, but there is loss.</p></div></section>
+<section data-sec="tb" id="tb"><h2><span class="ar">Token Bucket</span><span class="en" dir="ltr">Token bucket</span></h2><div class="ar"><p>الراوتر عنده «حاوية» بتتملى بـ tokens بمعدل الـ <bdi><code>CIR</code></bdi>. كل packet بياخد tokens على قد حجمه. لو الحاوية فاضية: الـ packet <b>يتخالف</b> (exceed).</p><table><tr><th>الحالة</th><th>الإجراء</th></tr><tr><td><bdi><code>conform</code></bdi></td><td>عدّي</td></tr><tr><td><bdi><code>exceed</code></bdi></td><td>اتحذف أو اتغيّر marking</td></tr><tr><td><bdi><code>violate</code></bdi></td><td>اتحذف</td></tr></table></div><div class="en" dir="ltr"><p>The router has a bucket that fills with tokens at the <bdi><code>CIR</code></bdi> rate. Each packet takes tokens equal to its size. If the bucket is empty: the packet is <b>out of profile</b> (exceed).</p><table><tr><th>State</th><th>Action</th></tr><tr><td><bdi><code>conform</code></bdi></td><td>pass</td></tr><tr><td><bdi><code>exceed</code></bdi></td><td>drop or re-mark</td></tr><tr><td><bdi><code>violate</code></bdi></td><td>drop</td></tr></table></div></section>
+<section data-sec="cfg" id="cfg"><h2><span class="ar">الإعداد</span><span class="en" dir="ltr">Configuration</span></h2><div class="ar"><pre dir="ltr">R1(config)# policy-map LIMIT
+R1(config-pmap)# class class-default
+R1(config-pmap-c)# police 1000000 conform-action transmit exceed-action drop
+R1(config)# interface g0/0
+R1(config-if)# service-policy input LIMIT</pre><p class="tip">الـ policing بيستخدمه الـ ISP على الـ ingress غالبًا.</p></div><div class="en" dir="ltr"><pre dir="ltr">R1(config)# policy-map LIMIT
+R1(config-pmap)# class class-default
+R1(config-pmap-c)# police 1000000 conform-action transmit exceed-action drop
+R1(config)# interface g0/0
+R1(config-if)# service-policy input LIMIT</pre><p class="tip">Policing is mostly used by the ISP on the ingress side.</p></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>الزيادة في policing؟</b></p><button type="button">تتحذف</button><button type="button">تتأخر</button><button type="button">تتشفّر</button><p class="why" hidden>✅ مفيش buffer.</p></div><div class="quiz"><p><b>بيسبب؟</b></p><button type="button">loss</button><button type="button">delay</button><button type="button">jitter</button><p class="why" hidden>✅ الحذف.</p></div><div class="quiz"><p><b>conform معناها؟</b></p><button type="button">داخل الحد</button><button type="button">فوق الحد</button><button type="button">محذوف</button><p class="why" hidden>✅ يعدّي.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>The excess in policing?</b></p><button type="button">is dropped</button><button type="button">is delayed</button><button type="button">is encrypted</button><p class="why" hidden>✅ There is no buffer.</p></div><div class="quiz"><p><b>It causes?</b></p><button type="button">loss</button><button type="button">delay</button><button type="button">jitter</button><p class="why" hidden>✅ The dropping.</p></div><div class="quiz"><p><b>conform means?</b></p><button type="button">within the limit</button><button type="button">over the limit</button><button type="button">dropped</button><p class="why" hidden>✅ It passes.</p></div></div></div>
+<nav class="pages"><a class="prev" href="k-10.html"><small>→ السابق</small><span>الدرس 91: Trust Boundary</span></a><a class="next" href="k-12.html"><small>التالي ←</small><span>الدرس 93: Traffic Shaping</span></a></nav>
+</main>
+<script>window.CARDS=[["policing؟","يحدّ السرعة والزيادة تتحذف"],["بيعمل buffer؟","لأ"],["CIR؟","السرعة المتفق عليها"]];window.CARDS_EN=[["policing?","limits the rate and drops the excess"],["Does it buffer?","no"],["CIR?","the agreed rate"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

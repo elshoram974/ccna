@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 83: Static NAT</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="k-02">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u5">📚 الفهرس</a> ‹ الوحدة 5: <bdi>IP Services</bdi> ‹ <bdi>NAT</bdi></p><h1><span class="ar">الدرس 83: Static NAT</span><span class="en" dir="ltr">Lesson 83: Static NAT</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="when" id="when"><h2><span class="ar">امتى</span><span class="en" dir="ltr">When</span></h2><div class="ar"><p>لما سيرفر داخلي (web مثلًا) لازم <b>الإنترنت يوصله</b> على عنوان عام ثابت.</p></div><div class="en" dir="ltr"><p>When an internal server (a web server, say) must be <b>reachable from the Internet</b> on a fixed public address.</p></div></section>
+<section data-sec="cfg" id="cfg"><h2><span class="ar">الإعداد</span><span class="en" dir="ltr">Configuration</span></h2><div class="ar"><pre dir="ltr">R1(config)# ip nat inside source static 192.168.1.10 203.0.113.10
+R1(config)# interface g0/0
+R1(config-if)# ip nat inside
+R1(config)# interface g0/1
+R1(config-if)# ip nat outside</pre><ol><li>اكتب الترجمة: <bdi><code>ip nat inside source static <داخلي> <عام></code></bdi>.</li><li>علّم interface الداخل <bdi><code>ip nat inside</code></bdi>.</li><li>علّم interface الخارج <bdi><code>ip nat outside</code></bdi>.</li></ol><p class="tip">لو نسيت <bdi><code>inside</code></bdi> أو <bdi><code>outside</code></bdi> على الـ interfaces، مفيش ترجمة.</p></div><div class="en" dir="ltr"><pre dir="ltr">R1(config)# ip nat inside source static 192.168.1.10 203.0.113.10
+R1(config)# interface g0/0
+R1(config-if)# ip nat inside
+R1(config)# interface g0/1
+R1(config-if)# ip nat outside</pre><ol><li>Write the translation: <bdi><code>ip nat inside source static <inside> <public></code></bdi>.</li><li>Mark the inside interface <bdi><code>ip nat inside</code></bdi>.</li><li>Mark the outside interface <bdi><code>ip nat outside</code></bdi>.</li></ol><p class="tip">If you forget <bdi><code>inside</code></bdi> or <bdi><code>outside</code></bdi> on the interfaces, nothing is translated.</p></div></section>
+<section data-sec="verify" id="verify"><h2><span class="ar">التأكد</span><span class="en" dir="ltr">Verifying</span></h2><div class="ar"><pre dir="ltr">R1# show ip nat translations
+Pro Inside global     Inside local
+--- 203.0.113.10    192.168.1.10
+
+R1# show ip nat statistics</pre><p>✏️ <b>جرّب:</b> عايز السيرفر <bdi><code>10.0.0.5</code></bdi> يظهر كـ <bdi><code>198.51.100.5</code></bdi>. اكتب الأمر.</p><details><summary>الحل</summary><p><bdi><code>ip nat inside source static 10.0.0.5 198.51.100.5</code></bdi></p></details></div><div class="en" dir="ltr"><pre dir="ltr">R1# show ip nat translations
+Pro Inside global     Inside local
+--- 203.0.113.10    192.168.1.10
+
+R1# show ip nat statistics</pre><p>✏️ <b>Try it:</b> You want the server <bdi><code>10.0.0.5</code></bdi> to appear as <bdi><code>198.51.100.5</code></bdi>. Write the command.</p><details><summary>Answer</summary><p><bdi><code>ip nat inside source static 10.0.0.5 198.51.100.5</code></bdi></p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>Static NAT بيربط؟</b></p><button type="button">واحد لواحد</button><button type="button">كل لواحد</button><button type="button">port لـ port</button><p class="why" hidden>✅ ثابت.</p></div><div class="quiz"><p><b>من غير ip nat inside؟</b></p><button type="button">مفيش ترجمة</button><button type="button">بيشتغل</button><button type="button">ترجمة جزئية</button><p class="why" hidden>✅ لازم تعلّم الاتنين.</p></div><div class="quiz"><p><b>أمر العرض؟</b></p><button type="button">show ip nat translations</button><button type="button">show nat</button><button type="button">show ip nat route</button><p class="why" hidden>✅ بيوري الجدول.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>Static NAT links?</b></p><button type="button">one to one</button><button type="button">many to one</button><button type="button">port to port</button><p class="why" hidden>✅ It is fixed.</p></div><div class="quiz"><p><b>Without ip nat inside?</b></p><button type="button">no translation</button><button type="button">it works</button><button type="button">partial translation</button><p class="why" hidden>✅ You must mark both sides.</p></div><div class="quiz"><p><b>The show command?</b></p><button type="button">show ip nat translations</button><button type="button">show nat</button><button type="button">show ip nat route</button><p class="why" hidden>✅ It shows the table.</p></div></div></div>
+<nav class="pages"><a class="prev" href="k-01.html"><small>→ السابق</small><span>الدرس 82: مقدمة في NAT و PAT</span></a><a class="next" href="k-03.html"><small>التالي ←</small><span>الدرس 84: Dynamic NAT</span></a></nav>
+</main>
+<script>window.CARDS=[["أمر static NAT؟","ip nat inside source static"],["علّم الـ interfaces بـ؟","ip nat inside / outside"],["عرض الترجمات؟","show ip nat translations"]];window.CARDS_EN=[["Static NAT command?","ip nat inside source static"],["Mark the interfaces with?","ip nat inside / outside"],["Show the translations?","show ip nat translations"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

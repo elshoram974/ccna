@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 89: Marking في QoS</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="k-08">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u5">📚 الفهرس</a> ‹ الوحدة 5: <bdi>IP Services</bdi> ‹ <bdi>Quality of Service (QoS)</bdi></p><h1><span class="ar">الدرس 89: Marking في QoS</span><span class="en" dir="ltr">Lesson 89: Marking in QoS</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="what" id="what"><h2><span class="ar">الفكرة</span><span class="en" dir="ltr">The idea</span></h2><div class="ar"><p>بعد التصنيف نكتب <b>علامة</b> في الـ packet، والأجهزة اللي بعدين يتعاملوا معاها بدون ما يصنّفوا تاني.</p></div><div class="en" dir="ltr"><p>After classifying, we write a <b>label</b> in the packet, and the next devices treat it accordingly without classifying again.</p></div></section>
+<section data-sec="where" id="where"><h2><span class="ar">الأماكن</span><span class="en" dir="ltr">Where</span></h2><div class="ar"><table><tr><th>العلامة</th><th>الطبقة</th><th>الحجم</th></tr><tr><td><bdi><code>CoS</code></bdi></td><td>Layer 2 (802.1Q)</td><td>3 bits (0-7)</td></tr><tr><td><bdi><code>IP Precedence</code></bdi></td><td>Layer 3</td><td>3 bits</td></tr><tr><td><bdi><code>DSCP</code></bdi></td><td>Layer 3</td><td>6 bits (0-63)</td></tr></table></div><div class="en" dir="ltr"><table><tr><th>Label</th><th>Layer</th><th>Size</th></tr><tr><td><bdi><code>CoS</code></bdi></td><td>Layer 2 (802.1Q)</td><td>3 bits (0-7)</td></tr><tr><td><bdi><code>IP Precedence</code></bdi></td><td>Layer 3</td><td>3 bits</td></tr><tr><td><bdi><code>DSCP</code></bdi></td><td>Layer 3</td><td>6 bits (0-63)</td></tr></table></div></section>
+<section data-sec="cfg" id="cfg"><h2><span class="ar">الإعداد</span><span class="en" dir="ltr">Configuration</span></h2><div class="ar"><pre dir="ltr">R1(config)# policy-map MARK
+R1(config-pmap)# class VOICE
+R1(config-pmap-c)# set dscp ef
+R1(config)# interface g0/0
+R1(config-if)# service-policy input MARK</pre><ol><li><bdi><code>class-map</code></bdi> يصنّف.</li><li><bdi><code>policy-map</code></bdi> يحدد العلامة.</li><li><bdi><code>service-policy</code></bdi> يطبّق على الـ interface، <bdi><code>input</code></bdi> أو <bdi><code>output</code></bdi>.</li></ol></div><div class="en" dir="ltr"><pre dir="ltr">R1(config)# policy-map MARK
+R1(config-pmap)# class VOICE
+R1(config-pmap-c)# set dscp ef
+R1(config)# interface g0/0
+R1(config-if)# service-policy input MARK</pre><ol><li><bdi><code>class-map</code></bdi> classifies.</li><li><bdi><code>policy-map</code></bdi> sets the label.</li><li><bdi><code>service-policy</code></bdi> applies it to the interface, <bdi><code>input</code></bdi> or <bdi><code>output</code></bdi>.</li></ol></div></section>
+<section data-sec="lab" id="lab"><h2><span class="ar">تمرين</span><span class="en" dir="ltr">Exercise</span></h2><div class="ar"><p>✏️ <b>جرّب:</b> أنهي علامة بتعدّي الراوتر وأنهي بتفضل في الـ Ethernet بس؟</p><details><summary>الحل</summary><p>الـ <bdi><code>CoS</code></bdi> في الـ frame وبتتشال عند الراوتر. الـ <bdi><code>DSCP</code></bdi> في الـ IP header فبتفضل.</p></details></div><div class="en" dir="ltr"><p>✏️ <b>Try it:</b> Which label crosses the router and which stays on the Ethernet only?</p><details><summary>Answer</summary><p><bdi><code>CoS</code></bdi> is in the frame and is removed at the router. <bdi><code>DSCP</code></bdi> is in the IP header, so it stays.</p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>DSCP حجمها؟</b></p><button type="button">6 bits</button><button type="button">3 bits</button><button type="button">8 bits</button><p class="why" hidden>✅ 0-63.</p></div><div class="quiz"><p><b>CoS موجود في؟</b></p><button type="button">الـ 802.1Q tag</button><button type="button">الـ IP header</button><button type="button">الـ TCP</button><p class="why" hidden>✅ Layer 2.</p></div><div class="quiz"><p><b>الأمر الأخير؟</b></p><button type="button">service-policy</button><button type="button">class-map</button><button type="button">access-list</button><p class="why" hidden>✅ يربط على الـ interface.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>The size of DSCP?</b></p><button type="button">6 bits</button><button type="button">3 bits</button><button type="button">8 bits</button><p class="why" hidden>✅ 0-63.</p></div><div class="quiz"><p><b>CoS is found in?</b></p><button type="button">the 802.1Q tag</button><button type="button">the IP header</button><button type="button">TCP</button><p class="why" hidden>✅ Layer 2.</p></div><div class="quiz"><p><b>The last command?</b></p><button type="button">service-policy</button><button type="button">class-map</button><button type="button">access-list</button><p class="why" hidden>✅ It ties it to the interface.</p></div></div></div>
+<nav class="pages"><a class="prev" href="k-07.html"><small>→ السابق</small><span>الدرس 88: Classification في QoS</span></a><a class="next" href="k-09.html"><small>التالي ←</small><span>الدرس 90: قيم IP Precedence و DSCP</span></a></nav>
+</main>
+<script>window.CARDS=[["علامة Layer 2؟","CoS"],["علامة Layer 3؟","DSCP / IP Precedence"],["الأمر؟","set dscp"],["تطبيق؟","service-policy"]];window.CARDS_EN=[["A Layer 2 label?","CoS"],["A Layer 3 label?","DSCP / IP Precedence"],["The command?","set dscp"],["Apply it?","service-policy"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

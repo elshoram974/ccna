@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 85: PAT على الراوتر</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="k-04">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u5">📚 الفهرس</a> ‹ الوحدة 5: <bdi>IP Services</bdi> ‹ <bdi>NAT</bdi></p><h1><span class="ar">الدرس 85: PAT على الراوتر</span><span class="en" dir="ltr">Lesson 85: PAT on the Router</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="cfg" id="cfg"><h2><span class="ar">الإعداد: IP الـ interface نفسه</span><span class="en" dir="ltr">Configuration: the interface own IP</span></h2><div class="ar"><pre dir="ltr">R1(config)# access-list 1 permit 192.168.1.0 0.0.0.255
+R1(config)# ip nat inside source list 1 interface g0/1 overload
+R1(config)# interface g0/0
+R1(config-if)# ip nat inside
+R1(config)# interface g0/1
+R1(config-if)# ip nat outside</pre><p>الكلمة المهمة <bdi><code>overload</code></bdi>: هي اللي بتخلي كل الأجهزة تشارك عنوان واحد.</p></div><div class="en" dir="ltr"><pre dir="ltr">R1(config)# access-list 1 permit 192.168.1.0 0.0.0.255
+R1(config)# ip nat inside source list 1 interface g0/1 overload
+R1(config)# interface g0/0
+R1(config-if)# ip nat inside
+R1(config)# interface g0/1
+R1(config-if)# ip nat outside</pre><p>The key word is <bdi><code>overload</code></bdi>: it makes all devices share one address.</p></div></section>
+<section data-sec="pool" id="pool"><h2><span class="ar">إعداد PAT بـ pool صغير</span><span class="en" dir="ltr">PAT with a small pool</span></h2><div class="ar"><pre dir="ltr">R1(config)# ip nat pool PUB 203.0.113.10 203.0.113.10 netmask 255.255.255.0
+R1(config)# ip nat inside source list 1 pool PUB overload</pre></div><div class="en" dir="ltr"><pre dir="ltr">R1(config)# ip nat pool PUB 203.0.113.10 203.0.113.10 netmask 255.255.255.0
+R1(config)# ip nat inside source list 1 pool PUB overload</pre></div></section>
+<section data-sec="verify" id="verify"><h2><span class="ar">التأكد</span><span class="en" dir="ltr">Verifying</span></h2><div class="ar"><pre dir="ltr">R1# show ip nat translations
+Pro Inside global      Inside local
+tcp 203.0.113.5:1024  192.168.1.10:1024
+tcp 203.0.113.5:1025  192.168.1.11:1024</pre><p>✏️ <b>جرّب:</b> إيه الفرق في الأمر بين Dynamic NAT و PAT؟</p><details><summary>الحل</summary><p>PAT فيه كلمة <bdi><code>overload</code></bdi> في آخر الأمر.</p></details></div><div class="en" dir="ltr"><pre dir="ltr">R1# show ip nat translations
+Pro Inside global      Inside local
+tcp 203.0.113.5:1024  192.168.1.10:1024
+tcp 203.0.113.5:1025  192.168.1.11:1024</pre><p>✏️ <b>Try it:</b> What is the difference in the command between Dynamic NAT and PAT?</p><details><summary>Answer</summary><p>PAT has the word <bdi><code>overload</code></bdi> at the end of the command.</p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>PAT = Dynamic NAT +؟</b></p><button type="button">overload</button><button type="button">static</button><button type="button">helper</button><p class="why" hidden>✅ كلمة آخر الأمر.</p></div><div class="quiz"><p><b>PAT على IP الـ interface؟</b></p><button type="button">interface g0/1 overload</button><button type="button">pool overload</button><button type="button">static</button><p class="why" hidden>✅ بيستخدم عنوانه الحالي.</p></div><div class="quiz"><p><b>الجدول بيظهر؟</b></p><button type="button">IP+port</button><button type="button">IP بس</button><button type="button">MAC</button><p class="why" hidden>✅ الـ port هو الفرق.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>PAT = Dynamic NAT plus?</b></p><button type="button">overload</button><button type="button">static</button><button type="button">helper</button><p class="why" hidden>✅ A word at the end of the command.</p></div><div class="quiz"><p><b>PAT on the interface IP?</b></p><button type="button">interface g0/1 overload</button><button type="button">pool overload</button><button type="button">static</button><p class="why" hidden>✅ It uses its current address.</p></div><div class="quiz"><p><b>The table shows?</b></p><button type="button">IP + port</button><button type="button">IP only</button><button type="button">MAC</button><p class="why" hidden>✅ The port is the difference.</p></div></div></div>
+<nav class="pages"><a class="prev" href="k-03.html"><small>→ السابق</small><span>الدرس 84: Dynamic NAT</span></a><a class="next" href="k-05.html"><small>التالي ←</small><span>الدرس 86: حل مشاكل NAT و PAT</span></a></nav>
+</main>
+<script>window.CARDS=[["الكلمة اللي تعمل PAT؟","overload"],["PAT بيستخدم؟","IP واحد + ports"],["أمر العرض؟","show ip nat translations"]];window.CARDS_EN=[["The word that makes PAT?","overload"],["PAT uses?","one IP + ports"],["The show command?","show ip nat translations"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

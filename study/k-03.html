@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 84: Dynamic NAT</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="k-03">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u5">📚 الفهرس</a> ‹ الوحدة 5: <bdi>IP Services</bdi> ‹ <bdi>NAT</bdi></p><h1><span class="ar">الدرس 84: Dynamic NAT</span><span class="en" dir="ltr">Lesson 84: Dynamic NAT</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="idea" id="idea"><h2><span class="ar">الفكرة</span><span class="en" dir="ltr">The idea</span></h2><div class="ar"><p>بدل ما تكتب ترجمة لكل جهاز، بتحط <b>pool</b> عناوين عامة، والراوتر يدّي كل جهاز داخلي واحد منها لما يطلب.</p><p>لكن لسه <b>واحد لواحد</b>: لو الـ pool خلص، الجهاز اللي بعد كده مش هيخرج.</p></div><div class="en" dir="ltr"><p>Instead of writing a translation for each device, you give a <b>pool</b> of public addresses, and the router hands one to each inside device when it asks.</p><p>Still <b>one to one</b>: when the pool runs out, the next device cannot get out.</p></div></section>
+<section data-sec="cfg" id="cfg"><h2><span class="ar">الإعداد</span><span class="en" dir="ltr">Configuration</span></h2><div class="ar"><pre dir="ltr">R1(config)# access-list 1 permit 192.168.1.0 0.0.0.255
+R1(config)# ip nat pool PUB 203.0.113.10 203.0.113.20 netmask 255.255.255.0
+R1(config)# ip nat inside source list 1 pool PUB
+R1(config)# interface g0/0
+R1(config-if)# ip nat inside
+R1(config)# interface g0/1
+R1(config-if)# ip nat outside</pre><table><tr><th>الخطوة</th><th>الأمر</th></tr><tr><td>مين يترجم</td><td><bdi><code>access-list 1 permit ...</code></bdi></td></tr><tr><td>العناوين العامة</td><td><bdi><code>ip nat pool</code></bdi></td></tr><tr><td>الربط</td><td><bdi><code>ip nat inside source list 1 pool PUB</code></bdi></td></tr></table></div><div class="en" dir="ltr"><pre dir="ltr">R1(config)# access-list 1 permit 192.168.1.0 0.0.0.255
+R1(config)# ip nat pool PUB 203.0.113.10 203.0.113.20 netmask 255.255.255.0
+R1(config)# ip nat inside source list 1 pool PUB
+R1(config)# interface g0/0
+R1(config-if)# ip nat inside
+R1(config)# interface g0/1
+R1(config-if)# ip nat outside</pre><table><tr><th>Step</th><th>Command</th></tr><tr><td>who gets translated</td><td><bdi><code>access-list 1 permit ...</code></bdi></td></tr><tr><td>the public addresses</td><td><bdi><code>ip nat pool</code></bdi></td></tr><tr><td>the link between them</td><td><bdi><code>ip nat inside source list 1 pool PUB</code></bdi></td></tr></table></div></section>
+<section data-sec="limit" id="limit"><h2><span class="ar">الحدود</span><span class="en" dir="ltr">The limits</span></h2><div class="ar"><p class="tip">الـ pool من 10 عناوين يخدم 10 جهاز بس في نفس الوقت. بعد كده الجهاز رقم 11 يتجاهل. عشان كده PAT أشهر.</p><p>✏️ <b>جرّب:</b> pool فيه 5 عناوين و 8 أجهزة بتطلب الإنترنت. إيه اللي يحصل؟</p><details><summary>الحل</summary><p>5 أجهزة تترجم، والـ3 الباقيين مش هيخرجوا لحد ما ترجع ترجمة تخلص.</p></details></div><div class="en" dir="ltr"><p class="tip">A pool of 10 addresses serves only 10 devices at the same time. The 11th is ignored. That is why PAT is more popular.</p><p>✏️ <b>Try it:</b> A pool has 5 addresses and 8 devices ask for the Internet. What happens?</p><details><summary>Answer</summary><p>5 devices are translated, and the other 3 cannot get out until a translation expires.</p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>الـ ACL في NAT بيحدد؟</b></p><button type="button">مين يترجم</button><button type="button">الـ gateway</button><button type="button">الـ pool</button><p class="why" hidden>✅ الأجهزة المسموح لها.</p></div><div class="quiz"><p><b>الـ pool خلص؟</b></p><button type="button">الجهاز الجديد ما يخرجش</button><button type="button">يشتغل عادي</button><button type="button">PAT يشتغل</button><p class="why" hidden>✅ واحد لواحد.</p></div><div class="quiz"><p><b>عشان نستخدم IP واحد للكل؟</b></p><button type="button">PAT</button><button type="button">Static</button><button type="button">Dynamic</button><p class="why" hidden>✅ overload.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>The ACL in NAT decides?</b></p><button type="button">who gets translated</button><button type="button">the gateway</button><button type="button">the pool</button><p class="why" hidden>✅ The devices allowed.</p></div><div class="quiz"><p><b>The pool is used up?</b></p><button type="button">the new device cannot get out</button><button type="button">it works normally</button><button type="button">PAT starts</button><p class="why" hidden>✅ It is one to one.</p></div><div class="quiz"><p><b>To use a single IP for everyone?</b></p><button type="button">PAT</button><button type="button">Static</button><button type="button">Dynamic</button><p class="why" hidden>✅ overload.</p></div></div></div>
+<nav class="pages"><a class="prev" href="k-02.html"><small>→ السابق</small><span>الدرس 83: Static NAT</span></a><a class="next" href="k-04.html"><small>التالي ←</small><span>الدرس 85: PAT على الراوتر</span></a></nav>
+</main>
+<script>window.CARDS=[["Dynamic NAT بيستخدم؟","pool + ACL"],["أمر الـ pool؟","ip nat pool"],["العيب؟","الـ pool بيخلص"]];window.CARDS_EN=[["Dynamic NAT uses?","a pool + an ACL"],["The pool command?","ip nat pool"],["The weakness?","the pool runs out"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

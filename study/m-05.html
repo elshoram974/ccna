@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 111: Time-Based ACL</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="m-05">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u7">📚 الفهرس</a> ‹ الوحدة 7: <bdi>Security Fundamentals</bdi> ‹ <bdi>Access Lists</bdi></p><h1><span class="ar">الدرس 111: Time-Based ACL</span><span class="en" dir="ltr">Lesson 111: Time-Based ACL</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="what" id="what"><h2><span class="ar">الفكرة</span><span class="en" dir="ltr">The idea</span></h2><div class="ar"><p>ACL بيشتغل في <b>أوقات معينة</b> بس: مثلًا يمنع الـ social media في ساعات الشغل.</p></div><div class="en" dir="ltr"><p>An ACL that works <b>only at certain times</b>: for example, block social media during working hours.</p></div></section>
+<section data-sec="cfg" id="cfg"><h2><span class="ar">الإعداد</span><span class="en" dir="ltr">Configuration</span></h2><div class="ar"><pre dir="ltr">R1(config)# time-range WORKHOURS
+R1(config-time-range)# periodic weekdays 8:00 to 17:00
+R1(config)# ip access-list extended NOWEB
+R1(config-ext-nacl)# deny tcp 192.168.1.0 0.0.0.255 any eq 80 time-range WORKHOURS
+R1(config-ext-nacl)# permit ip any any</pre><ol><li><bdi><code>time-range</code></bdi> يحدد الوقت.</li><li>نربطه بالقاعدة بـ <bdi><code>time-range <اسم></code></bdi>.</li><li>القاعدة بتشتغل في الوقت ده بس.</li></ol></div><div class="en" dir="ltr"><pre dir="ltr">R1(config)# time-range WORKHOURS
+R1(config-time-range)# periodic weekdays 8:00 to 17:00
+R1(config)# ip access-list extended NOWEB
+R1(config-ext-nacl)# deny tcp 192.168.1.0 0.0.0.255 any eq 80 time-range WORKHOURS
+R1(config-ext-nacl)# permit ip any any</pre><ol><li><bdi><code>time-range</code></bdi> sets the time.</li><li>Tie it to the rule with <bdi><code>time-range <name></code></bdi>.</li><li>The rule works only during that time.</li></ol></div></section>
+<section data-sec="clock" id="clock"><h2><span class="ar">الساعة مهمة</span><span class="en" dir="ltr">The clock matters</span></h2><div class="ar"><p class="tip">الـ time-range بيعتمد على ساعة الراوتر، فلازم تظبطها بـ <bdi><code>NTP</code></bdi> وإلا الـ ACL هيشتغل في وقت غلط.</p><pre dir="ltr">R1# show time-range
+R1# show clock</pre><p>✏️ <b>جرّب:</b> لو ساعة الراوتر ورا بساعتين؟</p><details><summary>الحل</summary><p>الـ ACL هيبدأ وينتهي متأخر ساعتين.</p></details></div><div class="en" dir="ltr"><p class="tip">The time-range depends on the router clock, so set it with <bdi><code>NTP</code></bdi> or the ACL will work at the wrong time.</p><pre dir="ltr">R1# show time-range
+R1# show clock</pre><p>✏️ <b>Try it:</b> What if the router clock is two hours behind?</p><details><summary>Answer</summary><p>The ACL starts and ends two hours late.</p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>القاعدة بتشتغل؟</b></p><button type="button">في الـ time-range بس</button><button type="button">دايمًا</button><button type="button">بالليل</button><p class="why" hidden>✅ برا الوقت بتتجاهل.</p></div><div class="quiz"><p><b>إيه اللي بيحدد الوقت؟</b></p><button type="button">ساعة الراوتر</button><button type="button">ساعة الـ PC</button><button type="button">الـ ISP</button><p class="why" hidden>✅ محتاج NTP.</p></div><div class="quiz"><p><b>periodic weekdays؟</b></p><button type="button">أيام الأسبوع</button><button type="button">كل يوم</button><button type="button">مرة</button><p class="why" hidden>✅ الإثنين لـ الجمعة.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>The rule works?</b></p><button type="button">only inside the time-range</button><button type="button">always</button><button type="button">at night</button><p class="why" hidden>✅ Outside it, it is ignored.</p></div><div class="quiz"><p><b>What sets the time?</b></p><button type="button">the router clock</button><button type="button">the PC clock</button><button type="button">the ISP</button><p class="why" hidden>✅ It needs NTP.</p></div><div class="quiz"><p><b>periodic weekdays?</b></p><button type="button">weekdays</button><button type="button">every day</button><button type="button">once</button><p class="why" hidden>✅ Monday to Friday.</p></div></div></div>
+<nav class="pages"><a class="prev" href="m-04.html"><small>→ السابق</small><span>الدرس 110: Extended ACL</span></a><a class="next" href="m-06.html"><small>التالي ←</small><span>الدرس 112: Port Security</span></a></nav>
+</main>
+<script>window.CARDS=[["time-range؟","يحدد وقت تشغيل القاعدة"],["periodic؟","وقت متكرر"],["نظبط الساعة بـ؟","NTP"]];window.CARDS_EN=[["time-range?","sets when the rule is active"],["periodic?","a repeating time"],["Set the clock with?","NTP"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

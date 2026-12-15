@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 115: DAI (Dynamic ARP Inspection)</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="m-09">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u7">📚 الفهرس</a> ‹ الوحدة 7: <bdi>Security Fundamentals</bdi> ‹ <bdi>AAA, Layer 2 security and VPN</bdi></p><h1><span class="ar">الدرس 115: DAI (Dynamic ARP Inspection)</span><span class="en" dir="ltr">Lesson 115: DAI (Dynamic ARP Inspection)</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="what" id="what"><h2><span class="ar">الفكرة</span><span class="en" dir="ltr">The idea</span></h2><div class="ar"><p>الـ <bdi><code>DAI</code></bdi> بيفحص كل <bdi><code>ARP</code></bdi> على بورتات الـ untrusted ويقارنه بـ <b>DHCP snooping binding table</b>. لو الـ MAC/IP مش متطابقين: يتمنع.</p></div><div class="en" dir="ltr"><p><bdi><code>DAI</code></bdi> checks every <bdi><code>ARP</code></bdi> on untrusted ports and compares it with the <b>DHCP snooping binding table</b>. If the MAC/IP do not match, it is blocked.</p></div></section>
+<section data-sec="cfg" id="cfg"><h2><span class="ar">الإعداد</span><span class="en" dir="ltr">Configuration</span></h2><div class="ar"><pre dir="ltr">SW1(config)# ip dhcp snooping
+SW1(config)# ip dhcp snooping vlan 10
+SW1(config)# ip arp inspection vlan 10
+SW1(config)# interface g0/1
+SW1(config-if)# ip dhcp snooping trust
+SW1(config-if)# ip arp inspection trust
+
+SW1# show ip arp inspection</pre><p class="tip">الـ DAI بيعتمد على الـ DHCP snooping. من غيره مفيش binding table يقارن بيه.</p></div><div class="en" dir="ltr"><pre dir="ltr">SW1(config)# ip dhcp snooping
+SW1(config)# ip dhcp snooping vlan 10
+SW1(config)# ip arp inspection vlan 10
+SW1(config)# interface g0/1
+SW1(config-if)# ip dhcp snooping trust
+SW1(config-if)# ip arp inspection trust
+
+SW1# show ip arp inspection</pre><p class="tip">DAI depends on DHCP snooping. Without it there is no binding table to compare with.</p></div></section>
+<section data-sec="static" id="static"><h2><span class="ar">الأجهزة بعنوان ثابت</span><span class="en" dir="ltr">Devices with a fixed address</span></h2><div class="ar"><p>الجهاز اللي عنوانه static مش في الـ binding table. بنحط له <bdi><code>ARP ACL</code></bdi>:</p><pre dir="ltr">SW1(config)# arp access-list STATIC
+SW1(config-arp-nacl)# permit ip host 192.168.1.5 mac host 0011.2233.4455
+SW1(config)# ip arp inspection filter STATIC vlan 10</pre></div><div class="en" dir="ltr"><p>A device with a static address is not in the binding table, so we give it an <bdi><code>ARP ACL</code></bdi>:</p><pre dir="ltr">SW1(config)# arp access-list STATIC
+SW1(config-arp-nacl)# permit ip host 192.168.1.5 mac host 0011.2233.4455
+SW1(config)# ip arp inspection filter STATIC vlan 10</pre></div></section>
+<section data-sec="rate" id="rate"><h2><span class="ar">حد المعدل</span><span class="en" dir="ltr">The rate limit</span></h2><div class="ar"><p>البورت untrusted بيتحدد بـ <bdi><code>15</code></bdi> ARP في الثانية افتراضيًا، وزيادته بتقفل البورت (<bdi><code>err-disabled</code></bdi>).</p><p>✏️ <b>جرّب:</b> البورت اللي ناحية السويتش التاني، trusted ولا untrusted؟</p><details><summary>الحل</summary><p>trusted، عشان الـ ARP اللي معدي بين السويتشات ما يتفحصش تاني.</p></details></div><div class="en" dir="ltr"><p>An untrusted port is limited to <bdi><code>15</code></bdi> ARPs per second by default, and going over it closes the port (<bdi><code>err-disabled</code></bdi>).</p><p>✏️ <b>Try it:</b> The port facing the other switch: trusted or untrusted?</p><details><summary>Answer</summary><p>Trusted, so the ARP passing between switches is not checked again.</p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>DAI من غير snooping؟</b></p><button type="button">مفيش binding table</button><button type="button">يشتغل</button><button type="button">أسرع</button><p class="why" hidden>✅ محتاجه.</p></div><div class="quiz"><p><b>ARP كاذب؟</b></p><button type="button">يتمنع</button><button type="button">يعدّي</button><button type="button">يتسجّل</button><p class="why" hidden>✅ لو ما طابقش.</p></div><div class="quiz"><p><b>الأجهزة الثابتة؟</b></p><button type="button">ARP ACL</button><button type="button">NAT</button><button type="button">VLAN</button><p class="why" hidden>✅ ما عندهاش binding.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>DAI without snooping?</b></p><button type="button">no binding table</button><button type="button">works</button><button type="button">faster</button><p class="why" hidden>✅ It needs it.</p></div><div class="quiz"><p><b>A fake ARP?</b></p><button type="button">is blocked</button><button type="button">passes</button><button type="button">is logged</button><p class="why" hidden>✅ If it does not match.</p></div><div class="quiz"><p><b>Fixed-address devices?</b></p><button type="button">ARP ACL</button><button type="button">NAT</button><button type="button">VLAN</button><p class="why" hidden>✅ They have no binding.</p></div></div></div>
+<nav class="pages"><a class="prev" href="m-08.html"><small>→ السابق</small><span>الدرس 114: ARP Poisoning</span></a><a class="next" href="m-10.html"><small>التالي ←</small><span>الدرس 116: AAA و 802.1X</span></a></nav>
+</main>
+<script>window.CARDS=[["DAI بيقارن بـ؟","DHCP snooping binding"],["الأمر؟","ip arp inspection vlan"],["الـ uplink؟","trusted"],["الحد الافتراضي؟","15 ARP/ثانية"]];window.CARDS_EN=[["DAI compares with?","the DHCP snooping binding"],["The command?","ip arp inspection vlan"],["The uplink?","trusted"],["The default limit?","15 ARP/second"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

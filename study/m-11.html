@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 117: AAA Authentication على الراوتر</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="m-11">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u7">📚 الفهرس</a> ‹ الوحدة 7: <bdi>Security Fundamentals</bdi> ‹ <bdi>AAA, Layer 2 security and VPN</bdi></p><h1><span class="ar">الدرس 117: AAA Authentication على الراوتر</span><span class="en" dir="ltr">Lesson 117: AAA Authentication on a Router</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="local" id="local"><h2><span class="ar">بالـ local database</span><span class="en" dir="ltr">With the local database</span></h2><div class="ar"><pre dir="ltr">R1(config)# username admin secret MyPass1
+R1(config)# aaa new-model
+R1(config)# aaa authentication login default local
+R1(config)# line vty 0 4
+R1(config-line)# login authentication default</pre><p><bdi><code>aaa new-model</code></bdi> بيفعّل AAA. بعدها <bdi><code>login authentication</code></bdi> بيشتغل من الـ method list.</p></div><div class="en" dir="ltr"><pre dir="ltr">R1(config)# username admin secret MyPass1
+R1(config)# aaa new-model
+R1(config)# aaa authentication login default local
+R1(config)# line vty 0 4
+R1(config-line)# login authentication default</pre><p><bdi><code>aaa new-model</code></bdi> turns AAA on. After that <bdi><code>login authentication</code></bdi> works from the method list.</p></div></section>
+<section data-sec="radius" id="radius"><h2><span class="ar">بـ RADIUS</span><span class="en" dir="ltr">With RADIUS</span></h2><div class="ar"><pre dir="ltr">R1(config)# radius server RAD1
+R1(config-radius-server)# address ipv4 192.168.1.50
+R1(config-radius-server)# key SharedKey1
+R1(config)# aaa authentication login default group radius local</pre><p class="tip">الـ <bdi><code>local</code></bdi> في الآخر <b>fallback</b>: لو الـ RADIUS مش شغّال تقدر تدخل بالـ local. من غيره ممكن تتقفل برّا الجهاز.</p></div><div class="en" dir="ltr"><pre dir="ltr">R1(config)# radius server RAD1
+R1(config-radius-server)# address ipv4 192.168.1.50
+R1(config-radius-server)# key SharedKey1
+R1(config)# aaa authentication login default group radius local</pre><p class="tip">The <bdi><code>local</code></bdi> at the end is the <b>fallback</b>: if the RADIUS server is down you can still log in locally. Without it you might lock yourself out of the device.</p></div></section>
+<section data-sec="verify" id="verify"><h2><span class="ar">التأكد</span><span class="en" dir="ltr">Verifying</span></h2><div class="ar"><pre dir="ltr">R1# show aaa servers
+R1# debug aaa authentication</pre><p>✏️ <b>جرّب:</b> ليه نكتب <bdi><code>local</code></bdi> بعد <bdi><code>group radius</code></bdi>؟</p><details><summary>الحل</summary><p>عشان لو السيرفر وقع لسه نقدر ندخل بحساب محلي.</p></details></div><div class="en" dir="ltr"><pre dir="ltr">R1# show aaa servers
+R1# debug aaa authentication</pre><p>✏️ <b>Try it:</b> Why write <bdi><code>local</code></bdi> after <bdi><code>group radius</code></bdi>?</p><details><summary>Answer</summary><p>So if the server goes down we can still log in with a local account.</p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>أول أمر؟</b></p><button type="button">aaa new-model</button><button type="button">login local</button><button type="button">radius</button><p class="why" hidden>✅ بيشغّل AAA.</p></div><div class="quiz"><p><b>ليه local آخر القايمة؟</b></p><button type="button">fallback</button><button type="button">سرعة</button><button type="button">تشفير</button><p class="why" hidden>✅ لو السيرفر وقع.</p></div><div class="quiz"><p><b>method list بتتحط على؟</b></p><button type="button">line vty</button><button type="button">interface</button><button type="button">router ospf</button><p class="why" hidden>✅ login authentication.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>The first command?</b></p><button type="button">aaa new-model</button><button type="button">login local</button><button type="button">radius</button><p class="why" hidden>✅ It turns AAA on.</p></div><div class="quiz"><p><b>Why is local last in the list?</b></p><button type="button">fallback</button><button type="button">speed</button><button type="button">encryption</button><p class="why" hidden>✅ If the server is down.</p></div><div class="quiz"><p><b>The method list is applied to?</b></p><button type="button">line vty</button><button type="button">interface</button><button type="button">router ospf</button><p class="why" hidden>✅ login authentication.</p></div></div></div>
+<nav class="pages"><a class="prev" href="m-10.html"><small>→ السابق</small><span>الدرس 116: AAA و 802.1X</span></a><a class="next" href="m-12.html"><small>التالي ←</small><span>الدرس 118: AAA على السويتش و 802.1X</span></a></nav>
+</main>
+<script>window.CARDS=[["تفعيل AAA؟","aaa new-model"],["الـ fallback؟","local بعد group radius"],["server RADIUS؟","radius server"]];window.CARDS_EN=[["Turn on AAA?","aaa new-model"],["The fallback?","local after group radius"],["The RADIUS server?","radius server"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 112: Port Security</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="m-06">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u7">📚 الفهرس</a> ‹ الوحدة 7: <bdi>Security Fundamentals</bdi> ‹ <bdi>AAA, Layer 2 security and VPN</bdi></p><h1><span class="ar">الدرس 112: Port Security</span><span class="en" dir="ltr">Lesson 112: Port Security</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="what" id="what"><h2><span class="ar">الفكرة</span><span class="en" dir="ltr">The idea</span></h2><div class="ar"><p>الـ <bdi><code>port-security</code></bdi> بيحدد <b>مين يقدر يستخدم</b> البورت: عدد معين من الـ MAC addresses. حد جاب جهاز غريب: البورت يتصرف.</p></div><div class="en" dir="ltr"><p><bdi><code>port-security</code></bdi> decides <b>who may use</b> the port: a set number of MAC addresses. If someone plugs in an unknown device, the port reacts.</p></div></section>
+<section data-sec="cfg" id="cfg"><h2><span class="ar">الإعداد</span><span class="en" dir="ltr">Configuration</span></h2><div class="ar"><pre dir="ltr">SW1(config)# interface fa0/1
+SW1(config-if)# switchport mode access
+SW1(config-if)# switchport port-security
+SW1(config-if)# switchport port-security maximum 2
+SW1(config-if)# switchport port-security mac-address sticky
+SW1(config-if)# switchport port-security violation shutdown</pre><ul><li><bdi><code>maximum</code></bdi>: كام MAC يتسمح (الافتراضي 1).</li><li><bdi><code>mac-address sticky</code></bdi>: يحفظ الـ MAC اللي اتعلّمه في الـ config.</li><li>لازم البورت يكون <bdi><code>access</code></bdi> أو <bdi><code>trunk</code></bdi> مظبوط، مش <bdi><code>dynamic</code></bdi>.</li></ul></div><div class="en" dir="ltr"><pre dir="ltr">SW1(config)# interface fa0/1
+SW1(config-if)# switchport mode access
+SW1(config-if)# switchport port-security
+SW1(config-if)# switchport port-security maximum 2
+SW1(config-if)# switchport port-security mac-address sticky
+SW1(config-if)# switchport port-security violation shutdown</pre><ul><li><bdi><code>maximum</code></bdi>: how many MACs are allowed (default 1).</li><li><bdi><code>mac-address sticky</code></bdi>: saves the learned MAC in the config.</li><li>The port must be a fixed <bdi><code>access</code></bdi> or <bdi><code>trunk</code></bdi>, not <bdi><code>dynamic</code></bdi>.</li></ul></div></section>
+<section data-sec="viol" id="viol"><h2><span class="ar">أوضاع الـ violation</span><span class="en" dir="ltr">The violation modes</span></h2><div class="ar"><table><tr><th>الوضع</th><th>اللي يحصل</th><th>يسجّل؟</th></tr><tr><td><bdi><code>shutdown</code></bdi> (الافتراضي)</td><td>البورت يقفل (<bdi><code>err-disabled</code></bdi>)</td><td>أيوه</td></tr><tr><td><bdi><code>restrict</code></bdi></td><td>يرمي الـ frames الغريبة</td><td>أيوه</td></tr><tr><td><bdi><code>protect</code></bdi></td><td>يرمي الـ frames الغريبة</td><td>لأ</td></tr></table></div><div class="en" dir="ltr"><table><tr><th>Mode</th><th>What happens</th><th>Logs?</th></tr><tr><td><bdi><code>shutdown</code></bdi> (default)</td><td>the port closes (<bdi><code>err-disabled</code></bdi>)</td><td>yes</td></tr><tr><td><bdi><code>restrict</code></bdi></td><td>drops the unknown frames</td><td>yes</td></tr><tr><td><bdi><code>protect</code></bdi></td><td>drops the unknown frames</td><td>no</td></tr></table></div></section>
+<section data-sec="fix" id="fix"><h2><span class="ar">فتح بورت err-disabled</span><span class="en" dir="ltr">Reopening an err-disabled port</span></h2><div class="ar"><pre dir="ltr">SW1(config-if)# shutdown
+SW1(config-if)# no shutdown
+
+SW1# show port-security interface fa0/1
+SW1# show interfaces status err-disabled</pre><p>✏️ <b>جرّب:</b> ليه نستخدم sticky؟</p><details><summary>الحل</summary><p>عشان السويتش يتعلّم الـ MACs بنفسه ويحفظهم، من غير ما تكتبهم واحد واحد.</p></details></div><div class="en" dir="ltr"><pre dir="ltr">SW1(config-if)# shutdown
+SW1(config-if)# no shutdown
+
+SW1# show port-security interface fa0/1
+SW1# show interfaces status err-disabled</pre><p>✏️ <b>Try it:</b> Why use sticky?</p><details><summary>Answer</summary><p>So the switch learns the MACs by itself and saves them, without you typing each one.</p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>الـ violation الافتراضي؟</b></p><button type="button">shutdown</button><button type="button">restrict</button><button type="button">protect</button><p class="why" hidden>✅ err-disabled.</p></div><div class="quiz"><p><b>protect بيسجّل؟</b></p><button type="button">لأ</button><button type="button">أيوه</button><button type="button">أحيانًا</button><p class="why" hidden>✅ بيرمي بس.</p></div><div class="quiz"><p><b>لفتح بورت err-disabled؟</b></p><button type="button">shutdown ثم no shutdown</button><button type="button">reload</button><button type="button">clear mac</button><p class="why" hidden>✅ تعيد تشغيله.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>The default violation?</b></p><button type="button">shutdown</button><button type="button">restrict</button><button type="button">protect</button><p class="why" hidden>✅ err-disabled.</p></div><div class="quiz"><p><b>Does protect log?</b></p><button type="button">no</button><button type="button">yes</button><button type="button">sometimes</button><p class="why" hidden>✅ It only drops.</p></div><div class="quiz"><p><b>To reopen an err-disabled port?</b></p><button type="button">shutdown then no shutdown</button><button type="button">reload</button><button type="button">clear mac</button><p class="why" hidden>✅ You restart it.</p></div></div></div>
+<nav class="pages"><a class="prev" href="m-05.html"><small>→ السابق</small><span>الدرس 111: Time-Based ACL</span></a><a class="next" href="m-07.html"><small>التالي ←</small><span>الدرس 113: DHCP Snooping</span></a></nav>
+</main>
+<script>window.CARDS=[["port-security بيحدد؟","عدد الـ MACs في البورت"],["الافتراضي للـ violation؟","shutdown"],["sticky؟","يحفظ الـ MAC"],["البورت اتقفل؟","shutdown ثم no shutdown"]];window.CARDS_EN=[["port-security limits?","the number of MACs on the port"],["The default violation?","shutdown"],["sticky?","saves the MAC"],["The port closed?","shutdown then no shutdown"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

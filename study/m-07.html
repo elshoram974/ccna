@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 113: DHCP Snooping</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="m-07">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u7">📚 الفهرس</a> ‹ الوحدة 7: <bdi>Security Fundamentals</bdi> ‹ <bdi>AAA, Layer 2 security and VPN</bdi></p><h1><span class="ar">الدرس 113: DHCP Snooping</span><span class="en" dir="ltr">Lesson 113: DHCP Snooping</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="prob" id="prob"><h2><span class="ar">المشكلة</span><span class="en" dir="ltr">The problem</span></h2><div class="ar"><p>حد يوصّل راوتر أو جهاز بيرد على الـ DHCP (<bdi><code>rogue DHCP server</code></bdi>) فيدّي الضحايا <b>gateway غلط</b> ويسرق الـ traffic.</p></div><div class="en" dir="ltr"><p>Someone plugs in a router or a device that answers DHCP (a <bdi><code>rogue DHCP server</code></bdi>), giving victims a <b>wrong gateway</b> and stealing their traffic.</p></div></section>
+<section data-sec="how" id="how"><h2><span class="ar">الحل</span><span class="en" dir="ltr">The fix</span></h2><div class="ar"><p>السويتش يعتبر البورتات:</p><table><tr><th>البورت</th><th>بيسمح بـ</th></tr><tr><td><bdi><code>Trusted</code></bdi></td><td>رسائل السيرفر (Offer, Ack)، زي الـ uplink للسيرفر الحقيقي</td></tr><tr><td><bdi><code>Untrusted</code></bdi></td><td>رسائل العميل بس. أي Offer منه بيتمنع</td></tr></table><p>وكمان السويتش بيبني <b>binding table</b>: MAC و IP و VLAN و البورت لكل جهاز خد عنوان.</p></div><div class="en" dir="ltr"><p>The switch treats ports as:</p><table><tr><th>Port</th><th>Allows</th></tr><tr><td><bdi><code>Trusted</code></bdi></td><td>server messages (Offer, Ack), like the uplink to the real server</td></tr><tr><td><bdi><code>Untrusted</code></bdi></td><td>client messages only. Any Offer from it is blocked</td></tr></table><p>The switch also builds a <b>binding table</b>: MAC, IP, VLAN and port for each device that got an address.</p></div></section>
+<section data-sec="cfg" id="cfg"><h2><span class="ar">الإعداد</span><span class="en" dir="ltr">Configuration</span></h2><div class="ar"><pre dir="ltr">SW1(config)# ip dhcp snooping
+SW1(config)# ip dhcp snooping vlan 10
+SW1(config)# interface g0/1
+SW1(config-if)# ip dhcp snooping trust
+SW1(config)# interface range fa0/1-24
+SW1(config-if-range)# ip dhcp snooping limit rate 15
+
+SW1# show ip dhcp snooping binding</pre><p class="tip">بورتات الـ access كلها <bdi><code>untrusted</code></bdi> افتراضيًا. بتفتح بس البورت اللي ناحية الـ DHCP server الحقيقي.</p></div><div class="en" dir="ltr"><pre dir="ltr">SW1(config)# ip dhcp snooping
+SW1(config)# ip dhcp snooping vlan 10
+SW1(config)# interface g0/1
+SW1(config-if)# ip dhcp snooping trust
+SW1(config)# interface range fa0/1-24
+SW1(config-if-range)# ip dhcp snooping limit rate 15
+
+SW1# show ip dhcp snooping binding</pre><p class="tip">All access ports are <bdi><code>untrusted</code></bdi> by default. You open only the port facing the real DHCP server.</p></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>Offer على untrusted؟</b></p><button type="button">يتمنع</button><button type="button">يعدّي</button><button type="button">يتسجّل بس</button><p class="why" hidden>✅ بيحمي من السيرفر المزيف.</p></div><div class="quiz"><p><b>الـ binding table بتفيد؟</b></p><button type="button">DAI</button><button type="button">DNS</button><button type="button">OSPF</button><p class="why" hidden>✅ بتبني عليها DAI.</p></div><div class="quiz"><p><b>البورت الافتراضي؟</b></p><button type="button">untrusted</button><button type="button">trusted</button><button type="button">down</button><p class="why" hidden>✅ لازم تفتح الـ uplink.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>An Offer on an untrusted port?</b></p><button type="button">is blocked</button><button type="button">passes</button><button type="button">is only logged</button><p class="why" hidden>✅ It protects from the fake server.</p></div><div class="quiz"><p><b>The binding table helps?</b></p><button type="button">DAI</button><button type="button">DNS</button><button type="button">OSPF</button><p class="why" hidden>✅ DAI is built on it.</p></div><div class="quiz"><p><b>The default port state?</b></p><button type="button">untrusted</button><button type="button">trusted</button><button type="button">down</button><p class="why" hidden>✅ You must open the uplink.</p></div></div></div>
+<nav class="pages"><a class="prev" href="m-06.html"><small>→ السابق</small><span>الدرس 112: Port Security</span></a><a class="next" href="m-08.html"><small>التالي ←</small><span>الدرس 114: ARP Poisoning</span></a></nav>
+</main>
+<script>window.CARDS=[["rogue DHCP؟","سيرفر مزيف"],["trusted؟","بورت السيرفر الحقيقي"],["binding table؟","MAC+IP+VLAN+port"],["limit rate؟","يحد رسائل DHCP"]];window.CARDS_EN=[["rogue DHCP?","a fake server"],["trusted?","the port to the real server"],["binding table?","MAC+IP+VLAN+port"],["limit rate?","limits DHCP messages"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

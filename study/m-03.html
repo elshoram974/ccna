@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 109: Standard ACL</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="m-03">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u7">📚 الفهرس</a> ‹ الوحدة 7: <bdi>Security Fundamentals</bdi> ‹ <bdi>Access Lists</bdi></p><h1><span class="ar">الدرس 109: Standard ACL</span><span class="en" dir="ltr">Lesson 109: Standard ACL</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="num" id="num"><h2><span class="ar">الإعداد (رقمي)</span><span class="en" dir="ltr">Configuration (numbered)</span></h2><div class="ar"><pre dir="ltr">R1(config)# access-list 1 deny 192.168.1.10
+R1(config)# access-list 1 permit 192.168.1.0 0.0.0.255
+R1(config)# interface g0/1
+R1(config-if)# ip access-group 1 out</pre><p>السطر الأول بيمنع جهاز واحد، التاني بيسمح لباقي الشبكة، والباقي <bdi><code>implicit deny</code></bdi>.</p></div><div class="en" dir="ltr"><pre dir="ltr">R1(config)# access-list 1 deny 192.168.1.10
+R1(config)# access-list 1 permit 192.168.1.0 0.0.0.255
+R1(config)# interface g0/1
+R1(config-if)# ip access-group 1 out</pre><p>The first line blocks one host, the second allows the rest of the network, and the rest hits the <bdi><code>implicit deny</code></bdi>.</p></div></section>
+<section data-sec="named" id="named"><h2><span class="ar">الإعداد (Named)</span><span class="en" dir="ltr">Configuration (named)</span></h2><div class="ar"><pre dir="ltr">R1(config)# ip access-list standard BLOCK-PC
+R1(config-std-nacl)# deny host 192.168.1.10
+R1(config-std-nacl)# permit 192.168.1.0 0.0.0.255
+R1(config)# interface g0/1
+R1(config-if)# ip access-group BLOCK-PC out</pre><p class="tip">الـ named ACL تقدر <b>تمسح سطر</b> أو تحط سطر في النص. بالرقمي لازم تمسح الكل وتكتب تاني.</p></div><div class="en" dir="ltr"><pre dir="ltr">R1(config)# ip access-list standard BLOCK-PC
+R1(config-std-nacl)# deny host 192.168.1.10
+R1(config-std-nacl)# permit 192.168.1.0 0.0.0.255
+R1(config)# interface g0/1
+R1(config-if)# ip access-group BLOCK-PC out</pre><p class="tip">With a named ACL you can <b>delete a line</b> or insert one in the middle. With a numbered one you must delete it all and write it again.</p></div></section>
+<section data-sec="vty" id="vty"><h2><span class="ar">حماية الـ SSH/Telnet</span><span class="en" dir="ltr">Protecting SSH/Telnet</span></h2><div class="ar"><pre dir="ltr">R1(config)# access-list 5 permit 192.168.1.100
+R1(config)# line vty 0 4
+R1(config-line)# access-class 5 in</pre><p>بنستخدم <bdi><code>access-class</code></bdi> على الـ <bdi><code>vty</code></bdi> مش <bdi><code>ip access-group</code></bdi>.</p></div><div class="en" dir="ltr"><pre dir="ltr">R1(config)# access-list 5 permit 192.168.1.100
+R1(config)# line vty 0 4
+R1(config-line)# access-class 5 in</pre><p>We use <bdi><code>access-class</code></bdi> on the <bdi><code>vty</code></bdi>, not <bdi><code>ip access-group</code></bdi>.</p></div></section>
+<section data-sec="verify" id="verify"><h2><span class="ar">التأكد</span><span class="en" dir="ltr">Verifying</span></h2><div class="ar"><pre dir="ltr">R1# show access-lists
+Standard IP access list 1
+    10 deny   192.168.1.10 (4 matches)
+    20 permit 192.168.1.0, wildcard bits 0.0.0.255
+R1# show ip interface g0/1</pre><p>✏️ <b>جرّب:</b> عايز تمنع <bdi><code>10.0.0.5</code></bdi> بس وتسمح للباقي. اكتب الـ ACL.</p><details><summary>الحل</summary><p><bdi><code>access-list 2 deny host 10.0.0.5</code></bdi> وبعدين <bdi><code>access-list 2 permit any</code></bdi>.</p></details></div><div class="en" dir="ltr"><pre dir="ltr">R1# show access-lists
+Standard IP access list 1
+    10 deny   192.168.1.10 (4 matches)
+    20 permit 192.168.1.0, wildcard bits 0.0.0.255
+R1# show ip interface g0/1</pre><p>✏️ <b>Try it:</b> You want to block only <bdi><code>10.0.0.5</code></bdi> and allow the rest. Write the ACL.</p><details><summary>Answer</summary><p><bdi><code>access-list 2 deny host 10.0.0.5</code></bdi> then <bdi><code>access-list 2 permit any</code></bdi>.</p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>لتطبيق ACL على interface؟</b></p><button type="button">ip access-group</button><button type="button">access-class</button><button type="button">ip acl</button><p class="why" hidden>✅ in أو out.</p></div><div class="quiz"><p><b>لحماية الـ vty؟</b></p><button type="button">access-class</button><button type="button">ip access-group</button><button type="button">access-list</button><p class="why" hidden>✅ على السطر.</p></div><div class="quiz"><p><b>deny بدون permit؟</b></p><button type="button">كل حاجة تتمنع</button><button type="button">يشتغل</button><button type="button">خطأ</button><p class="why" hidden>✅ implicit deny.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>To apply an ACL on an interface?</b></p><button type="button">ip access-group</button><button type="button">access-class</button><button type="button">ip acl</button><p class="why" hidden>✅ in or out.</p></div><div class="quiz"><p><b>To protect the vty?</b></p><button type="button">access-class</button><button type="button">ip access-group</button><button type="button">access-list</button><p class="why" hidden>✅ On the line.</p></div><div class="quiz"><p><b>deny without permit?</b></p><button type="button">everything is blocked</button><button type="button">it works</button><button type="button">an error</button><p class="why" hidden>✅ The implicit deny.</p></div></div></div>
+<nav class="pages"><a class="prev" href="m-02.html"><small>→ السابق</small><span>الدرس 108: مقدمة في Access-Lists</span></a><a class="next" href="m-04.html"><small>التالي ←</small><span>الدرس 110: Extended ACL</span></a></nav>
+</main>
+<script>window.CARDS=[["تطبيق ACL؟","ip access-group"],["على الـ vty؟","access-class"],["عرض الـ ACLs؟","show access-lists"],["host؟","جهاز واحد"]];window.CARDS_EN=[["Apply an ACL?","ip access-group"],["On the vty?","access-class"],["Show the ACLs?","show access-lists"],["host?","one device"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

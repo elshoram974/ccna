@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 118: AAA على السويتش و 802.1X</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="m-12">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u7">📚 الفهرس</a> ‹ الوحدة 7: <bdi>Security Fundamentals</bdi> ‹ <bdi>AAA, Layer 2 security and VPN</bdi></p><h1><span class="ar">الدرس 118: AAA على السويتش و 802.1X</span><span class="en" dir="ltr">Lesson 118: AAA on a Switch and 802.1X</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="login" id="login"><h2><span class="ar">الدخول للسويتش</span><span class="en" dir="ltr">Logging in to the switch</span></h2><div class="ar"><p>نفس الراوتر: <bdi><code>aaa new-model</code></bdi> و <bdi><code>aaa authentication login default group radius local</code></bdi>.</p></div><div class="en" dir="ltr"><p>Same as the router: <bdi><code>aaa new-model</code></bdi> and <bdi><code>aaa authentication login default group radius local</code></bdi>.</p></div></section>
+<section data-sec="dot1x" id="dot1x"><h2><span class="ar">إعداد 802.1X على البورتات</span><span class="en" dir="ltr">802.1X on the ports</span></h2><div class="ar"><pre dir="ltr">SW1(config)# aaa new-model
+SW1(config)# radius server RAD1
+SW1(config-radius-server)# address ipv4 192.168.1.50
+SW1(config-radius-server)# key SharedKey1
+SW1(config)# aaa authentication dot1x default group radius
+SW1(config)# dot1x system-auth-control
+SW1(config)# interface fa0/1
+SW1(config-if)# switchport mode access
+SW1(config-if)# authentication port-control auto
+SW1(config-if)# dot1x pae authenticator</pre><ol><li>فعّل AAA وعرّف السيرفر.</li><li>فعّل 802.1X عالميًا.</li><li>على كل بورت: <bdi><code>access</code></bdi> و <bdi><code>port-control auto</code></bdi>.</li></ol></div><div class="en" dir="ltr"><pre dir="ltr">SW1(config)# aaa new-model
+SW1(config)# radius server RAD1
+SW1(config-radius-server)# address ipv4 192.168.1.50
+SW1(config-radius-server)# key SharedKey1
+SW1(config)# aaa authentication dot1x default group radius
+SW1(config)# dot1x system-auth-control
+SW1(config)# interface fa0/1
+SW1(config-if)# switchport mode access
+SW1(config-if)# authentication port-control auto
+SW1(config-if)# dot1x pae authenticator</pre><ol><li>Turn on AAA and define the server.</li><li>Turn on 802.1X globally.</li><li>On each port: <bdi><code>access</code></bdi> and <bdi><code>port-control auto</code></bdi>.</li></ol></div></section>
+<section data-sec="verify" id="verify"><h2><span class="ar">التأكد</span><span class="en" dir="ltr">Verifying</span></h2><div class="ar"><pre dir="ltr">SW1# show dot1x all
+SW1# show authentication sessions</pre><p class="tip">من غير ما الجهاز يثبت هويته، البورت بيسمح بـ <bdi><code>EAPOL</code></bdi> بس: مفيش traffic تاني.</p></div><div class="en" dir="ltr"><pre dir="ltr">SW1# show dot1x all
+SW1# show authentication sessions</pre><p class="tip">Until the device proves its identity, the port allows <bdi><code>EAPOL</code></bdi> only: no other traffic.</p></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>الـ 802.1X بيتطبق؟</b></p><button type="button">على البورت</button><button type="button">على الـ VLAN</button><button type="button">على الـ router</button><p class="why" hidden>✅ access port.</p></div><div class="quiz"><p><b>port-control auto معناه؟</b></p><button type="button">لازم auth</button><button type="button">مفتوح</button><button type="button">مقفول</button><p class="why" hidden>✅ يتحقق الأول.</p></div><div class="quiz"><p><b>قبل الـ auth يعدّي؟</b></p><button type="button">EAPOL</button><button type="button">كل حاجة</button><button type="button">DNS</button><p class="why" hidden>✅ بس.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>802.1X is applied?</b></p><button type="button">on the port</button><button type="button">on the VLAN</button><button type="button">on the router</button><p class="why" hidden>✅ An access port.</p></div><div class="quiz"><p><b>port-control auto means?</b></p><button type="button">authentication is needed</button><button type="button">open</button><button type="button">closed</button><p class="why" hidden>✅ It verifies first.</p></div><div class="quiz"><p><b>Before auth what passes?</b></p><button type="button">EAPOL</button><button type="button">everything</button><button type="button">DNS</button><p class="why" hidden>✅ Only that.</p></div></div></div>
+<nav class="pages"><a class="prev" href="m-11.html"><small>→ السابق</small><span>الدرس 117: AAA Authentication على الراوتر</span></a><a class="next" href="m-13.html"><small>التالي ←</small><span>الدرس 119: مقدمة في Firewalls</span></a></nav>
+</main>
+<script>window.CARDS=[["تفعيل 802.1X؟","dot1x system-auth-control"],["البورت؟","authentication port-control auto"],["قبل الـ auth؟","EAPOL بس"]];window.CARDS_EN=[["Turn on 802.1X?","dot1x system-auth-control"],["The port?","authentication port-control auto"],["Before auth?","EAPOL only"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

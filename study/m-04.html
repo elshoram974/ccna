@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 110: Extended ACL</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="m-04">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u7">📚 الفهرس</a> ‹ الوحدة 7: <bdi>Security Fundamentals</bdi> ‹ <bdi>Access Lists</bdi></p><h1><span class="ar">الدرس 110: Extended ACL</span><span class="en" dir="ltr">Lesson 110: Extended ACL</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="syntax" id="syntax"><h2><span class="ar">الصيغة</span><span class="en" dir="ltr">The syntax</span></h2><div class="ar"><pre dir="ltr">access-list 100 permit tcp &lt;source&gt; &lt;dest&gt; eq &lt;port&gt;</pre><table><tr><th>الجزء</th><th>معناه</th></tr><tr><td><bdi><code>permit/deny</code></bdi></td><td>القرار</td></tr><tr><td><bdi><code>tcp/udp/icmp/ip</code></bdi></td><td>الـ protocol (<bdi><code>ip</code></bdi> = أي حاجة)</td></tr><tr><td>source و dest</td><td>IP + wildcard، أو <bdi><code>host</code></bdi>، أو <bdi><code>any</code></bdi></td></tr><tr><td><bdi><code>eq 80</code></bdi></td><td>الـ port: <bdi><code>eq</code></bdi>، <bdi><code>gt</code></bdi>، <bdi><code>lt</code></bdi>، <bdi><code>range</code></bdi></td></tr></table></div><div class="en" dir="ltr"><pre dir="ltr">access-list 100 permit tcp &lt;source&gt; &lt;dest&gt; eq &lt;port&gt;</pre><table><tr><th>Part</th><th>Meaning</th></tr><tr><td><bdi><code>permit/deny</code></bdi></td><td>the decision</td></tr><tr><td><bdi><code>tcp/udp/icmp/ip</code></bdi></td><td>the protocol (<bdi><code>ip</code></bdi> = anything)</td></tr><tr><td>source and dest</td><td>IP + wildcard, or <bdi><code>host</code></bdi>, or <bdi><code>any</code></bdi></td></tr><tr><td><bdi><code>eq 80</code></bdi></td><td>the port: <bdi><code>eq</code></bdi>, <bdi><code>gt</code></bdi>, <bdi><code>lt</code></bdi>, <bdi><code>range</code></bdi></td></tr></table></div></section>
+<section data-sec="ex" id="ex"><h2><span class="ar">مثال</span><span class="en" dir="ltr">An example</span></h2><div class="ar"><pre dir="ltr">R1(config)# ip access-list extended WEB-ONLY
+R1(config-ext-nacl)# permit tcp 192.168.1.0 0.0.0.255 host 10.0.0.5 eq 80
+R1(config-ext-nacl)# permit tcp 192.168.1.0 0.0.0.255 host 10.0.0.5 eq 443
+R1(config-ext-nacl)# deny ip any any log
+R1(config)# interface g0/0
+R1(config-if)# ip access-group WEB-ONLY in</pre><p>الشبكة تقدر تفتح موقع <bdi><code>10.0.0.5</code></bdi> بس، وأي حاجة تانية تتمنع وتتسجّل.</p></div><div class="en" dir="ltr"><pre dir="ltr">R1(config)# ip access-list extended WEB-ONLY
+R1(config-ext-nacl)# permit tcp 192.168.1.0 0.0.0.255 host 10.0.0.5 eq 80
+R1(config-ext-nacl)# permit tcp 192.168.1.0 0.0.0.255 host 10.0.0.5 eq 443
+R1(config-ext-nacl)# deny ip any any log
+R1(config)# interface g0/0
+R1(config-if)# ip access-group WEB-ONLY in</pre><p>The network can open the site on <bdi><code>10.0.0.5</code></bdi> only, and anything else is blocked and logged.</p></div></section>
+<section data-sec="icmp" id="icmp"><h2><span class="ar">مثال: ping</span><span class="en" dir="ltr">Example: ping</span></h2><div class="ar"><pre dir="ltr">permit icmp any any echo-reply
+deny icmp any any echo</pre><p class="tip">بتحطه <b>قريب من الـ source</b>: مفيش داعي الـ traffic يمشي في الشبكة وبعدين يتمنع.</p></div><div class="en" dir="ltr"><pre dir="ltr">permit icmp any any echo-reply
+deny icmp any any echo</pre><p class="tip">Place it <b>close to the source</b>: there is no reason for the traffic to cross the network and be blocked later.</p></div></section>
+<section data-sec="lab" id="lab"><h2><span class="ar">تمرين</span><span class="en" dir="ltr">Exercise</span></h2><div class="ar"><p>✏️ <b>جرّب:</b> اسمح لـ <bdi><code>192.168.1.0/24</code></bdi> بـ DNS (UDP 53) لـ <bdi><code>8.8.8.8</code></bdi>.</p><details><summary>الحل</summary><p><bdi><code>permit udp 192.168.1.0 0.0.0.255 host 8.8.8.8 eq 53</code></bdi></p></details></div><div class="en" dir="ltr"><p>✏️ <b>Try it:</b> Allow <bdi><code>192.168.1.0/24</code></bdi> to use DNS (UDP 53) to <bdi><code>8.8.8.8</code></bdi>.</p><details><summary>Answer</summary><p><bdi><code>permit udp 192.168.1.0 0.0.0.255 host 8.8.8.8 eq 53</code></bdi></p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>ip في extended معناها؟</b></p><button type="button">أي protocol</button><button type="button">IPv6</button><button type="button">ICMP</button><p class="why" hidden>✅ أوسع من tcp/udp.</p></div><div class="quiz"><p><b>extended بيتحط؟</b></p><button type="button">قريب من الـ source</button><button type="button">قريب من الـ destination</button><button type="button">في النص</button><p class="why" hidden>✅ يوقف بدري.</p></div><div class="quiz"><p><b>eq 443؟</b></p><button type="button">HTTPS</button><button type="button">HTTP</button><button type="button">DNS</button><p class="why" hidden>✅ بورت 443.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>ip in an extended ACL means?</b></p><button type="button">any protocol</button><button type="button">IPv6</button><button type="button">ICMP</button><p class="why" hidden>✅ Wider than tcp/udp.</p></div><div class="quiz"><p><b>extended is placed?</b></p><button type="button">close to the source</button><button type="button">close to the destination</button><button type="button">in the middle</button><p class="why" hidden>✅ It stops traffic early.</p></div><div class="quiz"><p><b>eq 443?</b></p><button type="button">HTTPS</button><button type="button">HTTP</button><button type="button">DNS</button><p class="why" hidden>✅ Port 443.</p></div></div></div>
+<nav class="pages"><a class="prev" href="m-03.html"><small>→ السابق</small><span>الدرس 109: Standard ACL</span></a><a class="next" href="m-05.html"><small>التالي ←</small><span>الدرس 111: Time-Based ACL</span></a></nav>
+</main>
+<script>window.CARDS=[["extended بيفلتر بـ؟","protocol, IPs, ports"],["أرقام extended؟","100-199"],["port 80؟","eq 80"],["log؟","يسجّل المطابقات"]];window.CARDS_EN=[["extended filters by?","protocol, IPs, ports"],["extended numbers?","100-199"],["port 80?","eq 80"],["log?","records the matches"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

@@ -254,13 +254,13 @@
    {
     "name": "AAA, Layer 2 security and VPN",
     "pdfs": [
-     "AAA and 802.1x authentication",
-     "AAA authentication on cisco IOS",
-     "AAA configuration on cisco switch",
      "How to configure port-security on cisco switch",
      "DHCP snooping",
      "ARP poisoning",
      "DAI (dynamic ARP inspection)",
+     "AAA and 802.1x authentication",
+     "AAA authentication on cisco IOS",
+     "AAA configuration on cisco switch",
      "Introduction to firewalls",
      "Introduction to VPNS"
     ]

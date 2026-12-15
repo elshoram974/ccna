@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 81: إعداد SNMPv3</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="j-08">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u5">📚 الفهرس</a> ‹ الوحدة 5: <bdi>IP Services</bdi> ‹ <bdi>SNMP</bdi></p><h1><span class="ar">الدرس 81: إعداد SNMPv3</span><span class="en" dir="ltr">Lesson 81: SNMPv3 Configuration</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="why" id="why"><h2><span class="ar">ليه v3</span><span class="en" dir="ltr">Why v3</span></h2><div class="ar"><p>في v3 مفيش community string بنص عادي. فيه <b>مستخدمين</b> وفي ثلاث مستويات أمان:</p><table><tr><th>المستوى</th><th>Authentication</th><th>Encryption</th></tr><tr><td><bdi><code>noAuthNoPriv</code></bdi></td><td>لأ</td><td>لأ</td></tr><tr><td><bdi><code>authNoPriv</code></bdi></td><td>أيوه</td><td>لأ</td></tr><tr><td><bdi><code>authPriv</code></bdi></td><td>أيوه</td><td>أيوه</td></tr></table></div><div class="en" dir="ltr"><p>In v3 there is no plain-text community string. There are <b>users</b> and three security levels:</p><table><tr><th>Level</th><th>Authentication</th><th>Encryption</th></tr><tr><td><bdi><code>noAuthNoPriv</code></bdi></td><td>no</td><td>no</td></tr><tr><td><bdi><code>authNoPriv</code></bdi></td><td>yes</td><td>no</td></tr><tr><td><bdi><code>authPriv</code></bdi></td><td>yes</td><td>yes</td></tr></table></div></section>
+<section data-sec="cfg" id="cfg"><h2><span class="ar">الإعداد</span><span class="en" dir="ltr">Configuration</span></h2><div class="ar"><pre dir="ltr">R1(config)# snmp-server group ADMINS v3 priv
+R1(config)# snmp-server user BOB ADMINS v3 auth sha AuthPass1 priv aes 128 PrivPass1
+R1(config)# snmp-server host 192.168.1.100 version 3 priv BOB</pre><ol><li>اعمل <bdi><code>group</code></bdi> بمستوى <bdi><code>priv</code></bdi>.</li><li>اعمل <bdi><code>user</code></bdi> جوّا الـ group، مع باسورد التوثيق (<bdi><code>auth</code></bdi>) وباسورد التشفير (<bdi><code>priv</code></bdi>).</li><li>قول للجهاز يبعت traps لسيرفر بالـ user ده.</li></ol><p class="tip">الـ <bdi><code>priv</code></bdi> يعني auth + تشفير. ده الأكثر أمانًا.</p></div><div class="en" dir="ltr"><pre dir="ltr">R1(config)# snmp-server group ADMINS v3 priv
+R1(config)# snmp-server user BOB ADMINS v3 auth sha AuthPass1 priv aes 128 PrivPass1
+R1(config)# snmp-server host 192.168.1.100 version 3 priv BOB</pre><ol><li>Create a <bdi><code>group</code></bdi> with the <bdi><code>priv</code></bdi> level.</li><li>Create a <bdi><code>user</code></bdi> inside the group, with an authentication password (<bdi><code>auth</code></bdi>) and an encryption password (<bdi><code>priv</code></bdi>).</li><li>Tell the device to send traps to a server with that user.</li></ol><p class="tip"><bdi><code>priv</code></bdi> means auth plus encryption. It is the most secure.</p></div></section>
+<section data-sec="lab" id="lab"><h2><span class="ar">تمرين</span><span class="en" dir="ltr">Exercise</span></h2><div class="ar"><p>✏️ <b>جرّب:</b> أنهي مستوى يوفر تشفير؟</p><details><summary>الحل</summary><p><bdi><code>authPriv</code></bdi>، وبيتكتب <bdi><code>priv</code></bdi> في الـ group.</p></details></div><div class="en" dir="ltr"><p>✏️ <b>Try it:</b> Which level provides encryption?</p><details><summary>Answer</summary><p><bdi><code>authPriv</code></bdi>, written as <bdi><code>priv</code></bdi> in the group.</p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>الـ priv معناها؟</b></p><button type="button">تشفير</button><button type="button">قراءة بس</button><button type="button">trap</button><p class="why" hidden>✅ التشفير بالإضافة للتوثيق.</p></div><div class="quiz"><p><b>v3 بيستخدم؟</b></p><button type="button">users</button><button type="button">community</button><button type="button">ACL</button><p class="why" hidden>✅ بدل الـ community string.</p></div><div class="quiz"><p><b>أول خطوة؟</b></p><button type="button">group</button><button type="button">host</button><button type="button">trap</button><p class="why" hidden>✅ الـ user بيتحط داخل group.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>What does priv mean?</b></p><button type="button">encryption</button><button type="button">read only</button><button type="button">a trap</button><p class="why" hidden>✅ Encryption on top of authentication.</p></div><div class="quiz"><p><b>v3 uses?</b></p><button type="button">users</button><button type="button">community</button><button type="button">ACL</button><p class="why" hidden>✅ Instead of the community string.</p></div><div class="quiz"><p><b>The first step?</b></p><button type="button">the group</button><button type="button">the host</button><button type="button">a trap</button><p class="why" hidden>✅ The user goes inside a group.</p></div></div></div>
+<nav class="pages"><a class="prev" href="j-07.html"><small>→ السابق</small><span>الدرس 80: إعداد SNMPv2</span></a><a class="next" href="index.html"><small>خلصت المتاح</small><span>الفهرس</span></a></nav>
+</main>
+<script>window.CARDS=[["أكتر مستوى أمان في v3؟","authPriv"],["إزاي تضيف user؟","snmp-server user"],["v3 بدل community؟","users وgroups"]];window.CARDS_EN=[["The most secure level in v3?","authPriv"],["How do you add a user?","snmp-server user"],["v3 instead of community?","users and groups"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

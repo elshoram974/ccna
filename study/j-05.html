@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 78: الراوتر كـ DHCP Client</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="j-05">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u5">📚 الفهرس</a> ‹ الوحدة 5: <bdi>IP Services</bdi> ‹ <bdi>DHCP</bdi></p><h1><span class="ar">الدرس 78: الراوتر كـ DHCP Client</span><span class="en" dir="ltr">Lesson 78: A Router as a DHCP Client</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="why" id="why"><h2><span class="ar">الحالة</span><span class="en" dir="ltr">The case</span></h2><div class="ar"><p>أحيانًا الراوتر نفسه يحتاج عنوان من الـ ISP، زي راوتر البيت اللي بياخد IP من مزوّد الإنترنت.</p></div><div class="en" dir="ltr"><p>Sometimes the router itself needs an address from the ISP, like a home router that gets its IP from the internet provider.</p></div></section>
+<section data-sec="cfg" id="cfg"><h2><span class="ar">الإعداد</span><span class="en" dir="ltr">Configuration</span></h2><div class="ar"><pre dir="ltr">R1(config)# interface gigabitEthernet 0/1
+R1(config-if)# ip address dhcp
+R1(config-if)# no shutdown
+
+R1# show ip interface brief
+R1# show dhcp lease</pre><p>بعد كده الراوتر هيبعت Discover ويخد IP، وممكن ياخد كمان default route من الـ DHCP.</p></div><div class="en" dir="ltr"><pre dir="ltr">R1(config)# interface gigabitEthernet 0/1
+R1(config-if)# ip address dhcp
+R1(config-if)# no shutdown
+
+R1# show ip interface brief
+R1# show dhcp lease</pre><p>After that the router sends a Discover and gets an IP, and it can also receive a default route from the DHCP.</p></div></section>
+<section data-sec="check" id="check"><h2><span class="ar">لو العنوان مجاش</span><span class="en" dir="ltr">If no address arrives</span></h2><div class="ar"><ul><li>اتأكد إن الـ interface <bdi><code>up</code></bdi>.</li><li>اتأكد إن الكابل ناحية الـ ISP.</li><li>شوف <bdi><code>show dhcp lease</code></bdi> للـ lease الحالي.</li><li>جرّب <bdi><code>shutdown</code></bdi> و <bdi><code>no shutdown</code></bdi>.</li></ul><p>✏️ <b>جرّب:</b> إيه الأمر اللي بيخلي interface ياخد IP من DHCP؟</p><details><summary>الحل</summary><p><bdi><code>ip address dhcp</code></bdi> تحت الـ interface.</p></details></div><div class="en" dir="ltr"><ul><li>Make sure the interface is <bdi><code>up</code></bdi>.</li><li>Make sure the cable goes to the ISP.</li><li>Look at <bdi><code>show dhcp lease</code></bdi> for the current lease.</li><li>Try <bdi><code>shutdown</code></bdi> then <bdi><code>no shutdown</code></bdi>.</li></ul><p>✏️ <b>Try it:</b> Which command makes an interface take its IP from DHCP?</p><details><summary>Answer</summary><p><bdi><code>ip address dhcp</code></bdi> under the interface.</p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>الأمر؟</b></p><button type="button">ip address dhcp</button><button type="button">ip dhcp client</button><button type="button">dhcp enable</button><p class="why" hidden>✅ تحت الـ interface.</p></div><div class="quiz"><p><b>لو الـ interface down؟</b></p><button type="button">مش هياخد IP</button><button type="button">ياخد عادي</button><button type="button">ياخد APIPA</button><p class="why" hidden>✅ لازم no shutdown.</p></div><div class="quiz"><p><b>أمر عرض الـ lease؟</b></p><button type="button">show dhcp lease</button><button type="button">show ip lease</button><button type="button">show ip dhcp</button><p class="why" hidden>✅ ده اللي يظهر الإيجار.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>The command?</b></p><button type="button">ip address dhcp</button><button type="button">ip dhcp client</button><button type="button">dhcp enable</button><p class="why" hidden>✅ Under the interface.</p></div><div class="quiz"><p><b>If the interface is down?</b></p><button type="button">it will not get an IP</button><button type="button">it gets one normally</button><button type="button">it gets APIPA</button><p class="why" hidden>✅ You need no shutdown.</p></div><div class="quiz"><p><b>The command to show the lease?</b></p><button type="button">show dhcp lease</button><button type="button">show ip lease</button><button type="button">show ip dhcp</button><p class="why" hidden>✅ It shows the rental.</p></div></div></div>
+<nav class="pages"><a class="prev" href="j-04.html"><small>→ السابق</small><span>الدرس 77: DHCP Relay Agent</span></a><a class="next" href="j-06.html"><small>التالي ←</small><span>الدرس 79: مقدمة في SNMP</span></a></nav>
+</main>
+<script>window.CARDS=[["راوتر كـ DHCP client؟","ip address dhcp"],["عرض الـ lease؟","show dhcp lease"]];window.CARDS_EN=[["A router as a DHCP client?","ip address dhcp"],["Show the lease?","show dhcp lease"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 76: إعداد DHCP Server على Cisco</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="j-03">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u5">📚 الفهرس</a> ‹ الوحدة 5: <bdi>IP Services</bdi> ‹ <bdi>DHCP</bdi></p><h1><span class="ar">الدرس 76: إعداد DHCP Server على Cisco</span><span class="en" dir="ltr">Lesson 76: DHCP Server on Cisco</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="cfg" id="cfg"><h2><span class="ar">الإعداد</span><span class="en" dir="ltr">Configuration</span></h2><div class="ar"><pre dir="ltr">R1(config)# ip dhcp excluded-address 192.168.1.1 192.168.1.10
+R1(config)# ip dhcp pool LAN
+R1(dhcp-config)# network 192.168.1.0 255.255.255.0
+R1(dhcp-config)# default-router 192.168.1.1
+R1(dhcp-config)# dns-server 8.8.8.8
+R1(dhcp-config)# lease 1</pre><table><tr><th>الأمر</th><th>بيعمل إيه</th></tr><tr><td><bdi><code>excluded-address</code></bdi></td><td>عناوين السيرفر ما يوزّعهاش (الـ gateway مثلًا)</td></tr><tr><td><bdi><code>pool</code></bdi></td><td>اسم المجموعة</td></tr><tr><td><bdi><code>network</code></bdi></td><td>الشبكة اللي يوزّع منها</td></tr><tr><td><bdi><code>default-router</code></bdi></td><td>الـ gateway اللي يتبعت للعميل</td></tr><tr><td><bdi><code>lease</code></bdi></td><td>يوم</td></tr></table><p class="tip">أضف الـ <bdi><code>excluded-address</code></bdi> <b>قبل</b> الـ pool عشان السيرفر ما يوزّعش عنوان الـ gateway بالغلط.</p></div><div class="en" dir="ltr"><pre dir="ltr">R1(config)# ip dhcp excluded-address 192.168.1.1 192.168.1.10
+R1(config)# ip dhcp pool LAN
+R1(dhcp-config)# network 192.168.1.0 255.255.255.0
+R1(dhcp-config)# default-router 192.168.1.1
+R1(dhcp-config)# dns-server 8.8.8.8
+R1(dhcp-config)# lease 1</pre><table><tr><th>Command</th><th>What it does</th></tr><tr><td><bdi><code>excluded-address</code></bdi></td><td>addresses the server must not hand out (the gateway, for example)</td></tr><tr><td><bdi><code>pool</code></bdi></td><td>the name of the group</td></tr><tr><td><bdi><code>network</code></bdi></td><td>the network to hand out from</td></tr><tr><td><bdi><code>default-router</code></bdi></td><td>the gateway sent to the client</td></tr><tr><td><bdi><code>lease</code></bdi></td><td>one day</td></tr></table><p class="tip">Add the <bdi><code>excluded-address</code></bdi> <b>before</b> the pool so the server does not give out the gateway address by mistake.</p></div></section>
+<section data-sec="verify" id="verify"><h2><span class="ar">التأكد</span><span class="en" dir="ltr">Verifying</span></h2><div class="ar"><pre dir="ltr">R1# show ip dhcp binding
+R1# show ip dhcp pool
+R1# show ip dhcp conflict</pre><ul><li><bdi><code>binding</code></bdi>: مين خد أنهي عنوان.</li><li><bdi><code>pool</code></bdi>: كام عنوان اتوزّع.</li><li><bdi><code>conflict</code></bdi>: عناوين لقى حد تاني بيستخدمها.</li></ul></div><div class="en" dir="ltr"><pre dir="ltr">R1# show ip dhcp binding
+R1# show ip dhcp pool
+R1# show ip dhcp conflict</pre><ul><li><bdi><code>binding</code></bdi>: who got which address.</li><li><bdi><code>pool</code></bdi>: how many addresses were given out.</li><li><bdi><code>conflict</code></bdi>: addresses found already in use by someone else.</li></ul></div></section>
+<section data-sec="lab" id="lab"><h2><span class="ar">تمرين</span><span class="en" dir="ltr">Exercise</span></h2><div class="ar"><p>✏️ <b>جرّب:</b> عايز الـ pool يوزّع من <bdi><code>10.0.0.0/24</code></bdi> لكن يستبعد <bdi><code>10.0.0.1</code></bdi> لـ <bdi><code>10.0.0.20</code></bdi>. اكتب أول سطرين.</p><details><summary>الحل</summary><p><bdi><code>ip dhcp excluded-address 10.0.0.1 10.0.0.20</code></bdi> وبعدين <bdi><code>ip dhcp pool X</code></bdi> و <bdi><code>network 10.0.0.0 255.255.255.0</code></bdi>.</p></details></div><div class="en" dir="ltr"><p>✏️ <b>Try it:</b> You want the pool to hand out from <bdi><code>10.0.0.0/24</code></bdi> but skip <bdi><code>10.0.0.1</code></bdi> to <bdi><code>10.0.0.20</code></bdi>. Write the first two lines.</p><details><summary>Answer</summary><p><bdi><code>ip dhcp excluded-address 10.0.0.1 10.0.0.20</code></bdi>, then <bdi><code>ip dhcp pool X</code></bdi> and <bdi><code>network 10.0.0.0 255.255.255.0</code></bdi>.</p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>الـ excluded-address بيمنع؟</b></p><button type="button">توزيع العناوين دي</button><button type="button">الـ DNS</button><button type="button">الـ lease</button><p class="why" hidden>✅ نحمي عناوين الأجهزة الثابتة.</p></div><div class="quiz"><p><b>أي أمر يوريك العناوين اللي اتوزّعت؟</b></p><button type="button">show ip dhcp binding</button><button type="button">show ip route</button><button type="button">show dhcp</button><p class="why" hidden>✅ ده جدول الـ leases.</p></div><div class="quiz"><p><b>الـ network في الـ pool؟</b></p><button type="button">الشبكة المراد التوزيع منها</button><button type="button">الـ gateway</button><button type="button">الـ DNS</button><p class="why" hidden>✅ مع الـ mask.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>excluded-address prevents?</b></p><button type="button">handing out those addresses</button><button type="button">the DNS</button><button type="button">the lease</button><p class="why" hidden>✅ It protects static devices.</p></div><div class="quiz"><p><b>Which command shows the addresses given out?</b></p><button type="button">show ip dhcp binding</button><button type="button">show ip route</button><button type="button">show dhcp</button><p class="why" hidden>✅ It is the lease table.</p></div><div class="quiz"><p><b>The network in the pool?</b></p><button type="button">the network to hand out from</button><button type="button">the gateway</button><button type="button">the DNS</button><p class="why" hidden>✅ Together with the mask.</p></div></div></div>
+<nav class="pages"><a class="prev" href="j-02.html"><small>→ السابق</small><span>الدرس 75: مقدمة في DHCP</span></a><a class="next" href="j-04.html"><small>التالي ←</small><span>الدرس 77: DHCP Relay Agent</span></a></nav>
+</main>
+<script>window.CARDS=[["أمر استبعاد عناوين؟","ip dhcp excluded-address"],["أمر عرض اللي اتوزّع؟","show ip dhcp binding"],["إيه default-router؟","الـ gateway للعميل"]];window.CARDS_EN=[["Command to exclude addresses?","ip dhcp excluded-address"],["Command to see what was handed out?","show ip dhcp binding"],["What is default-router?","the gateway for the client"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

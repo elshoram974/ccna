@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 80: إعداد SNMPv2</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="j-07">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u5">📚 الفهرس</a> ‹ الوحدة 5: <bdi>IP Services</bdi> ‹ <bdi>SNMP</bdi></p><h1><span class="ar">الدرس 80: إعداد SNMPv2</span><span class="en" dir="ltr">Lesson 80: SNMPv2 Configuration</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="cfg" id="cfg"><h2><span class="ar">الإعداد</span><span class="en" dir="ltr">Configuration</span></h2><div class="ar"><pre dir="ltr">R1(config)# snmp-server community SECRET1 ro
+R1(config)# snmp-server community SECRET2 rw
+R1(config)# snmp-server host 192.168.1.100 version 2c SECRET1
+R1(config)# snmp-server enable traps</pre><table><tr><th>الأمر</th><th>بيعمل إيه</th></tr><tr><td><bdi><code>community ... ro</code></bdi></td><td>قراءة بس</td></tr><tr><td><bdi><code>community ... rw</code></bdi></td><td>قراءة وكتابة</td></tr><tr><td><bdi><code>host</code></bdi></td><td>سيرفر الـ traps</td></tr><tr><td><bdi><code>enable traps</code></bdi></td><td>شغّل التنبيهات</td></tr></table><p class="tip">الـ <bdi><code>rw</code></bdi> خطر: أي حد يعرف الـ community يقدر <b>يغيّر</b> إعدادات الجهاز. استخدم <bdi><code>ro</code></bdi> إلا لو لازم.</p></div><div class="en" dir="ltr"><pre dir="ltr">R1(config)# snmp-server community SECRET1 ro
+R1(config)# snmp-server community SECRET2 rw
+R1(config)# snmp-server host 192.168.1.100 version 2c SECRET1
+R1(config)# snmp-server enable traps</pre><table><tr><th>Command</th><th>What it does</th></tr><tr><td><bdi><code>community ... ro</code></bdi></td><td>read only</td></tr><tr><td><bdi><code>community ... rw</code></bdi></td><td>read and write</td></tr><tr><td><bdi><code>host</code></bdi></td><td>the traps server</td></tr><tr><td><bdi><code>enable traps</code></bdi></td><td>turn the alerts on</td></tr></table><p class="tip"><bdi><code>rw</code></bdi> is dangerous: anyone who knows the community can <b>change</b> the device settings. Use <bdi><code>ro</code></bdi> unless you must.</p></div></section>
+<section data-sec="verify" id="verify"><h2><span class="ar">التأكد</span><span class="en" dir="ltr">Verifying</span></h2><div class="ar"><pre dir="ltr">R1# show snmp
+R1# show snmp community</pre><p>✏️ <b>جرّب:</b> عايز سيرفر <bdi><code>10.0.0.9</code></bdi> يقدر يقرا بس بالـ community <bdi><code>MON</code></bdi>. اكتب الأمر.</p><details><summary>الحل</summary><p><bdi><code>snmp-server community MON ro</code></bdi></p></details></div><div class="en" dir="ltr"><pre dir="ltr">R1# show snmp
+R1# show snmp community</pre><p>✏️ <b>Try it:</b> You want the server <bdi><code>10.0.0.9</code></bdi> to be able to read only, with the community <bdi><code>MON</code></bdi>. Write the command.</p><details><summary>Answer</summary><p><bdi><code>snmp-server community MON ro</code></bdi></p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>community بـ ro تسمح بـ؟</b></p><button type="button">القراءة</button><button type="button">الكتابة</button><button type="button">الاتنين</button><p class="why" hidden>✅ read-only.</p></div><div class="quiz"><p><b>الأخطر؟</b></p><button type="button">rw</button><button type="button">ro</button><button type="button">trap</button><p class="why" hidden>✅ ممكن يغيّر الإعدادات.</p></div><div class="quiz"><p><b>أمر عرض الإعداد؟</b></p><button type="button">show snmp</button><button type="button">show ip snmp</button><button type="button">show monitor</button><p class="why" hidden>✅ ده الأساسي.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>A community with ro allows?</b></p><button type="button">reading</button><button type="button">writing</button><button type="button">both</button><p class="why" hidden>✅ It is read-only.</p></div><div class="quiz"><p><b>The most dangerous?</b></p><button type="button">rw</button><button type="button">ro</button><button type="button">trap</button><p class="why" hidden>✅ It can change the settings.</p></div><div class="quiz"><p><b>The command to see the setup?</b></p><button type="button">show snmp</button><button type="button">show ip snmp</button><button type="button">show monitor</button><p class="why" hidden>✅ That is the main one.</p></div></div></div>
+<nav class="pages"><a class="prev" href="j-06.html"><small>→ السابق</small><span>الدرس 79: مقدمة في SNMP</span></a><a class="next" href="j-08.html"><small>التالي ←</small><span>الدرس 81: إعداد SNMPv3</span></a></nav>
+</main>
+<script>window.CARDS=[["community للقراءة؟","ro"],["للقراءة والكتابة؟","rw"],["إرسال traps لـ؟","snmp-server host"]];window.CARDS_EN=[["A read-only community?","ro"],["Read and write?","rw"],["Send traps to?","snmp-server host"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

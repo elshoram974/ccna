@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>امتحان 13: NAT و QoS</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="exam-13">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u5">📚 الفهرس</a> ‹ الوحدة 5: <bdi>IP Services</bdi> ‹ <bdi>Quality of Service (QoS)</bdi></p><h1><span class="ar">امتحان 13: NAT و QoS</span><span class="en" dir="ltr">Exam 13: NAT and QoS</span></h1>
+<div class="box nohl"><p id="best"></p><div id="exam"></div></div>
+<div class="box nohl"><h2>💻 سؤال عملي</h2><div class="ar"><p>الشبكة الداخلية 192.168.1.0/24 على Gi0/0 والخارجية Gi0/1 وعنوانها عام. اضبط PAT على R1.</p><details><summary>اعرض الحل بعد ما تحاول</summary><p>access-list 1 permit 192.168.1.0 0.0.0.255 ثم ip nat inside source list 1 interface gigabitEthernet 0/1 overload. على Gi0/0: ip nat inside. على Gi0/1: ip nat outside.</p></details></div><div class="en" dir="ltr"><p>The inside network 192.168.1.0/24 is on Gi0/0 and the outside is Gi0/1, which has a public address. Configure PAT on R1.</p><details><summary>Show the answer after you try</summary><p>access-list 1 permit 192.168.1.0 0.0.0.255, then ip nat inside source list 1 interface gigabitEthernet 0/1 overload. On Gi0/0: ip nat inside. On Gi0/1: ip nat outside.</p></details></div></div>
+<nav class="pages"><a class="prev" href="k-13.html"><small>→ السابق</small><span>الدرس 94: WRED وتفادي الزحمة</span></a><a class="next" href="l-01.html"><small>التالي ←</small><span>الدرس 95: مقدمة في IPv6</span></a></nav>
+</main>
+<script>window.EXAM=[["العنوان الداخلي الحقيقي للجهاز اسمه",["inside local","inside global","outside local"]],["النوع اللي بيستخدم عنوان عام واحد للكل",["PAT","static NAT","dynamic NAT"]],["الكلمة اللي تعمل PAT",["overload","pool","inside"]],["لتعليم الـ interface اللي ناحية الإنترنت",["ip nat outside","ip nat inside","ip nat pool"]],["لعرض الترجمات",["show ip nat translations","show nat","show ip route"]],["الـ ACL في dynamic NAT بيحدد",["مين يترجم","الـ pool","الـ gateway"]],["مقياس بيتغير مع زحمة الشبكة",["jitter","bandwidth","MTU"]],["حد الـ delay للصوت في اتجاه واحد",["150 ms","500 ms","1 s"]],["قيمة DSCP للصوت",["EF (46)","AF41","0"]],["علامة QoS في Layer 2",["CoS","DSCP","TTL"]],["الـ policing بيعمل في الزيادة",["يحذفها","يخزّنها","يشفّرها"]],["الـ shaping بيطبّق على",["output","input","الاتنين"]],["الـ WRED بيحذف الأول",["الأولوية الأقل","الأعلى","الصوت"]],["الـ trust boundary بتبدأ من",["أقرب سويتش للمصدر","الـ ISP","الـ server"]]];window.EXAM_EN=[["The real internal address of a device is",["inside local","inside global","outside local"]],["The type that uses one public address for everyone",["PAT","static NAT","dynamic NAT"]],["The word that makes PAT",["overload","pool","inside"]],["To mark the interface facing the Internet",["ip nat outside","ip nat inside","ip nat pool"]],["To show the translations",["show ip nat translations","show nat","show ip route"]],["The ACL in dynamic NAT decides",["who gets translated","the pool","the gateway"]],["A measure that varies with congestion",["jitter","bandwidth","MTU"]],["The one-way delay limit for voice",["150 ms","500 ms","1 s"]],["The DSCP value for voice",["EF (46)","AF41","0"]],["A Layer 2 QoS label",["CoS","DSCP","TTL"]],["In the excess traffic, policing",["drops it","buffers it","encrypts it"]],["Shaping is applied on",["output","input","both"]],["WRED drops first",["the lower priority","the higher","voice"]],["The trust boundary starts at",["the switch closest to the source","the ISP","the server"]]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

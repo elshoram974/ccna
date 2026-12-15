@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>امتحان 14: IPv6</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="exam-14">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u6">📚 الفهرس</a> ‹ الوحدة 6: <bdi>IPv6</bdi></p><h1><span class="ar">امتحان 14: IPv6</span><span class="en" dir="ltr">Exam 14: IPv6</span></h1>
+<div class="box nohl"><p id="best"></p><div id="exam"></div></div>
+<div class="box nohl"><h2>💻 سؤال عملي</h2><div class="ar"><p>اضبط على R1 الـ interface Gi0/0 بعنوان 2001:db8:acad:1::1/64، وفعّل IPv6 routing، واكتب default route لـ 2001:db8:acad:12::2.</p><details><summary>اعرض الحل بعد ما تحاول</summary><p>ipv6 unicast-routing. interface g0/0، ipv6 address 2001:db8:acad:1::1/64، no shutdown. ثم ipv6 route ::/0 2001:db8:acad:12::2.</p></details></div><div class="en" dir="ltr"><p>On R1 configure interface Gi0/0 with 2001:db8:acad:1::1/64, turn on IPv6 routing, and write a default route to 2001:db8:acad:12::2.</p><details><summary>Show the answer after you try</summary><p>ipv6 unicast-routing. interface g0/0, ipv6 address 2001:db8:acad:1::1/64, no shutdown. Then ipv6 route ::/0 2001:db8:acad:12::2.</p></details></div></div>
+<nav class="pages"><a class="prev" href="l-12.html"><small>→ السابق</small><span>الدرس 106: Static Route في IPv6</span></a><a class="next" href="m-01.html"><small>التالي ←</small><span>الدرس 107: الـ Wildcard Mask</span></a></nav>
+</main>
+<script>window.EXAM=[["طول عنوان IPv6",["128 bit","64 bit","32 bit"]],["اختصار 2001:0db8:0000:0000:0000:0000:0000:0001",["2001:db8::1","2001:db8:1","2001::db8::1"]],["الـ link-local يبدأ بـ",["FE80","FC00","2000"]],["الـ multicast لكل الراوترات",["FF02::2","FF02::1","FF02::5"]],["الـ loopback في IPv6",["::1","::0","FE80::1"]],["لتفعيل routing على الراوتر",["ipv6 unicast-routing","ip routing","ipv6 enable"]],["الـ prefix للـ LAN عادة",["/64","/48","/128"]],["الـ EUI-64 بيحط في نص الـ MAC",["FFFE","FE80","0000"]],["الـ solicited-node multicast بيبدأ بـ",["FF02::1:FF","FF02::2","FE80"]],["بديل ARP في IPv6",["NDP","DHCPv6","ICMP echo"]],["الراوتر بيعلن الـ prefix بـ",["RA","NS","NA"]],["SLAAC بيحتاج",["راوتر بيبعت RA","DHCP server","DNS"]],["4 شبكات /64 متتالية بتتلخص",["/62","/60","/63"]],["الـ default route في IPv6",["::/0","0.0.0.0/0","::1/128"]]];window.EXAM_EN=[["The length of an IPv6 address",["128 bit","64 bit","32 bit"]],["The short form of 2001:0db8:0000:0000:0000:0000:0000:0001",["2001:db8::1","2001:db8:1","2001::db8::1"]],["A link-local address starts with",["FE80","FC00","2000"]],["The multicast for all routers",["FF02::2","FF02::1","FF02::5"]],["The IPv6 loopback",["::1","::0","FE80::1"]],["To turn on routing on the router",["ipv6 unicast-routing","ip routing","ipv6 enable"]],["The usual prefix for a LAN",["/64","/48","/128"]],["EUI-64 puts in the middle of the MAC",["FFFE","FE80","0000"]],["The solicited-node multicast starts with",["FF02::1:FF","FF02::2","FE80"]],["The replacement for ARP in IPv6",["NDP","DHCPv6","ICMP echo"]],["The router announces the prefix with",["RA","NS","NA"]],["SLAAC needs",["a router sending RA","a DHCP server","DNS"]],["Four consecutive /64 networks summarize to",["/62","/60","/63"]],["The default route in IPv6",["::/0","0.0.0.0/0","::1/128"]]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>امتحان 16: Network Management</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="exam-16">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u8">📚 الفهرس</a> ‹ الوحدة 8: <bdi>Network Management</bdi></p><h1><span class="ar">امتحان 16: Network Management</span><span class="en" dir="ltr">Exam 16: Network Management</span></h1>
+<div class="box nohl"><p id="best"></p><div id="exam"></div></div>
+<div class="box nohl"><h2>💻 سؤال عملي</h2><div class="ar"><p>فعّل SSH على R1: الدومين example.com، مفتاح 2048، يوزر admin بباسورد secret، ومنع Telnet على الـ vty.</p><details><summary>اعرض الحل بعد ما تحاول</summary><p>ip domain-name example.com، crypto key generate rsa modulus 2048، ip ssh version 2، username admin secret <password&gt;. line vty 0 4، login local، transport input ssh.</p></details></div><div class="en" dir="ltr"><p>Turn on SSH on R1: the domain example.com, a 2048-bit key, a user admin with a secret password, and block Telnet on the vty.</p><details><summary>Show the answer after you try</summary><p>ip domain-name example.com, crypto key generate rsa modulus 2048, ip ssh version 2, username admin secret <password&gt;. line vty 0 4, login local, transport input ssh.</p></details></div></div>
+<nav class="pages"><a class="prev" href="n-10.html"><small>→ السابق</small><span>الدرس 130: استرجاع باسورد الراوتر</span></a><a class="next" href="o-01.html"><small>التالي ←</small><span>الدرس 131: تصميم شبكة الـ Campus</span></a></nav>
+</main>
+<script>window.EXAM=[["CDP بيشتغل على",["Layer 2","Layer 3","Layer 4"]],["الـ LLDP معياري",["IEEE 802.1AB","Cisco","IETF RFC 1"]],["لإيقاف CDP على الجهاز كله",["no cdp run","no cdp enable","cdp off"]],["بورت NTP",["UDP 123","TCP 123","UDP 161"]],["أخطر مستوى syslog",["0","7","4"]],["logging trap warnings بيبعت",["مستوى 0 لـ 4","4 لـ 7","4 بس"]],["بورت syslog",["UDP 514","TCP 514","UDP 123"]],["Telnet بيبعت الباسورد",["بنص عادي","مشفّر","بـ hash"]],["قبل crypto key generate rsa لازم",["hostname و ip domain-name","ip route","ospf"]],["لمنع Telnet على الـ vty",["transport input ssh","no telnet","login local"]],["الـ startup-config موجود في",["NVRAM","RAM","Flash"]],["الـ IOS image موجودة في",["Flash","NVRAM","RAM"]],["القيمة الطبيعية للـ config-register",["0x2102","0x2142","0x0000"]],["0x2142 بيخلي الراوتر",["يتجاهل startup-config","يمسح الـ IOS","يقفل"]]];window.EXAM_EN=[["CDP runs at",["Layer 2","Layer 3","Layer 4"]],["LLDP is a standard from",["IEEE 802.1AB","Cisco","IETF RFC 1"]],["To turn CDP off on the whole device",["no cdp run","no cdp enable","cdp off"]],["The NTP port",["UDP 123","TCP 123","UDP 161"]],["The most severe syslog level",["0","7","4"]],["logging trap warnings sends",["levels 0 to 4","4 to 7","4 only"]],["The syslog port",["UDP 514","TCP 514","UDP 123"]],["Telnet sends the password",["in plain text","encrypted","hashed"]],["Before crypto key generate rsa you need",["a hostname and ip domain-name","ip route","ospf"]],["To block Telnet on the vty",["transport input ssh","no telnet","login local"]],["The startup-config is stored in",["NVRAM","RAM","Flash"]],["The IOS image is stored in",["Flash","NVRAM","RAM"]],["The normal config-register value",["0x2102","0x2142","0x0000"]],["The value 0x2142 makes the router",["ignore the startup-config","erase the IOS","shut down"]]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

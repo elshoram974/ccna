@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>امتحان 15: Security Fundamentals</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="exam-15">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u7">📚 الفهرس</a> ‹ الوحدة 7: <bdi>Security Fundamentals</bdi> ‹ <bdi>AAA, Layer 2 security and VPN</bdi></p><h1><span class="ar">امتحان 15: Security Fundamentals</span><span class="en" dir="ltr">Exam 15: Security Fundamentals</span></h1>
+<div class="box nohl"><p id="best"></p><div id="exam"></div></div>
+<div class="box nohl"><h2>💻 سؤال عملي</h2><div class="ar"><p>اكتب extended ACL اسمه WEB يسمح لشبكة 192.168.1.0/24 بالدخول على 10.0.0.5 بورت 80 و 443 بس، ويمنع الباقي مع log، وطبّقه in على Gi0/0.</p><details><summary>اعرض الحل بعد ما تحاول</summary><p>ip access-list extended WEB، permit tcp 192.168.1.0 0.0.0.255 host 10.0.0.5 eq 80، permit tcp 192.168.1.0 0.0.0.255 host 10.0.0.5 eq 443، deny ip any any log. interface g0/0 ثم ip access-group WEB in.</p></details></div><div class="en" dir="ltr"><p>Write an extended ACL named WEB that lets 192.168.1.0/24 reach 10.0.0.5 on ports 80 and 443 only, blocks the rest with log, and apply it in on Gi0/0.</p><details><summary>Show the answer after you try</summary><p>ip access-list extended WEB, permit tcp 192.168.1.0 0.0.0.255 host 10.0.0.5 eq 80, permit tcp 192.168.1.0 0.0.0.255 host 10.0.0.5 eq 443, deny ip any any log. interface g0/0 then ip access-group WEB in.</p></details></div></div>
+<nav class="pages"><a class="prev" href="m-14.html"><small>→ السابق</small><span>الدرس 120: مقدمة في VPN</span></a><a class="next" href="n-01.html"><small>التالي ←</small><span>الدرس 121: الـ CDP</span></a></nav>
+</main>
+<script>window.EXAM=[["الـ wildcard لـ /24",["0.0.0.255","255.255.255.0","0.0.0.0"]],["آخر قاعدة خفية في أي ACL",["deny any","permit any","log"]],["الـ standard ACL بيتحط",["قريب من الـ destination","قريب من الـ source","في الـ core"]],["لتطبيق ACL على interface",["ip access-group","access-class","ip acl"]],["لحماية الـ vty بـ ACL",["access-class","ip access-group","access-list"]],["الـ violation الافتراضي في port-security",["shutdown","restrict","protect"]],["فتح بورت err-disabled",["shutdown ثم no shutdown","reload","clear mac"]],["في DHCP snooping البورت اللي ناحية السيرفر الحقيقي",["trusted","untrusted","down"]],["الـ DAI بيقارن الـ ARP مع",["DHCP snooping binding table","MAC table","routing table"]],["البروتوكول اللي بيشفّر الـ packet كله",["TACACS+","RADIUS","LDAP"]],["الـ Authenticator في 802.1X",["السويتش","الـ PC","السيرفر"]],["الـ stateful firewall بيسمح بـ",["الرد على الطلب الخارج","كل حاجة","مفيش"]],["IPS مقابل IDS",["IPS بيمنع","IDS بيمنع","سواء"]],["VPN بين فرعين",["site-to-site","remote access","GRE بدون IPsec"]]];window.EXAM_EN=[["The wildcard for /24",["0.0.0.255","255.255.255.0","0.0.0.0"]],["The hidden last rule of any ACL",["deny any","permit any","log"]],["A standard ACL is placed",["close to the destination","close to the source","in the core"]],["To apply an ACL on an interface",["ip access-group","access-class","ip acl"]],["To protect the vty with an ACL",["access-class","ip access-group","access-list"]],["The default violation mode in port-security",["shutdown","restrict","protect"]],["Reopening an err-disabled port",["shutdown then no shutdown","reload","clear mac"]],["In DHCP snooping, the port facing the real server",["trusted","untrusted","down"]],["DAI compares ARP with",["the DHCP snooping binding table","the MAC table","the routing table"]],["The protocol that encrypts the whole packet",["TACACS+","RADIUS","LDAP"]],["The Authenticator in 802.1X",["the switch","the PC","the server"]],["A stateful firewall allows",["the reply to an outgoing request","everything","nothing"]],["IPS versus IDS",["IPS blocks","IDS blocks","the same"]],["A VPN between two branches",["site-to-site","remote access","GRE without IPsec"]]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

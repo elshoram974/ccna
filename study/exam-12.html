@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>امتحان 12: Gateway Redundancy و DHCP و SNMP</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="exam-12">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u5">📚 الفهرس</a> ‹ الوحدة 5: <bdi>IP Services</bdi> ‹ <bdi>SNMP</bdi></p><h1><span class="ar">امتحان 12: Gateway Redundancy و DHCP و SNMP</span><span class="en" dir="ltr">Exam 12: Gateway Redundancy, DHCP and SNMP</span></h1>
+<div class="box nohl"><p id="best"></p><div id="exam"></div></div>
+<div class="box nohl"><h2>💻 سؤال عملي</h2><div class="ar"><p>اضبط R1 كـ DHCP server للشبكة 192.168.10.0/24: استبعد من .1 لـ .10، الـ gateway هو .1، الـ DNS هو 8.8.8.8، واسم الـ pool هو LAN.</p><details><summary>اعرض الحل بعد ما تحاول</summary><p>ip dhcp excluded-address 192.168.10.1 192.168.10.10 ثم ip dhcp pool LAN ثم network 192.168.10.0 255.255.255.0 ثم default-router 192.168.10.1 ثم dns-server 8.8.8.8. التأكد: show ip dhcp binding.</p></details></div><div class="en" dir="ltr"><p>Configure R1 as the DHCP server for 192.168.10.0/24: exclude .1 to .10, the gateway is .1, the DNS is 8.8.8.8, and the pool name is LAN.</p><details><summary>Show the answer after you try</summary><p>ip dhcp excluded-address 192.168.10.1 192.168.10.10, then ip dhcp pool LAN, then network 192.168.10.0 255.255.255.0, then default-router 192.168.10.1, then dns-server 8.8.8.8. Verify with show ip dhcp binding.</p></details></div></div>
+<nav class="pages"><a class="prev" href="j-08.html"><small>→ السابق</small><span>الدرس 81: إعداد SNMPv3</span></a><a class="next" href="k-01.html"><small>التالي ←</small><span>الدرس 82: مقدمة في NAT و PAT</span></a></nav>
+</main>
+<script>window.EXAM=[["البروتوكول المعياري للـ gateway redundancy",["VRRP","HSRP","GLBP"]],["الـ priority الافتراضي في HSRP",["100","1","255"]],["خطوات DHCP بالترتيب",["Discover, Offer, Request, Acknowledge","Offer, Discover, Ack, Request","Request, Offer, Discover, Ack"]],["بورتات DHCP",["UDP 67 و 68","TCP 67 و 68","UDP 53"]],["عنوان APIPA يبدأ بـ",["169.254","192.168","172.16"]],["لاستبعاد عناوين من التوزيع",["ip dhcp excluded-address","ip dhcp pool","default-router"]],["الـ DHCP server في شبكة تانية، الحل",["ip helper-address","ip dhcp relay","ip route"]],["راوتر ياخد IP من الـ ISP",["ip address dhcp","ip dhcp client","dhcp enable"]],["SNMP trap هي",["تنبيه من الجهاز للسيرفر","طلب قراءة","طلب تغيير"]],["بورت الـ SNMP agent",["UDP 161","UDP 162","TCP 23"]],["الإصدار اللي فيه تشفير",["SNMPv3","SNMPv2c","SNMPv1"]],["community string بـ ro تسمح بـ",["القراءة","الكتابة","التشفير"]],["الـ MIB هي",["قاعدة بيانات القيم","بروتوكول","نوع كابل"]]];window.EXAM_EN=[["The standard gateway redundancy protocol",["VRRP","HSRP","GLBP"]],["The default priority in HSRP",["100","1","255"]],["The DHCP steps in order",["Discover, Offer, Request, Acknowledge","Offer, Discover, Ack, Request","Request, Offer, Discover, Ack"]],["DHCP ports",["UDP 67 and 68","TCP 67 and 68","UDP 53"]],["An APIPA address starts with",["169.254","192.168","172.16"]],["To exclude addresses from the pool",["ip dhcp excluded-address","ip dhcp pool","default-router"]],["The DHCP server is on another network, the fix",["ip helper-address","ip dhcp relay","ip route"]],["A router takes its IP from the ISP",["ip address dhcp","ip dhcp client","dhcp enable"]],["An SNMP trap is",["an alert from the device to the server","a read request","a change request"]],["The SNMP agent port",["UDP 161","UDP 162","TCP 23"]],["The version with encryption",["SNMPv3","SNMPv2c","SNMPv1"]],["A community string with ro allows",["reading","writing","encryption"]],["The MIB is",["a database of values","a protocol","a cable type"]]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

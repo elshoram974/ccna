@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 103: إعداد DHCPv6</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="l-09">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u6">📚 الفهرس</a> ‹ الوحدة 6: <bdi>IPv6</bdi></p><h1><span class="ar">الدرس 103: إعداد DHCPv6</span><span class="en" dir="ltr">Lesson 103: DHCPv6 Configuration</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="modes" id="modes"><h2><span class="ar">ثلاث حالات</span><span class="en" dir="ltr">Three cases</span></h2><div class="ar"><table><tr><th>الحالة</th><th>العنوان من</th><th>الباقي (DNS)</th></tr><tr><td><bdi><code>SLAAC</code></bdi></td><td>الجهاز لوحده</td><td>مفيش</td></tr><tr><td><bdi><code>Stateless DHCPv6</code></bdi></td><td>SLAAC</td><td>DHCPv6 (flag O)</td></tr><tr><td><bdi><code>Stateful DHCPv6</code></bdi></td><td>DHCPv6 server</td><td>DHCPv6 (flag M)</td></tr></table><p>الراوتر بيعلن الحالة في الـ <bdi><code>RA</code></bdi> بـ flags: <bdi><code>M</code></bdi> (Managed) و <bdi><code>O</code></bdi> (Other).</p></div><div class="en" dir="ltr"><table><tr><th>Case</th><th>The address from</th><th>The rest (DNS)</th></tr><tr><td><bdi><code>SLAAC</code></bdi></td><td>the device itself</td><td>none</td></tr><tr><td><bdi><code>Stateless DHCPv6</code></bdi></td><td>SLAAC</td><td>DHCPv6 (flag O)</td></tr><tr><td><bdi><code>Stateful DHCPv6</code></bdi></td><td>the DHCPv6 server</td><td>DHCPv6 (flag M)</td></tr></table><p>The router announces the case in the <bdi><code>RA</code></bdi> with flags: <bdi><code>M</code></bdi> (Managed) and <bdi><code>O</code></bdi> (Other).</p></div></section>
+<section data-sec="cfg" id="cfg"><h2><span class="ar">إعداد السيرفر</span><span class="en" dir="ltr">Server configuration</span></h2><div class="ar"><pre dir="ltr">R1(config)# ipv6 dhcp pool LAN6
+R1(config-dhcpv6)# address prefix 2001:db8:1::/64
+R1(config-dhcpv6)# dns-server 2001:4860:4860::8888
+R1(config-dhcpv6)# domain-name example.com
+R1(config)# interface g0/0
+R1(config-if)# ipv6 dhcp server LAN6
+R1(config-if)# ipv6 nd managed-config-flag</pre><ul><li><bdi><code>ipv6 nd managed-config-flag</code></bdi>: يضبط الـ <bdi><code>M</code></bdi>: خد العنوان من DHCPv6.</li><li><bdi><code>ipv6 nd other-config-flag</code></bdi>: يضبط الـ <bdi><code>O</code></bdi>: العنوان SLAAC والباقي DHCPv6.</li></ul></div><div class="en" dir="ltr"><pre dir="ltr">R1(config)# ipv6 dhcp pool LAN6
+R1(config-dhcpv6)# address prefix 2001:db8:1::/64
+R1(config-dhcpv6)# dns-server 2001:4860:4860::8888
+R1(config-dhcpv6)# domain-name example.com
+R1(config)# interface g0/0
+R1(config-if)# ipv6 dhcp server LAN6
+R1(config-if)# ipv6 nd managed-config-flag</pre><ul><li><bdi><code>ipv6 nd managed-config-flag</code></bdi>: sets <bdi><code>M</code></bdi>: take the address from DHCPv6.</li><li><bdi><code>ipv6 nd other-config-flag</code></bdi>: sets <bdi><code>O</code></bdi>: the address is SLAAC and the rest is DHCPv6.</li></ul></div></section>
+<section data-sec="relay" id="relay"><h2><span class="ar">Relay</span><span class="en" dir="ltr">Relay</span></h2><div class="ar"><pre dir="ltr">R1(config-if)# ipv6 dhcp relay destination 2001:db8:9::5</pre><p>زي <bdi><code>ip helper-address</code></bdi>: للسيرفر اللي في شبكة تانية. بورتات DHCPv6: <bdi><code>UDP 546</code></bdi> (client) و <bdi><code>547</code></bdi> (server).</p></div><div class="en" dir="ltr"><pre dir="ltr">R1(config-if)# ipv6 dhcp relay destination 2001:db8:9::5</pre><p>Like <bdi><code>ip helper-address</code></bdi>: for a server on another network. The DHCPv6 ports are <bdi><code>UDP 546</code></bdi> (client) and <bdi><code>547</code></bdi> (server).</p></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>Stateless DHCPv6 بيدّي؟</b></p><button type="button">DNS بس</button><button type="button">العنوان</button><button type="button">الـ gateway</button><p class="why" hidden>✅ العنوان بيجي من SLAAC.</p></div><div class="quiz"><p><b>flag M معناه؟</b></p><button type="button">العنوان من DHCPv6</button><button type="button">DNS بس</button><button type="button">SLAAC</button><p class="why" hidden>✅ Managed.</p></div><div class="quiz"><p><b>تطبيق الـ pool على interface؟</b></p><button type="button">ipv6 dhcp server</button><button type="button">ip dhcp pool</button><button type="button">ipv6 nd</button><p class="why" hidden>✅ تحت الـ interface.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>Stateless DHCPv6 gives?</b></p><button type="button">DNS only</button><button type="button">the address</button><button type="button">the gateway</button><p class="why" hidden>✅ The address comes from SLAAC.</p></div><div class="quiz"><p><b>The M flag means?</b></p><button type="button">the address from DHCPv6</button><button type="button">DNS only</button><button type="button">SLAAC</button><p class="why" hidden>✅ Managed.</p></div><div class="quiz"><p><b>Applying the pool to an interface?</b></p><button type="button">ipv6 dhcp server</button><button type="button">ip dhcp pool</button><button type="button">ipv6 nd</button><p class="why" hidden>✅ Under the interface.</p></div></div></div>
+<nav class="pages"><a class="prev" href="l-08.html"><small>→ السابق</small><span>الدرس 102: SLAAC</span></a><a class="next" href="l-10.html"><small>التالي ←</small><span>الدرس 104: مثال على توزيع عناوين IPv6</span></a></nav>
+</main>
+<script>window.CARDS=[["flag M؟","خد العنوان من DHCPv6"],["flag O؟","DNS وغيره بس من DHCPv6"],["relay؟","ipv6 dhcp relay destination"],["بورتات؟","UDP 546 و 547"]];window.CARDS_EN=[["The M flag?","take the address from DHCPv6"],["The O flag?","only DNS and the like from DHCPv6"],["Relay?","ipv6 dhcp relay destination"],["Ports?","UDP 546 and 547"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

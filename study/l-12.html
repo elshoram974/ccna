@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 106: Static Route في IPv6</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="l-12">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u6">📚 الفهرس</a> ‹ الوحدة 6: <bdi>IPv6</bdi></p><h1><span class="ar">الدرس 106: Static Route في IPv6</span><span class="en" dir="ltr">Lesson 106: IPv6 Static Routes</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="cmd" id="cmd"><h2><span class="ar">الأمر</span><span class="en" dir="ltr">The command</span></h2><div class="ar"><pre dir="ltr">R1(config)# ipv6 unicast-routing
+R1(config)# ipv6 route 2001:db8:2::/64 2001:db8:12::2
+R1(config)# ipv6 route ::/0 2001:db8:12::2</pre><table><tr><th>الجزء</th><th>معناه</th></tr><tr><td><bdi><code>2001:db8:2::/64</code></bdi></td><td>الشبكة المطلوبة</td></tr><tr><td><bdi><code>2001:db8:12::2</code></bdi></td><td>الـ next hop</td></tr><tr><td><bdi><code>::/0</code></bdi></td><td>الـ default route (زي 0.0.0.0/0)</td></tr></table><p class="tip">زي IPv4 بالظبط، بس بيستخدم <bdi><code>ipv6 route</code></bdi> والـ prefix بدل الـ mask.</p></div><div class="en" dir="ltr"><pre dir="ltr">R1(config)# ipv6 unicast-routing
+R1(config)# ipv6 route 2001:db8:2::/64 2001:db8:12::2
+R1(config)# ipv6 route ::/0 2001:db8:12::2</pre><table><tr><th>Part</th><th>Meaning</th></tr><tr><td><bdi><code>2001:db8:2::/64</code></bdi></td><td>the network you want</td></tr><tr><td><bdi><code>2001:db8:12::2</code></bdi></td><td>the next hop</td></tr><tr><td><bdi><code>::/0</code></bdi></td><td>the default route (like 0.0.0.0/0)</td></tr></table><p class="tip">Exactly like IPv4, but it uses <bdi><code>ipv6 route</code></bdi> and the prefix length instead of a mask.</p></div></section>
+<section data-sec="ll" id="ll"><h2><span class="ar">لو الـ next hop link-local</span><span class="en" dir="ltr">If the next hop is link-local</span></h2><div class="ar"><p>الـ link-local بيتكرر على كل interface، فلازم تقول <b>أنهي interface</b>:</p><pre dir="ltr">R1(config)# ipv6 route 2001:db8:2::/64 g0/1 FE80::2</pre><p>الـ routes الـ static بتظهر بـ <bdi><code>S</code></bdi> في <bdi><code>show ipv6 route</code></bdi>.</p></div><div class="en" dir="ltr"><p>A link-local address repeats on every interface, so you must say <b>which interface</b>:</p><pre dir="ltr">R1(config)# ipv6 route 2001:db8:2::/64 g0/1 FE80::2</pre><p>Static routes show as <bdi><code>S</code></bdi> in <bdi><code>show ipv6 route</code></bdi>.</p></div></section>
+<section data-sec="float" id="float"><h2><span class="ar">الـ Floating</span><span class="en" dir="ltr">Floating</span></h2><div class="ar"><pre dir="ltr">R1(config)# ipv6 route 2001:db8:2::/64 2001:db8:13::3 5</pre><p>الرقم الأخير هو الـ <bdi><code>AD</code></bdi>. الـ route ده احتياطي: ما يتستخدمش إلا لو الأساسي وقع.</p><p>✏️ <b>جرّب:</b> اكتب default route لـ <bdi><code>2001:db8:12::2</code></bdi>.</p><details><summary>الحل</summary><p><bdi><code>ipv6 route ::/0 2001:db8:12::2</code></bdi></p></details></div><div class="en" dir="ltr"><pre dir="ltr">R1(config)# ipv6 route 2001:db8:2::/64 2001:db8:13::3 5</pre><p>The last number is the <bdi><code>AD</code></bdi>. This route is a backup: it is used only if the main one fails.</p><p>✏️ <b>Try it:</b> Write a default route through <bdi><code>2001:db8:12::2</code></bdi>.</p><details><summary>Answer</summary><p><bdi><code>ipv6 route ::/0 2001:db8:12::2</code></bdi></p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>default route في IPv6؟</b></p><button type="button">::/0</button><button type="button">0.0.0.0/0</button><button type="button">::1</button><p class="why" hidden>✅ الأقصر.</p></div><div class="quiz"><p><b>الأمر؟</b></p><button type="button">ipv6 route</button><button type="button">ip route</button><button type="button">route ipv6</button><p class="why" hidden>✅ ipv6 route.</p></div><div class="quiz"><p><b>FE80 كـ next hop؟</b></p><button type="button">محتاج interface</button><button type="button">مش بيشتغل</button><button type="button">محتاج ::</button><p class="why" hidden>✅ عشان بيتكرر.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>The default route in IPv6?</b></p><button type="button">::/0</button><button type="button">0.0.0.0/0</button><button type="button">::1</button><p class="why" hidden>✅ The shortest.</p></div><div class="quiz"><p><b>The command?</b></p><button type="button">ipv6 route</button><button type="button">ip route</button><button type="button">route ipv6</button><p class="why" hidden>✅ ipv6 route.</p></div><div class="quiz"><p><b>FE80 as a next hop?</b></p><button type="button">needs an interface</button><button type="button">does not work</button><button type="button">needs ::</button><p class="why" hidden>✅ Because it repeats.</p></div></div></div>
+<nav class="pages"><a class="prev" href="l-11.html"><small>→ السابق</small><span>الدرس 105: Summarization في IPv6</span></a><a class="next" href="index.html"><small>خلصت المتاح</small><span>الفهرس</span></a></nav>
+</main>
+<script>window.CARDS=[["أمر static route؟","ipv6 route"],["الـ default؟","::/0"],["next hop link-local؟","لازم تقول الـ interface"],["floating؟","AD أعلى"]];window.CARDS_EN=[["The static route command?","ipv6 route"],["The default?","::/0"],["A link-local next hop?","you must name the interface"],["floating?","a higher AD"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

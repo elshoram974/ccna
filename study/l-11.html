@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 105: Summarization في IPv6</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="l-11">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u6">📚 الفهرس</a> ‹ الوحدة 6: <bdi>IPv6</bdi></p><h1><span class="ar">الدرس 105: Summarization في IPv6</span><span class="en" dir="ltr">Lesson 105: IPv6 Summarization</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="why" id="why"><h2><span class="ar">الفكرة</span><span class="en" dir="ltr">The idea</span></h2><div class="ar"><p>زي IPv4: بدل ما ننشر شبكات كتير، ننشر <b>prefix واحد</b> يغطيهم. الجدول يصغر.</p></div><div class="en" dir="ltr"><p>Like IPv4: instead of advertising many networks, advertise <b>one prefix</b> that covers them. The table gets smaller.</p></div></section>
+<section data-sec="how" id="how"><h2><span class="ar">الخطوات</span><span class="en" dir="ltr">The steps</span></h2><div class="ar"><ol><li>اكتب الـ prefixes.</li><li>شوف الـ hextet اللي بيتغيّر.</li><li>اكتبه بالـ binary، وشوف أطول جزء مشترك.</li><li>الـ prefix الجديد = اللي ثبت.</li></ol></div><div class="en" dir="ltr"><ol><li>Write the prefixes.</li><li>Find the hextet that changes.</li><li>Write it in binary and find the longest common part.</li><li>The new prefix is the part that stays the same.</li></ol></div></section>
+<section data-sec="ex" id="ex"><h2><span class="ar">مثال</span><span class="en" dir="ltr">An example</span></h2><div class="ar"><p>أربع شبكات:</p><pre dir="ltr">2001:db8:0:0::/64
+2001:db8:0:1::/64
+2001:db8:0:2::/64
+2001:db8:0:3::/64</pre><p>الـ hextet الرابع: <bdi><code>0</code></bdi>، <bdi><code>1</code></bdi>، <bdi><code>2</code></bdi>، <bdi><code>3</code></bdi> يعني <bdi><code>0000</code></bdi>، <bdi><code>0001</code></bdi>، <bdi><code>0010</code></bdi>، <bdi><code>0011</code></bdi>. آخر <b>2 bit</b> بس هما اللي بيتغيروا. فالمشترك 14 bit من الـ 16، يعني الـ prefix:</p><pre dir="ltr">48 + 16 - 2 = 62
+2001:db8::/62</pre><p>✏️ <b>جرّب:</b> لخّص <bdi><code>2001:db8:0:4::/64</code></bdi> لـ <bdi><code>2001:db8:0:7::/64</code></bdi>.</p><details><summary>الحل</summary><p>الرابع: 4 لـ 7 = <bdi><code>0100</code></bdi> لـ <bdi><code>0111</code></bdi>: آخر 2 bit بتتغير. <bdi><code>2001:db8:0:4::/62</code></bdi>.</p></details></div><div class="en" dir="ltr"><p>Four networks:</p><pre dir="ltr">2001:db8:0:0::/64
+2001:db8:0:1::/64
+2001:db8:0:2::/64
+2001:db8:0:3::/64</pre><p>The fourth hextet is <bdi><code>0</code></bdi>, <bdi><code>1</code></bdi>, <bdi><code>2</code></bdi>, <bdi><code>3</code></bdi>, which is <bdi><code>0000</code></bdi>, <bdi><code>0001</code></bdi>, <bdi><code>0010</code></bdi>, <bdi><code>0011</code></bdi>. Only the last <b>2 bits</b> change. So 14 of the 16 bits are shared and the prefix is:</p><pre dir="ltr">48 + 16 - 2 = 62
+2001:db8::/62</pre><p>✏️ <b>Try it:</b> Summarize <bdi><code>2001:db8:0:4::/64</code></bdi> to <bdi><code>2001:db8:0:7::/64</code></bdi>.</p><details><summary>Answer</summary><p>The fourth: 4 to 7 = <bdi><code>0100</code></bdi> to <bdi><code>0111</code></bdi>: the last 2 bits change. <bdi><code>2001:db8:0:4::/62</code></bdi>.</p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>4 شبكات /64 متتالية بتتلخص؟</b></p><button type="button">/62</button><button type="button">/60</button><button type="button">/63</button><p class="why" hidden>✅ 2 bit بيتغيروا.</p></div><div class="quiz"><p><b>8 شبكات /64؟</b></p><button type="button">/61</button><button type="button">/62</button><button type="button">/60</button><p class="why" hidden>✅ 3 bits.</p></div><div class="quiz"><p><b>الفايدة؟</b></p><button type="button">جدول routing أصغر</button><button type="button">سرعة أكبر</button><button type="button">أمان</button><p class="why" hidden>✅ أقل routes.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>Four consecutive /64 networks summarize to?</b></p><button type="button">/62</button><button type="button">/60</button><button type="button">/63</button><p class="why" hidden>✅ 2 bits change.</p></div><div class="quiz"><p><b>Eight /64 networks?</b></p><button type="button">/61</button><button type="button">/62</button><button type="button">/60</button><p class="why" hidden>✅ 3 bits.</p></div><div class="quiz"><p><b>The benefit?</b></p><button type="button">a smaller routing table</button><button type="button">more speed</button><button type="button">security</button><p class="why" hidden>✅ Fewer routes.</p></div></div></div>
+<nav class="pages"><a class="prev" href="l-10.html"><small>→ السابق</small><span>الدرس 104: مثال على توزيع عناوين IPv6</span></a><a class="next" href="l-12.html"><small>التالي ←</small><span>الدرس 106: Static Route في IPv6</span></a></nav>
+</main>
+<script>window.CARDS=[["summarization؟","prefix واحد لكتير"],["أربع /64 متتالية؟","بتتلخص /62"],["بنشوف؟","الـ bits المشتركة"]];window.CARDS_EN=[["summarization?","one prefix for many"],["Four consecutive /64?","become a /62"],["We look at?","the shared bits"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 100: Solicited-Node Multicast</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="l-06">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u6">📚 الفهرس</a> ‹ الوحدة 6: <bdi>IPv6</bdi></p><h1><span class="ar">الدرس 100: Solicited-Node Multicast</span><span class="en" dir="ltr">Lesson 100: Solicited-Node Multicast</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="why" id="why"><h2><span class="ar">ليه</span><span class="en" dir="ltr">Why</span></h2><div class="ar"><p>في IPv4 كنا بنسأل <bdi><code>ARP</code></bdi> بـ broadcast: كل الأجهزة تتشوش. في IPv6 مفيش broadcast. بنسأل <b>multicast</b> صغير مالوش غير الأجهزة المعنية بس.</p></div><div class="en" dir="ltr"><p>In IPv4 we asked with an <bdi><code>ARP</code></bdi> broadcast: every device was disturbed. IPv6 has no broadcast. It asks a small <b>multicast</b> group that only the relevant devices belong to.</p></div></section>
+<section data-sec="how" id="how"><h2><span class="ar">العنوان بيتبني إزاي</span><span class="en" dir="ltr">How the address is built</span></h2><div class="ar"><p>خد <bdi><code>FF02::1:FF</code></bdi> وحط بعده <b>آخر 24 bit</b> (6 أرقام hex) من الـ unicast:</p><pre dir="ltr">unicast:          2001:db8::1234:5678:9abc
+آخر 24 bit:       78:9abc
+solicited-node:   FF02::1:FF78:9ABC</pre><table><tr><th>الجزء</th><th>معناه</th></tr><tr><td><bdi><code>FF02::1:FF</code></bdi></td><td>ثابت</td></tr><tr><td>آخر 6 أرقام</td><td>من عنوان الجهاز</td></tr></table></div><div class="en" dir="ltr"><p>Take <bdi><code>FF02::1:FF</code></bdi> and add the <b>last 24 bits</b> (6 hex digits) of the unicast address:</p><pre dir="ltr">unicast:          2001:db8::1234:5678:9abc
+last 24 bits:     78:9abc
+solicited-node:   FF02::1:FF78:9ABC</pre><table><tr><th>Part</th><th>Meaning</th></tr><tr><td><bdi><code>FF02::1:FF</code></bdi></td><td>fixed</td></tr><tr><td>the last 6 digits</td><td>from the device address</td></tr></table></div></section>
+<section data-sec="mac" id="mac"><h2><span class="ar">والـ MAC</span><span class="en" dir="ltr">And the MAC</span></h2><div class="ar"><p>الـ multicast ده بيتحول لـ MAC بيبدأ بـ <bdi><code>33:33</code></bdi> (للـ IPv6 multicast) وبعده آخر 32 bit من العنوان. السويتش يوصّله للأجهزة المهتمة بس.</p><p>✏️ <b>جرّب:</b> الـ solicited-node لـ <bdi><code>2001:db8::5:abcd:ef12</code></bdi>؟</p><details><summary>الحل</summary><p>آخر 24 bit: <bdi><code>cd:ef12</code></bdi>. فالنتيجة <bdi><code>FF02::1:FFCD:EF12</code></bdi>.</p></details></div><div class="en" dir="ltr"><p>That multicast maps to a MAC starting with <bdi><code>33:33</code></bdi> (for IPv6 multicast) followed by the last 32 bits of the address. The switch delivers it only to the interested devices.</p><p>✏️ <b>Try it:</b> The solicited-node address for <bdi><code>2001:db8::5:abcd:ef12</code></bdi>?</p><details><summary>Answer</summary><p>The last 24 bits are <bdi><code>cd:ef12</code></bdi>. So the result is <bdi><code>FF02::1:FFCD:EF12</code></bdi>.</p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>الـ solicited-node بياخد؟</b></p><button type="button">آخر 24 bit</button><button type="button">أول 24 bit</button><button type="button">الـ MAC كله</button><p class="why" hidden>✅ من الـ unicast.</p></div><div class="quiz"><p><b>مفيش في IPv6؟</b></p><button type="button">broadcast</button><button type="button">multicast</button><button type="button">unicast</button><p class="why" hidden>✅ استُبدل.</p></div><div class="quiz"><p><b>بيبدأ بـ؟</b></p><button type="button">FF02::1:FF</button><button type="button">FE80::</button><button type="button">2001::</button><p class="why" hidden>✅ ثابت.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>The solicited-node takes?</b></p><button type="button">the last 24 bits</button><button type="button">the first 24 bits</button><button type="button">the whole MAC</button><p class="why" hidden>✅ From the unicast address.</p></div><div class="quiz"><p><b>IPv6 does not have?</b></p><button type="button">broadcast</button><button type="button">multicast</button><button type="button">unicast</button><p class="why" hidden>✅ It was replaced.</p></div><div class="quiz"><p><b>It starts with?</b></p><button type="button">FF02::1:FF</button><button type="button">FE80::</button><button type="button">2001::</button><p class="why" hidden>✅ Fixed.</p></div></div></div>
+<nav class="pages"><a class="prev" href="l-05.html"><small>→ السابق</small><span>الدرس 99: الـ EUI-64</span></a><a class="next" href="l-07.html"><small>التالي ←</small><span>الدرس 101: IPv6 Neighbor Discovery</span></a></nav>
+</main>
+<script>window.CARDS=[["solicited-node؟","FF02::1:FF + آخر 24 bit"],["بيحل محل؟","ARP broadcast"],["MAC الـ IPv6 multicast؟","بيبدأ بـ 33:33"]];window.CARDS_EN=[["solicited-node?","FF02::1:FF + the last 24 bits"],["It replaces?","the ARP broadcast"],["The IPv6 multicast MAC?","starts with 33:33"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

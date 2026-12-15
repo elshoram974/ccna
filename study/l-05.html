@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 99: الـ EUI-64</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="l-05">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u6">📚 الفهرس</a> ‹ الوحدة 6: <bdi>IPv6</bdi></p><h1><span class="ar">الدرس 99: الـ EUI-64</span><span class="en" dir="ltr">Lesson 99: EUI-64</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="what" id="what"><h2><span class="ar">الفكرة</span><span class="en" dir="ltr">The idea</span></h2><div class="ar"><p>الجهاز يبني الـ 64 bit الأخيرة من الـ <b>MAC address</b> تلقائي: ده <bdi><code>EUI-64</code></bdi>.</p></div><div class="en" dir="ltr"><p>The device builds the last 64 bits from the <b>MAC address</b> automatically. That is <bdi><code>EUI-64</code></bdi>.</p></div></section>
+<section data-sec="steps" id="steps"><h2><span class="ar">الخطوات</span><span class="en" dir="ltr">The steps</span></h2><div class="ar"><ol><li>قسّم الـ MAC نصين.</li><li>حط <bdi><code>FF:FE</code></bdi> في النص.</li><li>اقلب الـ bit السابع (الـ <bdi><code>U/L bit</code></bdi>) في أول byte.</li></ol><pre dir="ltr">MAC:   0050.56AB.CDEF
+1) 00:50:56 | AB:CD:EF
+2) 00:50:56:FF:FE:AB:CD:EF
+3) 00 = 0000 0000  -&gt;  0000 0010 = 02
+   =&gt; 0250:56FF:FEAB:CDEF</pre></div><div class="en" dir="ltr"><ol><li>Split the MAC in two halves.</li><li>Put <bdi><code>FF:FE</code></bdi> in the middle.</li><li>Flip the seventh bit (the <bdi><code>U/L bit</code></bdi>) of the first byte.</li></ol><pre dir="ltr">MAC:   0050.56AB.CDEF
+1) 00:50:56 | AB:CD:EF
+2) 00:50:56:FF:FE:AB:CD:EF
+3) 00 = 0000 0000  -&gt;  0000 0010 = 02
+   =&gt; 0250:56FF:FEAB:CDEF</pre></div></section>
+<section data-sec="cfg" id="cfg"><h2><span class="ar">الإعداد</span><span class="en" dir="ltr">Configuration</span></h2><div class="ar"><pre dir="ltr">R1(config-if)# ipv6 address 2001:db8:1::/64 eui-64
+
+R1# show ipv6 interface g0/0</pre><p>الراوتر هيجمع الـ prefix مع الـ EUI-64 من الـ MAC بتاع الـ interface.</p><p class="tip">الـ bit السابع بيتقلب: <bdi><code>00</code></bdi> بقى <bdi><code>02</code></bdi>، و <bdi><code>02</code></bdi> بقى <bdi><code>00</code></bdi>.</p></div><div class="en" dir="ltr"><pre dir="ltr">R1(config-if)# ipv6 address 2001:db8:1::/64 eui-64
+
+R1# show ipv6 interface g0/0</pre><p>The router combines the prefix with the EUI-64 made from the interface MAC.</p><p class="tip">The seventh bit is flipped: <bdi><code>00</code></bdi> becomes <bdi><code>02</code></bdi>, and <bdi><code>02</code></bdi> becomes <bdi><code>00</code></bdi>.</p></div></section>
+<section data-sec="lab" id="lab"><h2><span class="ar">تمرين</span><span class="en" dir="ltr">Exercise</span></h2><div class="ar"><p>✏️ <b>جرّب:</b> الـ EUI-64 لـ MAC <bdi><code>AABB.CCDD.EEFF</code></bdi>؟</p><details><summary>الحل</summary><p>أول byte <bdi><code>AA</code></bdi> = <bdi><code>1010 1010</code></bdi>، نقلب السابع: <bdi><code>1010 1000</code></bdi> = <bdi><code>A8</code></bdi>. فالنتيجة <bdi><code>A8BB:CCFF:FEDD:EEFF</code></bdi>.</p></details></div><div class="en" dir="ltr"><p>✏️ <b>Try it:</b> The EUI-64 for MAC <bdi><code>AABB.CCDD.EEFF</code></bdi>?</p><details><summary>Answer</summary><p>The first byte <bdi><code>AA</code></bdi> = <bdi><code>1010 1010</code></bdi>, flip the seventh bit: <bdi><code>1010 1000</code></bdi> = <bdi><code>A8</code></bdi>. So the result is <bdi><code>A8BB:CCFF:FEDD:EEFF</code></bdi>.</p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>بنحط في نص الـ MAC؟</b></p><button type="button">FFFE</button><button type="button">FE80</button><button type="button">0000</button><p class="why" hidden>✅ ويتقلب السابع.</p></div><div class="quiz"><p><b>MAC بيبدأ بـ 00 يبقى؟</b></p><button type="button">02</button><button type="button">00</button><button type="button">FF</button><p class="why" hidden>✅ الـ bit السابع بيتقلب.</p></div><div class="quiz"><p><b>EUI-64 بيبني؟</b></p><button type="button">الـ 64 bit الأخيرة</button><button type="button">الـ prefix</button><button type="button">الـ gateway</button><p class="why" hidden>✅ الـ interface ID.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>What goes in the middle of the MAC?</b></p><button type="button">FFFE</button><button type="button">FE80</button><button type="button">0000</button><p class="why" hidden>✅ And the seventh bit is flipped.</p></div><div class="quiz"><p><b>A MAC starting with 00 becomes?</b></p><button type="button">02</button><button type="button">00</button><button type="button">FF</button><p class="why" hidden>✅ The seventh bit flips.</p></div><div class="quiz"><p><b>EUI-64 builds?</b></p><button type="button">the last 64 bits</button><button type="button">the prefix</button><button type="button">the gateway</button><p class="why" hidden>✅ The interface ID.</p></div></div></div>
+<nav class="pages"><a class="prev" href="l-04.html"><small>→ السابق</small><span>الدرس 98: إزاي تلاقي الـ Prefix</span></a><a class="next" href="l-06.html"><small>التالي ←</small><span>الدرس 100: Solicited-Node Multicast</span></a></nav>
+</main>
+<script>window.CARDS=[["EUI-64؟","نبني الـ host part من الـ MAC"],["بنحط في النص؟","FFFE"],["بنقلب؟","الـ bit السابع"],["الأمر؟","ipv6 address .../64 eui-64"]];window.CARDS_EN=[["EUI-64?","build the host part from the MAC"],["What goes in the middle?","FFFE"],["What is flipped?","the seventh bit"],["The command?","ipv6 address .../64 eui-64"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

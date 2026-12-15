@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 96: اختصار عناوين IPv6</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="l-02">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u6">📚 الفهرس</a> ‹ الوحدة 6: <bdi>IPv6</bdi></p><h1><span class="ar">الدرس 96: اختصار عناوين IPv6</span><span class="en" dir="ltr">Lesson 96: Shortening IPv6 Addresses</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="r1" id="r1"><h2><span class="ar">القاعدة 1: شيل الأصفار اللي في الأول</span><span class="en" dir="ltr">Rule 1: drop the leading zeros</span></h2><div class="ar"><p>في كل hextet، الأصفار اللي على الشمال تتشال:</p><pre dir="ltr">2001:0db8:0000:0010:0000:0000:0000:0001
+2001:db8:0:10:0:0:0:1</pre></div><div class="en" dir="ltr"><p>In each hextet, the zeros on the left can be removed:</p><pre dir="ltr">2001:0db8:0000:0010:0000:0000:0000:0001
+2001:db8:0:10:0:0:0:1</pre></div></section>
+<section data-sec="r2" id="r2"><h2><span class="ar">القاعدة 2: `::` مرة واحدة</span><span class="en" dir="ltr">Rule 2: `::` once</span></h2><div class="ar"><p>أطول مجموعة أصفار متتالية تتحول لـ <bdi><code>::</code></bdi>:</p><pre dir="ltr">2001:db8:0:10:0:0:0:1
+2001:db8:0:10::1</pre><p class="tip">تستخدم <bdi><code>::</code></bdi> <b>مرة واحدة بس</b> في العنوان، وإلا مش هنعرف عدد الأصفار في كل واحدة. ولو فيه مجموعتين متساويتين، الأولى هي اللي تتشال.</p></div><div class="en" dir="ltr"><p>The longest run of all-zero groups becomes <bdi><code>::</code></bdi>:</p><pre dir="ltr">2001:db8:0:10:0:0:0:1
+2001:db8:0:10::1</pre><p class="tip">Use <bdi><code>::</code></bdi> <b>only once</b> in an address, or we could not tell how many zero groups each one stands for. If two runs are equal in length, the first one is replaced.</p></div></section>
+<section data-sec="back" id="back"><h2><span class="ar">الرجوع للطويل</span><span class="en" dir="ltr">Going back to the long form</span></h2><div class="ar"><p>العنوان <bdi><code>2001:db8::1</code></bdi> فيه 3 hextets ظاهرة، يعني ناقص 5. فالـ <bdi><code>::</code></bdi> بتساوي 5 hextets أصفار:</p><pre dir="ltr">2001:0db8:0000:0000:0000:0000:0000:0001</pre></div><div class="en" dir="ltr"><p>The address <bdi><code>2001:db8::1</code></bdi> shows 3 hextets, so 5 are missing. The <bdi><code>::</code></bdi> stands for 5 all-zero hextets:</p><pre dir="ltr">2001:0db8:0000:0000:0000:0000:0000:0001</pre></div></section>
+<section data-sec="lab" id="lab"><h2><span class="ar">تمرين</span><span class="en" dir="ltr">Exercise</span></h2><div class="ar"><p>✏️ <b>جرّب:</b> اختصر <bdi><code>2001:0DB8:0000:0000:0000:0000:0000:0001</code></bdi>.</p><details><summary>الحل</summary><p><bdi><code>2001:db8::1</code></bdi></p></details></div><div class="en" dir="ltr"><p>✏️ <b>Try it:</b> Shorten <bdi><code>2001:0DB8:0000:0000:0000:0000:0000:0001</code></bdi>.</p><details><summary>Answer</summary><p><bdi><code>2001:db8::1</code></bdi></p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>2001:0db8:0:0:0:0:0:1 مختصرة؟</b></p><button type="button">2001:db8::1</button><button type="button">2001:db8:1</button><button type="button">2001::db8:1</button><p class="why" hidden>✅ مجموعة أصفار واحدة.</p></div><div class="quiz"><p><b>كام مرة ::؟</b></p><button type="button">مرة</button><button type="button">مرتين</button><button type="button">بلا حد</button><p class="why" hidden>✅ مرة واحدة.</p></div><div class="quiz"><p><b>0010 بعد الاختصار؟</b></p><button type="button">10</button><button type="button">1</button><button type="button">0010</button><p class="why" hidden>✅ الصفر الأول يتشال بس.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>2001:0db8:0:0:0:0:0:1 shortened?</b></p><button type="button">2001:db8::1</button><button type="button">2001:db8:1</button><button type="button">2001::db8:1</button><p class="why" hidden>✅ One run of zeros.</p></div><div class="quiz"><p><b>How many times ::?</b></p><button type="button">once</button><button type="button">twice</button><button type="button">unlimited</button><p class="why" hidden>✅ Once only.</p></div><div class="quiz"><p><b>0010 after shortening?</b></p><button type="button">10</button><button type="button">1</button><button type="button">0010</button><p class="why" hidden>✅ Only the leading zero goes.</p></div></div></div>
+<nav class="pages"><a class="prev" href="l-01.html"><small>→ السابق</small><span>الدرس 95: مقدمة في IPv6</span></a><a class="next" href="l-03.html"><small>التالي ←</small><span>الدرس 97: أنواع عناوين IPv6</span></a></nav>
+</main>
+<script>window.CARDS=[["الأصفار اللي في الأول؟","تتشال"],["استخدام ::؟","مرة واحدة"],[":: بتمثل؟","مجموعات أصفار"]];window.CARDS_EN=[["Leading zeros?","are removed"],["Using ::?","once only"],[":: stands for?","groups of zeros"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

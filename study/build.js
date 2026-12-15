@@ -82,7 +82,7 @@ const pages = [
 
 for (const x of 'abcdefghijklmnopqrstuvwxyz') if (fs.existsSync(out('content-' + x + '.js'))) pages.push(...require('./content-' + x + '.js')(helpers));
 // first page of each chapter (PDF folder): 'unit: chapter'. Chapter names match course.json.
-const units = { '01-1': 'الوحدة 2: Network Fundamentals', 'u3-01': 'الوحدة 3: LAN', 'v-01': 'الوحدة 3: VLANs and Trunks', 's-01a': 'الوحدة 3: Spanning-Tree', 'w-01a': 'الوحدة 3: Wireless', 'g-01': 'الوحدة 4: Introduction', 'g-05': 'الوحدة 4: IPv4 Subnetting', 'h-01': 'الوحدة 4: Routing', 'i-01': 'الوحدة 4: OSPF', 'j-01': 'الوحدة 4: Gateway Redundancy', 'j-02': 'الوحدة 5: DHCP', 'j-06': 'الوحدة 5: SNMP', 'k-01': 'الوحدة 5: NAT', 'k-06': 'الوحدة 5: Quality of Service (QoS)' };
+const units = { '01-1': 'الوحدة 2: Network Fundamentals', 'u3-01': 'الوحدة 3: LAN', 'v-01': 'الوحدة 3: VLANs and Trunks', 's-01a': 'الوحدة 3: Spanning-Tree', 'w-01a': 'الوحدة 3: Wireless', 'g-01': 'الوحدة 4: Introduction', 'g-05': 'الوحدة 4: IPv4 Subnetting', 'h-01': 'الوحدة 4: Routing', 'i-01': 'الوحدة 4: OSPF', 'j-01': 'الوحدة 4: Gateway Redundancy', 'j-02': 'الوحدة 5: DHCP', 'j-06': 'الوحدة 5: SNMP', 'k-01': 'الوحدة 5: NAT', 'k-06': 'الوحدة 5: Quality of Service (QoS)', 'l-01': 'الوحدة 6: IPv6' };
 const exams = require('./content-exams.js');
 
 const shell = (page, title, body, extra = '') => `<!doctype html>

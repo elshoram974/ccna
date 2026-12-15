@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 104: مثال على توزيع عناوين IPv6</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="l-10">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u6">📚 الفهرس</a> ‹ الوحدة 6: <bdi>IPv6</bdi></p><h1><span class="ar">الدرس 104: مثال على توزيع عناوين IPv6</span><span class="en" dir="ltr">Lesson 104: An IPv6 Addressing Example</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="plan" id="plan"><h2><span class="ar">السيناريو</span><span class="en" dir="ltr">The scenario</span></h2><div class="ar"><p>شركة عندها <bdi><code>2001:db8:acad::/48</code></bdi>. هنقسمها: كل LAN ياخد <bdi><code>/64</code></bdi>.</p><table><tr><th>الشبكة</th><th>الـ prefix</th></tr><tr><td>LAN المبيعات</td><td><bdi><code>2001:db8:acad:1::/64</code></bdi></td></tr><tr><td>LAN الدعم</td><td><bdi><code>2001:db8:acad:2::/64</code></bdi></td></tr><tr><td>اللينك بين R1 و R2</td><td><bdi><code>2001:db8:acad:12::/64</code></bdi></td></tr></table></div><div class="en" dir="ltr"><p>A company has <bdi><code>2001:db8:acad::/48</code></bdi>. We split it so each LAN gets a <bdi><code>/64</code></bdi>.</p><table><tr><th>Network</th><th>The prefix</th></tr><tr><td>Sales LAN</td><td><bdi><code>2001:db8:acad:1::/64</code></bdi></td></tr><tr><td>Support LAN</td><td><bdi><code>2001:db8:acad:2::/64</code></bdi></td></tr><tr><td>The link between R1 and R2</td><td><bdi><code>2001:db8:acad:12::/64</code></bdi></td></tr></table></div></section>
+<section data-sec="cfg" id="cfg"><h2><span class="ar">الإعداد على R1</span><span class="en" dir="ltr">Configuration on R1</span></h2><div class="ar"><pre dir="ltr">R1(config)# ipv6 unicast-routing
+R1(config)# interface g0/0
+R1(config-if)# ipv6 address 2001:db8:acad:1::1/64
+R1(config)# interface g0/1
+R1(config-if)# ipv6 address 2001:db8:acad:12::1/64
+R1(config-if)# no shutdown</pre></div><div class="en" dir="ltr"><pre dir="ltr">R1(config)# ipv6 unicast-routing
+R1(config)# interface g0/0
+R1(config-if)# ipv6 address 2001:db8:acad:1::1/64
+R1(config)# interface g0/1
+R1(config-if)# ipv6 address 2001:db8:acad:12::1/64
+R1(config-if)# no shutdown</pre></div></section>
+<section data-sec="verify" id="verify"><h2><span class="ar">التأكد</span><span class="en" dir="ltr">Verifying</span></h2><div class="ar"><pre dir="ltr">R1# show ipv6 interface brief
+GigabitEthernet0/0 [up/up]
+    FE80::1
+    2001:DB8:ACAD:1::1</pre><p>كل interface فيه عنوانين: الـ <bdi><code>link-local</code></bdi> (<bdi><code>FE80</code></bdi>) والـ global اللي كتبته.</p><p>✏️ <b>جرّب:</b> إيه العنوان اللي لازم يتحط على PC في LAN المبيعات يشاور على الراوتر كـ gateway؟</p><details><summary>الحل</summary><p><bdi><code>2001:db8:acad:1::1</code></bdi> أو الـ link-local <bdi><code>FE80::1</code></bdi>.</p></details></div><div class="en" dir="ltr"><pre dir="ltr">R1# show ipv6 interface brief
+GigabitEthernet0/0 [up/up]
+    FE80::1
+    2001:DB8:ACAD:1::1</pre><p>Each interface has two addresses: the <bdi><code>link-local</code></bdi> (<bdi><code>FE80</code></bdi>) and the global one you typed.</p><p>✏️ <b>Try it:</b> Which address goes on a PC in the Sales LAN as the gateway?</p><details><summary>Answer</summary><p><bdi><code>2001:db8:acad:1::1</code></bdi> or the link-local <bdi><code>FE80::1</code></bdi>.</p></details></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>الـ prefix لكل LAN؟</b></p><button type="button">/64</button><button type="button">/48</button><button type="button">/128</button><p class="why" hidden>✅ الشائع.</p></div><div class="quiz"><p><b>الـ link-local بيتكتب؟</b></p><button type="button">أوتوماتيك</button><button type="button">بإيدك دايمًا</button><button type="button">مش موجود</button><p class="why" hidden>✅ FE80 تلقائي.</p></div><div class="quiz"><p><b>اللينك بين راوترين؟</b></p><button type="button">/64 برضه</button><button type="button">/48</button><button type="button">/32</button><p class="why" hidden>✅ الأبسط (أو /127).</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>The prefix for each LAN?</b></p><button type="button">/64</button><button type="button">/48</button><button type="button">/128</button><p class="why" hidden>✅ The usual one.</p></div><div class="quiz"><p><b>The link-local is written?</b></p><button type="button">automatically</button><button type="button">always by hand</button><button type="button">not there</button><p class="why" hidden>✅ FE80 appears by itself.</p></div><div class="quiz"><p><b>The link between two routers?</b></p><button type="button">/64 as well</button><button type="button">/48</button><button type="button">/32</button><p class="why" hidden>✅ Simplest (or /127).</p></div></div></div>
+<nav class="pages"><a class="prev" href="l-09.html"><small>→ السابق</small><span>الدرس 103: إعداد DHCPv6</span></a><a class="next" href="l-11.html"><small>التالي ←</small><span>الدرس 105: Summarization في IPv6</span></a></nav>
+</main>
+<script>window.CARDS=[["كل LAN ياخد؟","/64"],["كل interface فيه؟","link-local + global"],["أمر التأكد؟","show ipv6 interface brief"]];window.CARDS_EN=[["Each LAN gets?","/64"],["Each interface has?","link-local + global"],["The check command?","show ipv6 interface brief"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

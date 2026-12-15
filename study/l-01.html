@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدرس 95: مقدمة في IPv6</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body data-page="l-01">
+<header><div class="row" id="tools"><a href="index.html">📚 CCNA</a></div><div id="progress"></div></header>
+<main>
+<p class="crumb nohl"><a href="index.html#u6">📚 الفهرس</a> ‹ الوحدة 6: <bdi>IPv6</bdi></p><h1><span class="ar">الدرس 95: مقدمة في IPv6</span><span class="en" dir="ltr">Lesson 95: Introduction to IPv6</span></h1>
+<p class="hint nohl">ظلّل أي جملة بإنك تحددها وتختار لون. تحت كل جزء مكان لملاحظتك.</p>
+<section data-sec="why" id="why"><h2><span class="ar">ليه IPv6</span><span class="en" dir="ltr">Why IPv6</span></h2><div class="ar"><p><bdi><code>IPv4</code></bdi> عنوانه 32 bit يعني حوالي 4 مليار عنوان، وخلصوا. <bdi><code>IPv6</code></bdi> عنوانه <b>128 bit</b>: رقم ضخم لدرجة إن كل جهاز في الدنيا ياخد عنوانه العام بدون <bdi><code>NAT</code></bdi>.</p><table><tr><th></th><th>IPv4</th><th>IPv6</th></tr><tr><td>الطول</td><td>32 bit</td><td>128 bit</td></tr><tr><td>الشكل</td><td><bdi><code>192.168.1.1</code></bdi></td><td><bdi><code>2001:db8::1</code></bdi></td></tr><tr><td>الكتابة</td><td>عشري</td><td>Hex، 8 مجموعات بـ <bdi><code>:</code></bdi></td></tr><tr><td>Broadcast</td><td>فيه</td><td>مفيش (multicast بدله)</td></tr></table></div><div class="en" dir="ltr"><p>An <bdi><code>IPv4</code></bdi> address is 32 bits, about 4 billion addresses, and they ran out. An <bdi><code>IPv6</code></bdi> address is <b>128 bits</b>: so large that every device in the world can have its own public address without <bdi><code>NAT</code></bdi>.</p><table><tr><th></th><th>IPv4</th><th>IPv6</th></tr><tr><td>Length</td><td>32 bit</td><td>128 bit</td></tr><tr><td>Looks like</td><td><bdi><code>192.168.1.1</code></bdi></td><td><bdi><code>2001:db8::1</code></bdi></td></tr><tr><td>Written in</td><td>decimal</td><td>hex, 8 groups separated by <bdi><code>:</code></bdi></td></tr><tr><td>Broadcast</td><td>yes</td><td>none (multicast instead)</td></tr></table></div></section>
+<section data-sec="look" id="look"><h2><span class="ar">شكل العنوان</span><span class="en" dir="ltr">What it looks like</span></h2><div class="ar"><pre dir="ltr">2001:0db8:0000:0000:0000:0000:0000:0001
+^^^^ ^^^^ ^^^^ ^^^^ ^^^^ ^^^^ ^^^^ ^^^^
+ 8 مجموعات × 16 bit = 128 bit</pre><p>كل مجموعة اسمها <bdi><code>hextet</code></bdi> (أربع أرقام hex).</p></div><div class="en" dir="ltr"><pre dir="ltr">2001:0db8:0000:0000:0000:0000:0000:0001
+^^^^ ^^^^ ^^^^ ^^^^ ^^^^ ^^^^ ^^^^ ^^^^
+ 8 groups x 16 bit = 128 bit</pre><p>Each group is called a <bdi><code>hextet</code></bdi> (four hex digits).</p></div></section>
+<section data-sec="move" id="move"><h2><span class="ar">الانتقال من IPv4</span><span class="en" dir="ltr">Moving from IPv4</span></h2><div class="ar"><table><tr><th>الطريقة</th><th>الفكرة</th></tr><tr><td><bdi><code>Dual stack</code></bdi></td><td>الجهاز يشغّل IPv4 و IPv6 مع بعض</td></tr><tr><td><bdi><code>Tunneling</code></bdi></td><td>نبعت IPv6 داخل IPv4</td></tr><tr><td><bdi><code>Translation</code></bdi></td><td>نترجم بينهم (NAT64)</td></tr></table></div><div class="en" dir="ltr"><table><tr><th>Method</th><th>The idea</th></tr><tr><td><bdi><code>Dual stack</code></bdi></td><td>the device runs IPv4 and IPv6 together</td></tr><tr><td><bdi><code>Tunneling</code></bdi></td><td>carry IPv6 inside IPv4</td></tr><tr><td><bdi><code>Translation</code></bdi></td><td>translate between them (NAT64)</td></tr></table></div></section>
+<section data-sec="cfg" id="cfg"><h2><span class="ar">التشغيل على راوتر</span><span class="en" dir="ltr">Turning it on in a router</span></h2><div class="ar"><pre dir="ltr">R1(config)# ipv6 unicast-routing
+R1(config)# interface g0/0
+R1(config-if)# ipv6 address 2001:db8:1::1/64
+R1(config-if)# no shutdown
+
+R1# show ipv6 interface brief</pre><p class="tip">من غير <bdi><code>ipv6 unicast-routing</code></bdi> الراوتر يشتغل كـ host: ما يعمل routing لـ IPv6.</p></div><div class="en" dir="ltr"><pre dir="ltr">R1(config)# ipv6 unicast-routing
+R1(config)# interface g0/0
+R1(config-if)# ipv6 address 2001:db8:1::1/64
+R1(config-if)# no shutdown
+
+R1# show ipv6 interface brief</pre><p class="tip">Without <bdi><code>ipv6 unicast-routing</code></bdi> the router acts like a host: it does no IPv6 routing.</p></div></section>
+<div class="box"><h2>🃏 كروت المراجعة</h2><div id="cards"></div></div>
+<div class="box nohl"><h2>🧠 اختبر نفسك</h2><div class="ar"><div class="quiz"><p><b>IPv6 طوله؟</b></p><button type="button">128 bit</button><button type="button">64 bit</button><button type="button">32 bit</button><p class="why" hidden>✅ ثمانية hextets.</p></div><div class="quiz"><p><b>مفيش في IPv6؟</b></p><button type="button">broadcast</button><button type="button">multicast</button><button type="button">unicast</button><p class="why" hidden>✅ استُبدل بـ multicast.</p></div><div class="quiz"><p><b>لتفعيل routing؟</b></p><button type="button">ipv6 unicast-routing</button><button type="button">ip routing</button><button type="button">ipv6 enable</button><p class="why" hidden>✅ الراوتر لازم يعرف.</p></div></div><div class="en" dir="ltr"><div class="quiz"><p><b>The length of IPv6?</b></p><button type="button">128 bit</button><button type="button">64 bit</button><button type="button">32 bit</button><p class="why" hidden>✅ Eight hextets.</p></div><div class="quiz"><p><b>What does IPv6 not have?</b></p><button type="button">broadcast</button><button type="button">multicast</button><button type="button">unicast</button><p class="why" hidden>✅ Multicast replaced it.</p></div><div class="quiz"><p><b>To turn on routing?</b></p><button type="button">ipv6 unicast-routing</button><button type="button">ip routing</button><button type="button">ipv6 enable</button><p class="why" hidden>✅ The router must be told.</p></div></div></div>
+<nav class="pages"><a class="prev" href="k-13.html"><small>→ السابق</small><span>الدرس 94: WRED وتفادي الزحمة</span></a><a class="next" href="l-02.html"><small>التالي ←</small><span>الدرس 96: اختصار عناوين IPv6</span></a></nav>
+</main>
+<script>window.CARDS=[["طول IPv6؟","128 bit"],["عدد المجموعات؟","8 hextets"],["Dual stack؟","IPv4 و IPv6 معًا"],["تفعيل routing؟","ipv6 unicast-routing"]];window.CARDS_EN=[["The length of IPv6?","128 bit"],["The number of groups?","8 hextets"],["Dual stack?","IPv4 and IPv6 together"],["Turn on routing?","ipv6 unicast-routing"]]</script>
+<script src="terms.js"></script>
+<script src="study.js"></script>
+</body>
+</html>
